@@ -1,5 +1,6 @@
 """Pages driven by the Sanity CMS: floor plans, homes for sale, Bucketlist Living blog."""
 from . import lotmap
+from . import seo
 import json
 import os
 import urllib.error
@@ -239,6 +240,10 @@ def build_plan(p, i, plans):
       <div class="pd-tour-frame"><iframe src="https://my.matterport.com/show/?m=%s" title="%s 3D virtual tour" allow="xr-spatial-tracking; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     </div>''' % (p["matterportId"], name)
     others = [plans[(i + k) % len(plans)] for k in (1, 2, 3) if len(plans) > k]
+    base = re.search(r"\$([\d,]+)", p.get("priceRange") or "")
+    seo.home_schema("/floor-plans/%s" % p["slug"], "%s floor plan at SunRiver Firelight" % p["name"], "plan", beds=p.get("bedrooms"), baths=p.get("bathrooms"),
+                    sqft=p.get("squareFootage"), price=int(base.group(1).replace(",", "")) if base else None,
+                    plan_image=S(diagram["asset"], 1600) if diagram.get("asset") else None)
     add("/floor-plans/%s" % p["slug"], "%s Floor Plan" % p["name"],
         "The %s at SunRiver Firelight: %s sq ft, %s, %s." % (p["name"], sqft, p.get("specLine", ""), p.get("priceRange", "")), "life", '''
 <section class="hd pd">
@@ -574,6 +579,13 @@ def build_listing(l, path=None, plans=(), listings=()):
       <div class="hm-map-head"><div><p class="hm-eyebrow">Community map</p><h2>Where Homesite %s sits</h2></div><a class="hd-btn" href="/homes-for-sale#lot-map">See every homesite</a></div>
       %s
     </div>""" % (home_no, locator)
+    where = [x.strip() for x in addr.split(",")]
+    region = where[2].split() if len(where) > 2 else []
+    postal = dict([("streetAddress", where[0])] + ([("addressLocality", where[1])] if len(where) > 1 else [])
+                  + ([("addressRegion", region[0])] if region else []) + ([("postalCode", region[1])] if len(region) > 1 else []))
+    seo.home_schema(path or "/homes-for-sale/%s" % l["slug"], "%s, %s" % (title, addr), "listing", beds=l.get("beds"), baths=l.get("baths"),
+                    sqft=l.get("squareFootage"), price=None if l.get("askForPricing") else l.get("price"),
+                    available=l.get("status") in ("Move in Ready", "For Sale"), address=postal)
     add(path or "/homes-for-sale/%s" % l["slug"], "%s, %s" % (title, addr),
         "%s at %s: %s sq ft, %s bed, %s bath. %s." % (title, l.get("address") or "", "{:,}".format(l.get("squareFootage") or 0), num(l.get("beds")), num(l.get("baths")), l.get("status", "")), "homes", """
 <section class="hd hm-page">
@@ -685,6 +697,15 @@ def story_card(p, sizes="(max-width: 860px) 100vw, 320px"):
         p["slug"], cover, esc(clean(p["title"])), esc((p.get("publishDate") or "")[:10]), nice_date(p.get("publishDate")))
 
 
+def meta_desc(text, limit=155):
+    """A search result description: one line of plain text (no stray spaces or leftover HTML codes), cut at a word,
+    about as long as Google shows."""
+    text = re.sub(r"\s+", " ", re.sub(r"&nbsp;|&#160;|&#xa0;", " ", text or "", flags=re.I)).strip()
+    if len(text) <= limit:
+        return text
+    return text[:limit - 2].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "..."
+
+
 def blog_listing(posts, base, title_html, intro_html, page_title, description, cats, current_cat=None):
     """Bucketlist Living listing, in the Live In / Out / On style: hero, a lead intro and the latest story as a
     featured card on the main page, then category chips and the story cards on a cream band."""
@@ -753,8 +774,8 @@ def build_blog(posts):
         chips = '<div class="post-chips"><a href="/bucketlistliving">#bucketlistliving</a>%s</div>' % "".join(
             '<a href="/bucketlistliving/category/%s">%s</a>' % (slugify(c), esc(c)) for c in (p.get("categories") or []) if c)
         cover = '<div class="post-cover">%s</div>' % simg(p["cover"], p["title"], 1400, loading="eager", sizes="(max-width: 1100px) 100vw, 1040px", priority=True) if p.get("cover") else ""
-        desc = clean(p.get("excerpt")) or clean(" ".join(
-            "".join(c.get("text", "") for c in b.get("children", [])) for b in p["body"] if b.get("_type") == "block"))[:155]
+        desc = meta_desc(clean(p.get("excerpt")) or clean(" ".join(
+            "".join(c.get("text", "") for c in b.get("children", [])) for b in p["body"] if b.get("_type") == "block")))
         add("/bucketlistliving/%s" % p["slug"], clean(p["title"]), desc, "life", '''
 <article class="section post">
   <div class="wrap post-wrap">
@@ -1108,7 +1129,8 @@ def build_firelight(plans):
     club_html = "".join('<div class="lo-card">%s<div class="lo-card-text"><strong>%s</strong><span>%s</span></div></div>' % (
         img(p, "SunRiver members, %s" % t.lower()), t, w) for t, w, p in clubs)
     rows = plan_belt(plans)
-    add("/sunriver-firelight", "SunRiver Firelight", "SunRiver Firelight in Toquerville, Utah: SunRiver's newest 55+ community puts Zion National Park in your backyard.", "life-overlay", '''
+    add("/sunriver-firelight", "SunRiver Firelight | 55+ Homes in Toquerville, Utah near Zion",
+        "SunRiver Firelight is SunRiver's newest 55+ community in Toquerville, Utah, 31 minutes from Zion. See floor plans, homes for sale and model homes.", "life-overlay", '''
 <section class="fah-hero li-hero fl-hero no-wash dz-hero">
   %s
   <div class="wrap fah-hero-inner"><h1>SunRiver Firelight</h1><p class="fl-hero-sub">Toquerville, UT</p></div>

@@ -3,7 +3,8 @@
 What each page gets in its <head>:
   - a canonical link and og:url on the launch domain (SITE_URL), so previews and old hosts never compete with it
   - og:type, og:site_name, og:image and a Twitter card, so a shared link shows a photo
-  - schema markup (JSON-LD): the business on the homepage and contact page, breadcrumbs on inner pages,
+  - schema markup (JSON-LD): the business on the homepage and contact page, breadcrumbs on inner pages, the home's
+    facts (bedrooms, bathrooms, square feet, address, price) on home listings and floor plans,
     BlogPosting on Bucketlist Living posts and FAQPage on /faq
   - "noindex" on the pages in NOINDEX (drafts and ad landing pages), which are also left out of the sitemap
 
@@ -82,6 +83,34 @@ def _share_image(path, doc, dist):
     return SITE_URL + SHARE_IMAGE
 
 
+EXTRA = {}  # path -> schema nodes a page adds about itself (home listings and floor plans, see home_schema)
+
+
+def home_schema(path, name, kind, beds=None, baths=None, sqft=None, price=None, available=None, address=None, plan_image=None):
+    """Mark up a home listing (kind "listing") or a floor plan (kind "plan") so search engines and AI tools read the
+    same facts the page shows: bedrooms, bathrooms, square feet, address and price. Only facts on the page go in:
+    no price when the page says "Ask for pricing", and no offer for a home that is under contract or sold
+    (available is None)."""
+    url = SITE_URL + path
+    home = {"@type": "SingleFamilyResidence" if kind == "listing" else "FloorPlan", "name": name}
+    if beds:
+        home["numberOfBedrooms"] = beds
+    if baths:
+        home["numberOfBathroomsTotal"] = baths
+    if sqft:
+        home["floorSize"] = {"@type": "QuantitativeValue", "value": sqft, "unitCode": "FTK", "unitText": "sq ft"}
+    if address:
+        home["address"] = dict({"@type": "PostalAddress", "addressCountry": "US"}, **address)
+    if plan_image:
+        home["layoutImage"] = _abs(plan_image)
+    page = {"@type": "RealEstateListing" if kind == "listing" else "ItemPage", "@id": url + "#home", "url": url, "name": name, "mainEntity": home}
+    if price and (kind == "plan" or available):
+        page["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "USD", "url": url}
+        if kind == "listing":
+            page["offers"]["availability"] = "https://schema.org/InStock"
+    EXTRA[path] = [page]
+
+
 def _organization():
     return {"@type": "HomeAndConstructionBusiness", "@id": ORG_ID, "name": lib.SITE_NAME,
             "parentOrganization": {"@type": "Organization", "name": "SunRiver Communities"},
@@ -134,6 +163,11 @@ def _schema(path, doc, pages, posts, image):
         if not any(g.get("@id") == ORG_ID for g in graph):
             graph.append(_organization())
         graph.append(item)
+    for node in EXTRA.get(path, ()):
+        node = dict(node, image=image)
+        if isinstance(node.get("mainEntity"), dict):
+            node["mainEntity"] = dict(node["mainEntity"], image=image)
+        graph.append(node)
     if not graph:
         return ""
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
