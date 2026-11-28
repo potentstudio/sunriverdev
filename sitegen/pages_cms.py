@@ -314,6 +314,16 @@ def homesite_no(l):
     return m.group(1) if m else ""
 
 
+FOUNDERS_HOMESITES = 74  # the Founders Club covers SunRiver Firelight homesites 1 to 74 (Clark, Nov 2026)
+
+
+def is_founders(l):
+    """True for a Founders Club home. Only these listings show the badge, the Founders Club link and card, and the
+    sentence about HOA dues."""
+    n = homesite_no(l)
+    return l.get("community") == "SunRiver Firelight" and n.isdigit() and 1 <= int(n) <= FOUNDERS_HOMESITES
+
+
 def listing_card(l):
     """Homes for sale card, styled like the developers' Vercel build (sunriver-website.vercel.app/homes-for-sale):
     status pill with a dot, plan name and square feet with a yellow underline, address and home number, price, spec chips."""
@@ -425,7 +435,9 @@ def listing_story(l):
     extra = ""
     if l.get("community") == "SunRiver Firelight":
         extra = (" SunRiver Firelight is SunRiver's newest 55+ community, just west of Toquerville with mountain views in every direction "
-                 "and Zion 31 minutes away. Founders Club homeowners get two years of HOA dues paid by SunRiver.")
+                 "and Zion 31 minutes away.")
+        if is_founders(l):
+            extra += " Founders Club homeowners get two years of HOA dues paid by SunRiver."
     return head, "%s at %s has %s of living space%s.%s%s" % (
         plan, comm, "{:,} sq ft".format(l.get("squareFootage") or 0), (" with " + spec) if spec else "", status, extra)
 
@@ -551,9 +563,11 @@ def build_listing(l, path=None, plans=(), listings=()):
     more = []
     if plan_url:
         more.append('<a href="%s">%s floor plan</a>' % (plan_url, esc(title)))
-    if firelight:
+    founders = is_founders(l)
+    if founders:
         more.append('<a href="/founders-club">Founders Club</a>')
-    more_html = '<div class="hm-more"><p>Learn more</p>%s</div>' % "".join(more) if more else ""
+    more_html = '<div class="hm-more"><div><p>Learn more</p>%s</div>%s</div>' % (
+        "".join(more), '<a class="hm-badge" href="/founders-club">%s</a>' % img(FOUNDERS_BADGE, "SunRiver Firelight Founders Club: this is a Founders Club homesite", sizes="112px") if founders else "") if more else ""
     site_map = ""
     if locator:
         site_map = """<div class="hm-map" id="homesite-map">
@@ -592,7 +606,7 @@ def build_listing(l, path=None, plans=(), listings=()):
   </div>
 </section>""" % (media, esc(street.strip()), esc(city.strip()), listing_price(l), stats_html, " &bull; ".join(crumbs), esc(story),
          feat, breakdown, more_html, site_map, esc(addr).replace(" ", "+"), esc(addr),
-         contact_row(firelight)), body_class="sand-page")
+         contact_row(founders)), body_class="sand-page")
 
 
 # ================================================================== BLOG
