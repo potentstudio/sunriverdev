@@ -56,6 +56,12 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   The page's questions and answers (`dvn_faqs`) are Clark's; they are also marked up as an FAQ for search engines.
   Its drive times match the rest of the site (groceries about 5 min, St. George 24, Zion 31) and the $399 rate is
   for two guests. Backgrounds and cards use Riverbed Sand (`#FAF5F0`).
+- **Mortgage page** (`/mortgage`, in `sitegen/pages_main.py`; styles under "Mortgage page" in `assets/styles.css`):
+  Brandon Hansen of Guild Mortgage, SunRiver's in-house lender. His details come from his Guild page. The calculator
+  ("Mortgage calculator" in `assets/site.js`) compares a conventional loan with a HECM for Purchase; the HECM side
+  uses HUD's published principal limit factors in `sitegen/hecm_plf.json` (from hud.gov, for case numbers on or after
+  October 2, 2017; replace the file if HUD issues new tables). The rate slider is the visitor's own example: SunRiver
+  does not publish rates. The page replaced "Mortgage Options"; `/no-mortgage-payments-for-life` redirects to it.
 - **Tracking** (`TRACKING` in `sitegen/lib.py`): Google Tag Manager, Google Ads, Google Analytics, HubSpot, Microsoft Ads and
   the Meta pixel, the same ids as the old site. They load only on sunriver.com. To test elsewhere, run
   `localStorage.setItem("sr_track", "1")` in the browser console and reload.

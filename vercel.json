@@ -88,7 +88,12 @@
     },
     {
       "source": "/no-mortgage-payments-for-life.html",
-      "destination": "/no-mortgage-payments-for-life",
+      "destination": "/mortgage",
+      "permanent": true
+    },
+    {
+      "source": "/no-mortgage-payments-for-life",
+      "destination": "/mortgage",
       "permanent": true
     },
     {
@@ -1323,7 +1328,7 @@
     },
     {
       "source": "/mortgage-options",
-      "destination": "/no-mortgage-payments-for-life",
+      "destination": "/mortgage",
       "permanent": true
     },
     {

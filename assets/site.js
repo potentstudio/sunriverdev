@@ -1758,3 +1758,48 @@ document.querySelectorAll("[data-htl]").forEach(function (tl) {
     window.addEventListener('resize', lay);
   });
 })();
+
+// Mortgage calculator (/mortgage): compares a conventional loan with a HECM for Purchase as the sliders move.
+// Conventional: the usual fixed-payment formula for principal and interest. HECM: HUD's principal limit factor for
+// the youngest borrower's age and the example rate (the table in #mg-plf, from hud.gov) times the home price gives
+// the loan; the rest of the price is the down payment. Mortgage insurance and closing costs are left out of both.
+(function () {
+  var root = document.querySelector('[data-mg-calc]'), data = document.getElementById('mg-plf');
+  if (!root || !data) return;
+  var T; try { T = JSON.parse(data.textContent); } catch (e) { return; }
+  var $ = function (id) { return document.getElementById(id); };
+  var price = $('mg-price'), rate = $('mg-rate'), down = $('mg-down'), age = $('mg-age');
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var pct = function (n) { return (Math.round(n * 10) / 10).toString().replace(/\.0$/, '') + '%'; };
+  function fill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
+  function plf(a, r) { // nearest age and rate in the table (both sliders only produce values that are in it)
+    var ai = Math.max(0, Math.min(T.ages.length - 1, T.ages.indexOf(a))), ri = 0, best = 99;
+    T.rates.forEach(function (x, i) { var d = Math.abs(x - r); if (d < best) { best = d; ri = i; } });
+    return T.plf[ai][ri];
+  }
+  function run() {
+    var P = +price.value, r = +rate.value, d = +down.value, a = +age.value;
+    var term = +(root.querySelector('input[name="mg-term"]:checked') || { value: 30 }).value;
+    [price, rate, down, age].forEach(fill);
+    $('mg-price-out').textContent = money(P);
+    $('mg-rate-out').textContent = r.toFixed(2).replace(/0$/, '').replace(/\.0$/, '') + '%';
+    $('mg-down-out').textContent = d + '%';
+    $('mg-age-out').textContent = a;
+    // conventional
+    var cDown = P * d / 100, loan = P - cDown, m = r / 100 / 12, n = term * 12;
+    var pay = m ? loan * m / (1 - Math.pow(1 + m, -n)) : loan / n;
+    $('mg-conv-pay').textContent = money(pay);
+    $('mg-conv-down').textContent = money(cDown);
+    $('mg-conv-loan').textContent = money(loan);
+    $('mg-conv-ten').textContent = money(pay * Math.min(120, n));
+    $('mg-bar-conv').style.width = d + '%';
+    // HECM for Purchase
+    var hLoan = P * plf(a, r), hDown = P - hLoan;
+    $('mg-hecm-loan').textContent = money(hLoan);
+    $('mg-hecm-down').textContent = money(hDown) + ' (' + pct(hDown / P * 100) + ')';
+    $('mg-bar-hecm').style.width = (hDown / P * 100) + '%';
+  }
+  root.addEventListener('input', run);
+  root.addEventListener('change', run);
+  run();
+})();

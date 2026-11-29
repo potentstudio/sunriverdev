@@ -1,3 +1,4 @@
+from pathlib import Path
 """Hand-built pages, matched to the developers' Vercel build (section order, imagery, URLs)
 with SunRiver brand rules applied to the copy (SunRiver members, Zion 31 minutes from
 SunRiver Firelight, no golf at Firelight, no rates or percentages, no em dashes)."""
@@ -179,7 +180,7 @@ def build_main(plans, listings):
   <div class="wrap split">
     <div class="stack"><h2 class="display">No mortgage payments <span class="yellow">for life!*</span></h2><hr class="rule">
       <p class="lede">See how you could qualify to own a brand new SunRiver home and never make another mortgage payment.</p>
-      <p class="note">*HECM FHA insured mortgage. Must be 62 or older to qualify. Program details are provided by Brandon Hansen of Cherry Creek Mortgage.</p>
+      <p class="note">*HECM FHA insured mortgage. Must be 62 or older to qualify. Program details are provided by Brandon Hansen of Guild Mortgage.</p>
       <div class="btn-row">%s</div></div>
     <div class="photo ratio-43 shadow">%s</div>
   </div>
@@ -193,7 +194,7 @@ def build_main(plans, listings):
 </section>
 %s''' % (fc_html,
          img(V("founders-band.41tlj-oascbvv.jpg"), "", "founders-bg"), btn("Learn more", "/founders-club"), img(FOUNDERS_BADGE, "SunRiver Firelight Founders Club badge"),
-         btn("Learn More", "/no-mortgage-payments-for-life"),
+         btn("Learn More", "/mortgage"),
          img(V("no-mortgage.1br4wnm6v72gl.jpg"), "Brandon Hansen with SunRiver members"),
          banner("The grass is <strong>greener!</strong>", V("golf-band.3n4euz5zc69-k.jpg"), '<a class="btn" href="https://www.sunrivergolf.com/">Explore SunRiver Golf Course</a>', True),
          chat_section()))
@@ -901,30 +902,138 @@ def build_main(plans, listings):
              ("The Senior Line of Credit", "For homeowners 62 and older, an FHA insured HECM line of credit on a new purchase or an existing home, with flexible payments or no payments and access to funds over your lifetime."),
              ("The Retirement Loan", "A low down payment loan built for seniors, with a payment that can be fixed for life and the security of owning your home."),
              ("The Recasting Loan", "Buy now, then pay down the principal with a lump sum when your previous home sells and reset your monthly payment to where you want it, without new loan paperwork.")]
-    loans_html = "".join('<div class="card"><h3>%s</h3><hr class="rule short"><p>%s</p></div>' % x for x in loans)
-    add("/no-mortgage-payments-for-life", "Mortgage Options", "Mortgage options for seniors with Brandon Hansen of Cherry Creek Mortgage, including the HECM for Purchase.", "homes", '''
-%s
-<section class="section">
-  <div class="wrap split" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)">
-    <div class="stack"><div class="photo ratio-34 shadow">%s</div>%s</div>
-    <div class="stack">
-      <p class="eyebrow">Meet Brandon Hansen</p>
-      <h2 class="display">A mortgage specialist for SunRiver members.</h2><hr class="rule">
-      <p class="lede">Brandon Hansen is a Senior Adviser and Managing Broker with Cherry Creek Mortgage, with offices in St. George and at SunRiver St. George.</p>
-      <p>His focus is senior clients, with loans designed for borrowers 62 and older. Brandon is a licensed Investment Adviser Representative, holds all lines of insurance with the State of Utah, and is a leading Senior HECM FHA Insured lender in Utah.</p>
-      <p><strong>Office: (435) 674-9200</strong><br><a href="https://www.brandonhansenmortgage.com">brandonhansenmortgage.com</a></p>
-      <p class="note">All rate and program questions are answered directly by Brandon Hansen. SunRiver does not publish rates.</p>
+
+    # The page lives at /mortgage (Clark, Nov 2026). It replaced "Mortgage Options" at /no-mortgage-payments-for-life,
+    # which now redirects here (vercel.json).
+    # Brandon Hansen of Guild Mortgage is SunRiver's in-house lender. His details (title, NMLS ID, phone, address,
+    # background) are from his Guild page; the loan descriptions are the ones already on this site plus the Asset
+    # Depletion loan from his brochure. The calculator compares a conventional loan with a HECM for Purchase: the
+    # HECM side uses HUD's published principal limit factors (sitegen/hecm_plf.json, from hud.gov's table for case
+    # numbers on or after October 2, 2017). SunRiver does not publish rates: the rate is the visitor's own example.
+    GUILD = "https://branches.guildmortgage.com/ut/toquerville/brandon-hansen-817-chbh/"
+    BH_SITE = "https://www.brandonhansenmortgage.com"
+    BH_TEL, BH_PHONE = "tel:+14356749200", "(435) 674-9200"
+    ext = ' target="_blank" rel="noopener"'
+    mg_loans = loans[:1] + [("The Asset Depletion Loan", "For buyers who have savings but not a lot of income. A conventional, VA or FHA loan can use your savings, retirement accounts or brokerage accounts to make up for a lower income.")] + loans[1:]
+    mg_shots = [("patio", "A couple on their patio looking out over the red rock at sunset", "50% 60%"), ("laugh", "A couple laughing together outdoors", "50% 30%"),
+                ("bikes", "A couple riding bikes along a tree-lined path", "50% 50%"), ("paddle", "A man resting on a paddleboard on a lake", "50% 40%"),
+                ("dunes", "A couple laughing arm in arm on a walk above the water", "60% 20%"), ("rider", "A man in a helmet and sunglasses beside his motorcycle", "50% 25%")]
+    mg_loans_html = "".join('<article class="mg-loan"><div class="mg-loan-photo">%s</div><div class="mg-loan-text"><h3>%s</h3><p>%s</p></div></article>' % (
+        img("/assets/img/mortgage/%s.webp" % f, alt, attrs='style="object-position:%s"' % pos, sizes="(max-width: 860px) 100vw, 400px"), t, d) for (t, d), (f, alt, pos) in zip(mg_loans, mg_shots))
+    plf = (Path(__file__).parent / "hecm_plf.json").read_text()
+    add("/mortgage", "Mortgage", "Mortgage options for SunRiver buyers with Brandon Hansen of Guild Mortgage, with a calculator that compares a conventional loan and a HECM for Purchase.", "homes-overlay", '''
+<section class="mg-hero">
+  %s
+  <div class="wrap mg-hero-inner">
+    <p class="mg-hero-eyebrow">Mortgage</p>
+    <h1>Loans built just for seniors</h1>
+    <p class="mg-hero-sub">More time for the life you moved here for.</p>
+    <div class="mg-btns"><a class="btn" href="#calculator">Try the calculator</a><a class="btn mg-ghost-light" href="%s"%s>Talk with Brandon</a></div>
+  </div>
+</section>
+<section class="mg-meet">
+  <div class="wrap mg-meet-grid">
+    <div class="mg-photo">%s</div>
+    <div class="mg-meet-copy">
+      <p class="mg-eyebrow">SunRiver's in-house lender</p>
+      <h2>Meet Brandon Hansen</h2>
+      <p class="mg-role">Sales Manager, Guild Mortgage <span>NMLS ID #283559</span></p>
+      <p>More than 25 years in the mortgage industry, with a specialty in loans for buyers 62 and older: HECM reverse mortgages, reverse mortgage for purchase, asset depletion and retirement mortgage planning.</p>
+      <div class="mg-btns"><a class="btn" href="%s"%s>Visit Brandon's Guild Mortgage page</a><a class="btn mg-ghost" href="%s">Call %s</a></div>
+      <div class="mg-logos">
+        <a href="%s"%s aria-label="Guild Mortgage: Brandon Hansen's page">%s</a>
+        <a href="%s"%s aria-label="Brandon Hansen and Associates website">%s</a>
+      </div>
     </div>
   </div>
 </section>
-<section class="section mt-loans">
-  <div class="wrap split" style="align-items:start">
-    <div class="stack"><h2 class="display">Five ways to <span class="yellow">arrive.</span></h2><hr class="rule"><div class="loans-card"><p>Loans built just<br> for seniors</p></div></div>
-    <div class="grid mt-cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">%s</div>
+<section class="mg-band">
+  %s
+  <div class="wrap"><blockquote><p>Every borrower has a different story, and my job is to find the loan that fits that story.</p><footer>Brandon Hansen</footer></blockquote></div>
+</section>
+<section class="mg-calc" id="calculator">
+  <div class="wrap">
+    <div class="mg-calc-head">
+      <p class="mg-eyebrow">Mortgage calculator</p>
+      <h2>Two ways to buy the same home</h2>
+      <p>Move the sliders to compare a conventional loan with a HECM for Purchase, a reverse mortgage for buyers 62 and older. These are estimates to start a conversation, not a loan offer.</p>
+    </div>
+    <div class="mg-calc-grid" data-mg-calc>
+      <form class="mg-controls" onsubmit="return false" aria-label="Calculator settings">
+        <div class="mg-field"><label for="mg-price">Home price</label><output id="mg-price-out" for="mg-price"></output>
+          <input id="mg-price" type="range" min="300000" max="1000000" step="5000" value="550000"></div>
+        <div class="mg-field"><label for="mg-rate">Example interest rate</label><output id="mg-rate-out" for="mg-rate"></output>
+          <input id="mg-rate" type="range" min="4" max="9" step="0.25" value="6.5">
+          <p class="mg-hint">Your own example. SunRiver does not publish rates; Brandon can quote today's.</p></div>
+        <fieldset class="mg-group"><legend>Conventional loan</legend>
+          <div class="mg-field"><label for="mg-down">Down payment</label><output id="mg-down-out" for="mg-down"></output>
+            <input id="mg-down" type="range" min="3" max="80" step="1" value="20"></div>
+          <div class="mg-field"><span class="mg-label" id="mg-term-label">Loan term</span>
+            <div class="mg-seg" role="radiogroup" aria-labelledby="mg-term-label">
+              <label><input type="radio" name="mg-term" value="30" checked><span>30 years</span></label>
+              <label><input type="radio" name="mg-term" value="20"><span>20 years</span></label>
+              <label><input type="radio" name="mg-term" value="15"><span>15 years</span></label>
+            </div></div>
+        </fieldset>
+        <fieldset class="mg-group"><legend>HECM for Purchase</legend>
+          <div class="mg-field"><label for="mg-age">Age of the youngest borrower</label><output id="mg-age-out" for="mg-age"></output>
+            <input id="mg-age" type="range" min="62" max="95" step="1" value="70"></div>
+        </fieldset>
+      </form>
+      <div class="mg-results" aria-live="polite">
+        <div class="mg-cards">
+          <article class="mg-card">
+            <h3>Conventional loan</h3>
+            <p class="mg-big" id="mg-conv-pay"></p>
+            <p class="mg-big-label">a month, principal and interest</p>
+            <dl><div><dt>Down payment</dt><dd id="mg-conv-down"></dd></div><div><dt>Loan amount</dt><dd id="mg-conv-loan"></dd></div><div><dt>Payments over 10 years</dt><dd id="mg-conv-ten"></dd></div></dl>
+          </article>
+          <article class="mg-card mg-card-hecm">
+            <h3>HECM for Purchase</h3>
+            <p class="mg-big">$0<sup>*</sup></p>
+            <p class="mg-big-label">a month, no required mortgage payment</p>
+            <dl><div><dt>Estimated down payment</dt><dd id="mg-hecm-down"></dd></div><div><dt>Estimated HECM loan</dt><dd id="mg-hecm-loan"></dd></div><div><dt>Payments over 10 years</dt><dd>$0<sup>*</sup></dd></div></dl>
+          </article>
+        </div>
+        <div class="mg-bars">
+          <p class="mg-bars-title">Where the purchase price comes from</p>
+          <div class="mg-bar-row"><span>Conventional</span><div class="mg-bar"><i class="mg-bar-down" id="mg-bar-conv"></i></div></div>
+          <div class="mg-bar-row"><span>HECM</span><div class="mg-bar"><i class="mg-bar-down" id="mg-bar-hecm"></i></div></div>
+          <p class="mg-key"><span class="k-down">Your down payment</span><span class="k-loan">The loan</span></p>
+        </div>
+        <div class="mg-btns"><a class="btn" href="%s"%s>Get real numbers from Brandon</a><a class="btn mg-ghost" href="%s"%s>brandonhansenmortgage.com</a></div>
+      </div>
+    </div>
+    <div class="mg-notes">
+      <p><sup>*</sup>With a HECM you must be 62 or older and live in the home, and you still pay property taxes, homeowners insurance and HOA dues. Interest is added to the loan balance over time, so the balance grows; it is repaid when the home is sold or is no longer your primary residence.</p>
+      <p>Estimates only, for illustration. This is not a loan offer or a commitment to lend. Conventional figures are principal and interest and leave out taxes, insurance, HOA dues and mortgage insurance. HECM figures use HUD's published principal limit factors for the age and example rate you choose, before mortgage insurance and closing costs, which change the cash you need. Your own numbers depend on your credit, income, assets and the home.</p>
+    </div>
+    <script type="application/json" id="mg-plf">%s</script>
   </div>
 </section>
-%s''' % (full_hero("Mortgage options for seniors", eyebrow="Mortgage Options", src=V("hero.2y-1-elem3cii.jpg")), img(V("brandon-hansen.0156dosmff1qe.jpg"), "Portrait of Brandon Hansen"),
-         img(V("ccmc-logo.0n4e-3057h95z.png"), "Cherry Creek Mortgage logo", "partner-logo"), loans_html, chat_section("Have more questions?", "Reach out and a representative from Brandon Hansen and Associates will get back to you as soon as possible.")))
+<section class="mg-loans">
+  <div class="wrap">
+    <div class="mg-loans-head"><p class="mg-eyebrow">The loans</p><h2>Six ways to arrive</h2></div>
+    <div class="mg-loans-grid">%s</div>
+  </div>
+</section>
+<section class="mg-cta">
+  <div class="mg-cta-bg" aria-hidden="true">%s</div>
+  <div class="wrap mg-cta-inner">
+    <h2>Talk it through with Brandon</h2>
+    <p>Every situation is different. Brandon and his team will walk you through the options and the real numbers for your home.</p>
+    <div class="mg-btns"><a class="btn" href="%s"%s>Visit Brandon's Guild Mortgage page</a><a class="btn mg-ghost-light" href="%s">Call %s</a></div>
+    <p class="mg-legal">Brandon Hansen, NMLS ID #283559. 182 S Cottonwood, Toquerville, UT 84774. Guild Mortgage Company; Equal Housing Opportunity; Company NMLS ID 3274 (<a href="https://www.nmlsconsumeraccess.org/"%s>www.nmlsconsumeraccess.org</a>). All loans subject to underwriter approval. Terms and conditions apply, subject to change without notice.</p>
+  </div>
+</section>''' % (img("/assets/img/mortgage/hands.webp", "A couple holding hands as they walk through tall grass above the water", "mg-hero-img", "eager", priority=True), GUILD, ext,
+         img("/assets/img/mortgage/brandon.webp", "Portrait of Brandon Hansen", sizes="(max-width: 860px) 70vw, 380px"),
+         GUILD, ext, BH_TEL, BH_PHONE,
+         GUILD, ext, '<img src="/assets/img/mortgage/guild-mortgage.png" alt="Guild Mortgage" width="480" height="247" loading="lazy" decoding="async">',
+         BH_SITE, ext, '<img src="/assets/img/mortgage/brandon-hansen-associates.png" alt="Brandon Hansen and Associates" width="657" height="274" loading="lazy" decoding="async">',
+         img("/assets/img/mortgage/hikers.webp", "A couple hiking together through golden hills", sizes="100vw"),
+         GUILD, ext, BH_SITE, ext, plf.replace("</", "<\\/"), mg_loans_html,
+         img("/assets/img/mortgage/dunes.webp", "", sizes="100vw"),
+         GUILD, ext, BH_TEL, BH_PHONE, ext), body_class="mg-page")
 
     # ============================================================== ENERGY
     add("/energy", "Energy Efficient Homes", "How SunRiver builds energy efficient homes, measured with the HERS Index and verified by independent testing.", "homes", '''

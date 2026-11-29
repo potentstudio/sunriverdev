@@ -42,7 +42,8 @@ REDIRECTS = """
 /contact.html                            /contact-us                    301
 /discovery-villas.html                   /discovery-villas              301
 /founders-club.html                      /founders-club                 301
-/no-mortgage-payments-for-life.html      /no-mortgage-payments-for-life 301
+/no-mortgage-payments-for-life.html      /mortgage                      301
+/no-mortgage-payments-for-life           /mortgage                      301
 /energy.html                             /energy                        301
 /bucketlist-living.html                  /bucketlistliving              301
 /privacy-policy.html                     /privacy-policy                301
@@ -61,7 +62,7 @@ REDIRECTS = """
 /bucketlist-living/*                     /bucketlistliving/:splat       301
 /calendar                                /bucketlistliving              302
 /calendar/*                              /bucketlistliving              302
-/mortgage-options                        /no-mortgage-payments-for-life 301
+/mortgage-options                        /mortgage                      301
 /bucketlistliving  page=:p               /bucketlistliving/page/:p      301!
 """
 PLAN_SLUGS = ["hamlet", "august", "tara", "evergreen", "elmwood", "astoria", "amberly"]
