@@ -3257,6 +3257,10 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 .mg-logos a { display: block; transition: opacity .2s; }
 .mg-logos a:hover { opacity: .75; }
 .mg-logos img { display: block; width: auto; height: 57px; }
+/* both logos in gray, so they sit quietly beside the portrait (Clark, Nov 2026) */
+.mg-logos img { filter: grayscale(1); opacity: .42; transition: opacity .2s; }
+.mg-logos a:hover { opacity: 1; }
+.mg-logos a:hover img, .mg-logos a:focus-visible img { opacity: .8; }
 .mg-logos a + a img { height: 59px; }
 /* a full-width photo with one line from Brandon on it */
 .mg-band { position: relative; display: flex; align-items: center; min-height: 520px; overflow: hidden; color: #FFFFFF; }
