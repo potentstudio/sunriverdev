@@ -142,29 +142,38 @@
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- Header on scroll (like tripointehomes.com): logo and nav scroll away with the page.
-  // Scrolling back up brings the nav pill back, floating at the top, without the logo; at the very top
-  // the full header (logo included) is back in place.
+  // ---------- Header on scroll: logo and nav scroll away with the page. Past that point the nav pill (without the
+  // logo) is fixed to the top and moves with your scrolling (Clark, Nov 2026): scroll up 30px and 30px of it slides
+  // into view, scroll down and it slides away at the same speed, like a phone browser's toolbar. When scrolling stops
+  // part-way it settles to fully shown or fully hidden. At the very top the full header (logo included) is back in place.
   if (header) {
     var lastY = window.scrollY || 0, ticking = false, H = function () { return header.offsetHeight + 40; };
+    var off = 0, hideH = 0, settleT = null; // off: how many px of the fixed header are pushed off the top (0 shown, hideH hidden)
+    var setOff = function (v, anim) {
+      off = v;
+      header.classList.toggle('is-anim', !!anim && !reduced);
+      header.classList.toggle('is-shown', off < hideH);
+      header.style.transform = 'translateY(' + (-off) + 'px)';
+    };
+    var settle = function () { if (header.classList.contains('is-fixed') && off > 0 && off < hideH) setOff(off < hideH / 2 ? 0 : hideH, true); };
     var onScroll = function () {
       ticking = false;
       var y = window.scrollY || window.pageYOffset, dy = y - lastY;
+      lastY = y;
       var menuOpen = header.getAttribute('data-menu') === 'open';
       if (y <= 4) {
         header.classList.remove('is-fixed', 'is-shown', 'is-anim');
+        header.style.transform = ''; off = 0;
       } else if (!header.classList.contains('is-fixed')) {
-        if (y > H()) { header.classList.add('is-fixed'); void header.offsetWidth; header.classList.add('is-anim'); }
-      } else if (Math.abs(dy) > 4 && !menuOpen) {
-        if (dy < 0) header.classList.add('is-shown');
-        else {
-          header.classList.remove('is-shown');
-          header.querySelectorAll('.nav-item[data-open="true"]').forEach(function (n) { n.setAttribute('data-open', 'false'); var b = n.querySelector('.nav-link'); if (b) b.setAttribute('aria-expanded', 'false'); });
-        }
+        if (y > H()) { header.classList.add('is-fixed'); hideH = Math.ceil(header.offsetHeight * 1.1); setOff(hideH); }
+      } else if (dy !== 0 && !menuOpen) {
+        setOff(Math.max(0, Math.min(hideH, off + dy)));
+        if (dy > 0 && off > 8) header.querySelectorAll('.nav-item[data-open="true"]').forEach(function (n) { n.setAttribute('data-open', 'false'); var b = n.querySelector('.nav-link'); if (b) b.setAttribute('aria-expanded', 'false'); });
+        clearTimeout(settleT); settleT = setTimeout(settle, 160);
       }
-      if (Math.abs(dy) > 4) lastY = y;
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    window.addEventListener('resize', function () { if (header.classList.contains('is-fixed')) { var was = off >= hideH; hideH = Math.ceil(header.offsetHeight * 1.1); setOff(was ? hideH : Math.min(off, hideH)); } });
     onScroll();
   }
 
