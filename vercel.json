@@ -77,6 +77,11 @@
       "permanent": true
     },
     {
+      "source": "/discovery-villas/book",
+      "destination": "/discovery-villas?book=1",
+      "permanent": false
+    },
+    {
       "source": "/founders-club.html",
       "destination": "/founders-club",
       "permanent": true

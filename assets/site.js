@@ -461,8 +461,8 @@
       var im = a.querySelector('img');
       // photos that sit side by side (same parent) open as one set with arrows; a zoomable drawing opens alone
       var group = a.hasAttribute('data-zoom') ? [] : Array.prototype.filter.call(a.parentNode.children, function (el) { return el.matches && el.matches('a[data-lightbox]:not([data-zoom])'); });
-      var items = group.map(function (el) { var i = el.querySelector('img'); return { src: el.getAttribute('href'), alt: i ? i.alt : '' }; });
-      openLightbox(a.getAttribute('href'), im ? im.alt : '', a.hasAttribute('data-zoom'), items, group.indexOf(a));
+      var items = group.map(function (el) { var i = el.querySelector('img'); return { src: el.getAttribute('href'), alt: i ? i.alt : (el.getAttribute('data-alt') || '') }; });
+      openLightbox(a.getAttribute('href'), im ? im.alt : (a.getAttribute('data-alt') || ''), a.hasAttribute('data-zoom'), items, group.indexOf(a));
     });
   });
 
@@ -1226,16 +1226,66 @@ document.querySelectorAll("[data-yt]").forEach(function (b) {
   });
 })();
 
-// Discovery Villas booking form: checkout is two nights after arrival
+// Discovery Villas booking form: checkout is two nights after arrival (a page can hold the form twice)
 (function () {
-  var a = document.getElementById("dv-arrive"), d = document.getElementById("dv-depart");
-  if (!a || !d) return;
   var iso = function (x) { return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); };
-  a.addEventListener("change", function () {
-    if (!a.value) { d.value = ""; return; }
-    var p = a.value.split("-"), x = new Date(+p[0], +p[1] - 1, +p[2] + 2);
-    d.value = iso(x);
+  document.querySelectorAll(".dvb-form").forEach(function (f) {
+    var a = f.querySelector('[name="date_of_requested_stay"]'), d = f.querySelector('[name="checkout"]');
+    if (!a || !d) return;
+    a.addEventListener("change", function () {
+      if (!a.value) { d.value = ""; return; }
+      var p = a.value.split("-"), x = new Date(+p[0], +p[1] - 1, +p[2] + 2);
+      d.value = iso(x);
+    });
   });
+})();
+
+// Discovery Villas popup: every "Request your stay" button ([data-dv-book]) opens the request form in a popup.
+// The X, the Escape key or a click outside closes it; the Tab key stays inside it while it is open.
+(function () {
+  var modal = document.getElementById("dv-book-modal");
+  if (!modal) return;
+  var box = modal.querySelector(".dvn-modal-box"), opener = null, prev = "";
+  function close() {
+    modal.classList.remove("is-in");
+    setTimeout(function () { modal.hidden = true; }, 220);
+    document.documentElement.style.overflow = prev;
+    document.removeEventListener("keydown", onKey);
+    if (opener && opener.focus) opener.focus();
+  }
+  function onKey(e) {
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    var f = Array.prototype.filter.call(box.querySelectorAll("button, input, select, textarea, a[href]"), function (el) { return !el.disabled && el.tabIndex !== -1 && el.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+  function open(from) {
+    opener = from; prev = document.documentElement.style.overflow;
+    modal.hidden = false; modal.scrollTop = 0;
+    document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { modal.classList.add("is-in"); }); });
+    document.addEventListener("keydown", onKey);
+    var first = box.querySelector("input:not([type=hidden])");
+    if (first) first.focus({ preventScroll: true });
+  }
+  document.querySelectorAll("[data-dv-book]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); open(b); }); });
+  modal.querySelector(".dvn-modal-x").addEventListener("click", close);
+  modal.addEventListener("mousedown", function (e) { if (e.target === modal) close(); });
+  if (/[?&]book(=|&|$)/.test(location.search) || location.hash === "#request") open(null); // old booking-page links land here
+})();
+
+// Discovery Villas "a day in the life" strip: starts in the middle so photos run off both edges; drag or scroll it
+(function () {
+  var reel = document.querySelector(".dvn-reel");
+  if (!reel) return;
+  function mid() { reel.scrollLeft = (reel.scrollWidth - reel.clientWidth) / 2; }
+  mid(); window.addEventListener("load", mid);
+  var down = null;
+  reel.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") down = { x: e.clientX, s: reel.scrollLeft }; });
+  window.addEventListener("pointermove", function (e) { if (down) reel.scrollLeft = down.s - (e.clientX - down.x); });
+  window.addEventListener("pointerup", function () { down = null; });
 })();
 
 // Forms: clear the red outline as soon as a flagged field gets a value

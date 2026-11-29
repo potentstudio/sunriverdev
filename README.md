@@ -46,6 +46,13 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   SunRiver Firelight homes also show the community map zoomed in on their homesite (`locator()` in `sitegen/lotmap.py`
   and the "Homesite locator" block in `assets/site.js`). Styles: the "Listing page" and "Photo viewer" blocks in
   `assets/styles.css`.
+- **Discovery Villas page** (`/discovery-villas`, in `sitegen/pages_main.py`; styles under "Discovery Villas page" in
+  `assets/styles.css`): Clark's own design. Every "Request your stay" button opens the request form in a popup
+  (`dv_book_form()` in `sitegen/lib.py`, shown twice on the page with different field ids; the "Discovery Villas
+  popup" block in `assets/site.js`). There is no separate booking page: `/discovery-villas/book` redirects to
+  `/discovery-villas?book=1`, which opens the popup. The "See progress photos" button opens the drone shots in
+  `assets/img/dv` (`progress-1.webp`, `progress-2.webp`; add more to the `progress` list). Pets are allowed (Clark,
+  Nov 29 2026), so the fine print no longer says otherwise.
 - **Tracking** (`TRACKING` in `sitegen/lib.py`): Google Tag Manager, Google Ads, Google Analytics, HubSpot, Microsoft Ads and
   the Meta pixel, the same ids as the old site. They load only on sunriver.com. To test elsewhere, run
   `localStorage.setItem("sr_track", "1")` in the browser console and reload.

@@ -703,12 +703,10 @@ def build_main(plans, listings):
          btn("Let's Talk", "/contact-us"), band(V("neighborhood-walk.2u4xr239zlka_.jpg"), "SunRiver members walking through the neighborhood"), chat_section(hs="founders")))
 
     # ============================================================== DISCOVERY VILLAS
-    # Clark, Nov 2026: laid out like the Discovery Villas page on the old sunriver.com (photo beside the offer, four villa
-    # photos, then three places to go), under the sitewide photo header, which stays. The request form is not on the page:
-    # "Request your stay" opens the fuller form at /discovery-villas/book (built in pages_cms.py).
-    dv_logo = '<img class="dv-logo" src="/assets/img/discovery-villas-logo.svg" alt="Discovery Villa" width="1148" height="451">'
+    # The pieces just below (logo, copy, fine print, photos, places) are still used by the Meta ad landing page further down.
+    dv_logo = '<img class="dv-logo" src="/assets/img/dv-logo.svg" alt="Discovery Villas" width="285" height="112">'
     dv_copy = "See SunRiver Firelight the way you'll live it. Spend three days and two nights in a designer-furnished villa and make this community your basecamp while you explore. Tour the homes, walk the neighborhood, and picture your greatest chapter, at your own pace, with no compromises."
-    dv_fine = '<p class="lp-fine">Introductory rate of $399 includes state and local taxes for dual occupancy. No pets allowed.</p>'
+    dv_fine = '<p class="lp-fine">Introductory rate of $399 includes state and local taxes for dual occupancy.</p>'
 
     dv_photos = [("dv-exterior", "A Discovery Villa at SunRiver Firelight from the street"), ("dv-great-room", "The great room and kitchen of a Discovery Villa"),
                  ("dv-bedroom", "A bedroom in a Discovery Villa"), ("dv-kitchen", "The kitchen and dining area of a Discovery Villa")]
@@ -722,40 +720,121 @@ def build_main(plans, listings):
               ["Explore Zion Canyon", "Walk the Art and Shop Corridor", "Relax at George Barker River Park"]),
              ("St. George", "24 min", "dv-st-george", "Red rock cliffs near St. George", "",
               ["Experience Broadway at Tuacahn Amphitheatre", "Explore Snow Canyon State Park", "Play in the water at Sand Hollow State Park"])]
-    dest_html = "".join('<div class="dv-dest"><div class="dv-dest-photo%s">%s<div class="dv-dest-title"><h3>%s</h3><span>%s</span></div></div><ul class="dv-dest-list">%s</ul></div>' % (
-        tone, img("/assets/img/lp/%s.webp" % f, alt), name, mins, "".join("<li>%s</li>" % x for x in todo)) for name, mins, f, alt, tone, todo in dests)
 
-    add("/discovery-villas", "Discovery Villas", "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight. Tour the homes for $399.", "visit", '''
-%s
-<section class="section sand lp-dv dv-offer">
-  <div class="wrap lp-dv-grid">
-    <div class="lp-dv-photo">%s</div>
-    <div class="stack lp-dv-copy">
-      %s
-      <hr class="rule">
-      <h2 class="lp-dv-title">Consider It Undercover Research</h2>
+    # Clark's redesign, Nov 2026 (his own mockup): a dark band with the headline, the photo with the offer and logo
+    # cards on it, six villa photos, "a day in the life" as a strip of shaped photos with a guest quote, the Clubhouse
+    # rendering with a link to the progress photos, and the request form on a blurred photo at the bottom. Every
+    # "Request your stay" button opens that same form in a popup (site.js "Discovery Villas popup"); there is no
+    # separate booking page any more.
+    X = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>'
+    dvn_offer = "Stay in a designer-furnished villa at SunRiver Firelight and make the community your basecamp. Tour the model homes, walk the neighborhood and see what a regular Tuesday looks like."
+    dvn_shots = [("/assets/img/dv/villas-street.webp", "The Discovery Villas street at SunRiver Firelight from the air, with the mesas beyond"),
+                 ("/assets/img/lp/dv-exterior.webp", "A Discovery Villa at SunRiver Firelight from the street"),
+                 ("/assets/img/lp/dv-great-room.webp", "The great room and kitchen of a Discovery Villa"),
+                 ("/assets/img/lp/dv-kitchen.webp", "The kitchen and dining area of a Discovery Villa"),
+                 ("/assets/img/lp/dv-bedroom.webp", "A bedroom in a Discovery Villa"),
+                 (FG("dv-firepit"), "SunRiver members around the fire pit at the Discovery Villas")]
+    dvn_grid = "".join('<a class="dvn-shot" href="%s" data-lightbox>%s</a>' % (src, img(src, alt, sizes="(max-width: 700px) 50vw, 340px")) for src, alt in dvn_shots)
+
+    def tile(shape, src, alt, caption, pos=""):
+        pic = img(src, alt, attrs='style="object-position:%s"' % pos if pos else "", sizes="440px") if src else '<span class="dvn-need">[PENDING]<br>photo needed</span>'
+        return '<figure class="dvn-tile dvn-%s%s">%s<figcaption>%s</figcaption></figure>' % (shape, "" if src else " is-empty", pic, caption)
+    quote = '''<div class="dvn-stack">
+      <figure class="dvn-tile dvn-oval">%s</figure>
+      <blockquote class="dvn-quote"><p>The Discovery Villas were a great way for us to get to know SunRiver's newest community in Toquerville, UT.</p>
+        <footer><span><strong>Rob L.</strong>Stayed at a Discovery Villa</span></footer></blockquote>
+    </div>''' % img("/assets/img/dv/pickleball.webp", "Four SunRiver members talking and laughing beside the pickleball courts", sizes="320px")
+    dvn_reel = (tile("round", "/assets/img/dv/fitness.webp", "Two SunRiver members at the exercise machines in a fitness center", "Fitness center<small>Coming spring 2027</small>", "18% 50%")
+                + tile("tall", V("neighborhood-walk.2u4xr239zlka_.jpg"), "SunRiver members walking through the neighborhood", "A walk down main street")
+                + tile("tall", FG("lo-couple"), "SunRiver members on a mountain bike ride", "Mountain bike ride")
+                + quote
+                + tile("tall", "/assets/img/dv/sxs.webp", "A side-by-side crossing a stream on a red dirt trail near Toquerville", "SXS ride in Toquerville", "45% 40%"))
+    # progress photos: the button opens the first, the rest follow in the same popup (site.js lightbox sets)
+    progress = [("/assets/img/dv/progress-1.webp", "Drone view of the Clubhouse under construction, with the pickleball courts beside it and the mountains behind"),
+                ("/assets/img/dv/progress-2.webp", "Drone view from directly above the Clubhouse site and its four pickleball courts")]
+    dvn_progress = '<a class="btn" href="%s" data-lightbox data-alt="%s">See progress photos</a>' % progress[0] + "".join(
+        '<a href="%s" data-lightbox data-alt="%s" hidden></a>' % p for p in progress[1:])
+    order = {"Springdale": 0, "St. George": 1, "Cedar City": 2}
+    dvn_near = "".join('''<article class="dvn-place"><div class="dvn-place-photo">%s<span class="dvn-mins"><b>%s</b> drive</span></div><h3>%s</h3><ul>%s</ul></article>''' % (
+        img("/assets/img/lp/%s.webp" % f, alt, sizes="(max-width: 860px) 100vw, 330px"), mins, name, "".join("<li>%s</li>" % x for x in todo))
+        for name, mins, f, alt, tone, todo in sorted(dests, key=lambda d: order[d[0]]))
+    dvn_summary = '''<p class="dvn-eyebrow">Discovery Villas</p>
+      <h2>Three days.<br> Two nights.<br> <span>$399.</span></h2>
       <p>%s</p>
-      <p class="serif price-callout">3 days, 2 nights - $399</p>
-      <div class="btn-row"><a class="btn" href="/discovery-villas/book">Request your stay</a><a class="btn blue-btn" href="%s">Or call us %s</a></div>
+      <ul class="dvn-list">
+        <li>A designer-furnished villa, right in the community</li>
+        <li>Time to tour the model homes at your own pace</li>
+        <li>Zion National Park 31 minutes away</li>
+      </ul>
+      <p class="dvn-call">Rather talk it through? Call <a href="%s">%s</a></p>
+      <p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy.</p>''' % (dvn_offer, PHONE_TEL, PHONE)
+
+    add("/discovery-villas", "Discovery Villas", "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight. Tour the homes for $399.", "visit-overlay", '''
+<section class="dvn-top">
+  <div class="wrap"><div class="dvn-title"><h1>Consider it <span>Undercover</span> Research</h1><p>Discovery Villas</p></div></div>
+</section>
+<section class="dvn-hero">
+  %s
+  <div class="wrap dvn-cards">
+    <div class="dvn-card dvn-offer">
+      <p class="dvn-nights">3 Days<br>2 Nights</p>
+      <p class="dvn-price">$399</p>
+      <p class="dvn-blurb">%s</p>
+      <button type="button" class="btn" data-dv-book>Request your stay today!</button>
+    </div>
+    <div class="dvn-card dvn-brand">
       %s
+      <a class="dvn-phone" href="%s">Call us at %s</a>
     </div>
   </div>
 </section>
-<section class="section">
-  <div class="wrap lp-gallery">%s</div>
-</section>
-<section class="section sand dv-close">
-  <div class="wrap stack-lg">
-    <div class="center"><h2 class="display">Close to everything that makes Southern Utah special</h2></div>
-    <div class="dv-dest-grid">%s</div>
-    <div class="center btn-row" style="justify-content:center"><a class="btn" href="/discovery-villas/book">Request your stay</a><a class="btn blue-btn" href="%s">Call to book your stay</a></div>
+<section class="dvn-gallery">
+  <div class="wrap">
+    <h2>Explore your new home for the weekend!</h2>
+    <div class="dvn-grid">%s</div>
   </div>
-</section>''' % (full_hero("Discovery Villas", src=FG("fl-trails"), alt="Red rock and trail country around SunRiver Firelight", pos="50% 55%"),
-         img(FG("dv-firepit"), "SunRiver members around the fire pit at the Discovery Villas"), dv_logo, dv_copy,
-         PHONE_TEL, PHONE, dv_fine, dv_gallery, dest_html, PHONE_TEL), body_class="dv-yellow")
+</section>
+<section class="dvn-day">
+  <div class="wrap dvn-day-head">
+    <div><p class="dvn-eyebrow">Discovery Villas</p><h2>A day in the life at SunRiver Firelight</h2></div>
+    <button type="button" class="btn" data-dv-book>Reserve your stay today!</button>
+  </div>
+  <div class="dvn-reel" tabindex="0" aria-label="A day in the life at SunRiver Firelight, in photos"><div class="dvn-track">%s</div></div>
+</section>
+<section class="dvn-near">
+  <div class="wrap">
+    <div class="dvn-near-head"><p class="dvn-eyebrow">From your basecamp</p><h2>Close to everything that makes Southern Utah special</h2></div>
+    <div class="dvn-near-grid">%s</div>
+  </div>
+</section>
+<section class="dvn-club">
+  %s
+  <div class="wrap"><div class="dvn-club-card"><p><strong>Phase 1 of the Clubhouse will be completed in spring 2027.</strong> It will bring a fitness center, social gathering rooms, auxiliary fitness rooms, a lap pool and four pickleball courts.</p><div class="dvn-progress">%s</div></div></div>
+</section>
+<section class="dvn-book" id="book">
+  <div class="dvn-book-bg" aria-hidden="true">%s</div>
+  <div class="wrap dvn-book-grid">
+    <div class="dvn-summary">%s</div>
+    %s
+  </div>
+</section>
+<div class="dvn-modal" id="dv-book-modal" role="dialog" aria-modal="true" aria-labelledby="dv-book-title" hidden>
+  <div class="dvn-modal-box">
+    <button type="button" class="dvn-modal-x" aria-label="Close">%s</button>
+    <p class="dvn-eyebrow">Discovery Villas</p>
+    <h2 id="dv-book-title">Request your stay</h2>
+    <p class="dvn-modal-sub">Three days, two nights, $399. Tell us when you would like to come and we will be in touch to confirm.</p>
+    %s
+    <p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy.</p>
+  </div>
+</div>''' % (img("/assets/img/dv/hero.webp", "A couple relaxing on the sofa with their dog in a designer-furnished living room", "dvn-hero-img", "eager", priority=True),
+         dvn_offer, dv_logo, PHONE_TEL, PHONE, dvn_grid, dvn_reel, dvn_near,
+         img(V("clubhouse-rendering.1ka003naw87xl.jpg"), "Rendering of the future Clubhouse at SunRiver Firelight", "dvn-club-img"),
+         dvn_progress, img(FG("fl-trails"), "", sizes="100vw"), dvn_summary, dv_book_form("villas"),
+         X, dv_book_form("villas", uid="dvm")), body_class="dv-yellow dvn-page")
 
     # Ad landing page (Meta ads send people to /discovery-villas-meta): the same offer and photos without the photo
-    # header, with the full request-a-stay form from /discovery-villas/book (Clark, Nov 2026) feeding the landing page's
+    # header, with the same request-a-stay form as the Discovery Villas page (Clark, Nov 2026) feeding the landing page's
     # own HubSpot form. Its drive-time cards are the ones the page launched with.
     near = [("5 min", "Groceries", "Stock the kitchen in La Verkin, just down the road."),
             ("13 min", "Urgent care", "Care close by, whenever you need it."),

@@ -1335,33 +1335,6 @@ def build_design():
         img(K(exterior, 2400), "The Astoria model home at SunRiver Firelight", "dz-cta-img")))
 
 
-# ================================================================== DISCOVERY VILLAS: request a stay (form)
-def build_dv_book():
-    """Request-a-stay form for the Discovery Villas. It feeds the HubSpot Discovery Villas form: name, email, mobile phone and
-    the arrival date. Checkout, guests and notes ride along in the message. Checkout fills in from the arrival date (2 nights)."""
-    add("/discovery-villas/book", "Request a Discovery Villas Stay", "Request three days and two nights in a designer-furnished Discovery Villa at SunRiver Firelight for $399.", "visit", """
-<section class="fah-hero li-hero dvb-hero">
-  %s
-  <div class="wrap fah-hero-inner"><h1>Request your stay</h1></div>
-</section>
-<section class="dvb">
-  <div class="wrap dvb-grid">
-    <aside class="dvb-summary">
-      <p class="li-eyebrow">Discovery Villas</p>
-      <h2>Three days.<br> Two nights.<br> <span>$399.</span></h2>
-      <p>Stay in a designer-furnished villa at SunRiver Firelight and make the community your basecamp. Tour the model homes, walk the neighborhood and see what a regular Tuesday looks like.</p>
-      <ul class="dvb-list">
-        <li>A designer-furnished villa, right in the community</li>
-        <li>Time to tour the model homes at your own pace</li>
-        <li>Zion National Park 31 minutes away</li>
-      </ul>
-      <p class="dvb-call">Rather talk it through? Call <a href="%s">%s</a></p>
-    </aside>
-    %s
-  </div>
-</section>""" % (img(FG("dv-living"), "Inside a designer-furnished Discovery Villa", "fah-hero-img", "eager"), PHONE_TEL, PHONE, dv_book_form("villas")))
-
-
 # ================================================================== DISCOVERY VILLAS V2 (draft beside the current page)
 def build_dv_v2():
     """Discovery Villas v2, in the Live In / Out / On style. Copy adapted from the Discovery Home print flier
@@ -1413,7 +1386,7 @@ def build_dv_v2():
     <p class="li-eyebrow">Three nights at SunRiver Firelight</p>
     <h2>Test drive your<br> next chapter.</h2>
     <p class="li-serif"><strong><mark>Somebody decided this was the slowing-down part.</mark> They did not ask you.</strong> Retirement is supposed to mean quiet mornings and an empty calendar. Then you see who is out on the trail early on a Tuesday. We built a place for people who are not finished, and we want you to test drive it.</p>
-    <div class="li-btns"><a class="li-btn solid" href="/discovery-villas/book">Request your stay</a><a class="li-btn" href="%s">Call %s</a></div>
+    <div class="li-btns"><a class="li-btn solid" href="/discovery-villas?book=1">Request your stay</a><a class="li-btn" href="%s">Call %s</a></div>
    </div>
    <div class="dv2-collage">
      <div class="dv2-col-main">%s</div>
@@ -1437,7 +1410,7 @@ def build_dv_v2():
           <li><strong>Check in 3:00 p.m.</strong>Checkout 11:00 a.m. on the morning you go.</li>
           <li><strong>No one scheduling your days</strong>Tour the model homes and the Design Center on your own time.</li>
         </ul>
-        <div class="li-btns"><a class="li-btn solid" href="/discovery-villas/book">Request your stay</a></div>
+        <div class="li-btns"><a class="li-btn solid" href="/discovery-villas?book=1">Request your stay</a></div>
       </div>
     </div>
     <div class="lo-weather dv2-near">
@@ -1455,7 +1428,7 @@ def build_dv_v2():
   <svg class="li-wave" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250 C 260 120, 520 120, 760 210 S 1220 300, 1440 160 L1440 360 L0 360 Z" fill="#fff" fill-opacity=".07"/><path d="M0 110 C 300 30, 560 60, 820 140 S 1260 200, 1440 60 L1440 0 L0 0 Z" fill="#fff" fill-opacity=".05"/></svg>
   <div class="wrap li-visit-inner">
     <h2>Two days. Nobody scheduling them.</h2>
-    <div class="li-btns center"><a class="li-btn light" href="/discovery-villas/book">Request your stay</a><a class="li-btn white" href="%s">Call %s</a></div>
+    <div class="li-btns center"><a class="li-btn light" href="/discovery-villas?book=1">Request your stay</a><a class="li-btn white" href="%s">Call %s</a></div>
   </div>
 </section>
 <section class="li-ready dv2-days" id="itinerary">
@@ -1487,7 +1460,7 @@ def build_dv_v2():
   %s
   <div class="wrap dz-cta-inner">
     <h2>Go write your next chapter.</h2>
-    <div class="li-btns center"><a class="li-btn white" href="/discovery-villas/book">Request your stay</a><a class="li-btn light" href="%s">Call %s</a></div>
+    <div class="li-btns center"><a class="li-btn white" href="/discovery-villas?book=1">Request your stay</a><a class="li-btn light" href="%s">Call %s</a></div>
   </div>
 </section>""" % (
         img(FG("dv-living"), "Inside a furnished Discovery Villa at SunRiver Firelight", "fah-hero-img", "eager"),
