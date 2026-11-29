@@ -2987,7 +2987,7 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 /* the header sits on the dark band: white wordmark, yellow rays (site.js would otherwise pick colours for a light page) */
 .dvn-page .site-header { --logo-word: #FFFFFF !important; --logo-accent: var(--sun-yellow) !important; }
 .dvn-page .site-header[data-menu="open"] { --logo-word: #325A96 !important; }
-.dvn-page .btn[data-dv-book], .dvn-progress .btn { min-height: 46px; padding: 0 28px; font-size: 15px; letter-spacing: -0.01em; text-transform: none; }
+.dvn-page .btn[data-dv-book], .dvn-progress .btn { min-height: 46px; padding: 0 28px; font-size: 15px; letter-spacing: -0.01em; text-transform: none; white-space: nowrap; }
 .dvn-eyebrow { max-width: none; margin: 0; color: var(--sun-yellow); font: 500 22px/1.2 var(--font-display); letter-spacing: -0.01em; }
 .dvn-fine { max-width: none; margin: 18px 0 0; font-size: 13px; line-height: 1.5; opacity: .85; }
 .dvn-top { position: relative; z-index: 2; margin-bottom: -30px; padding: 232px 0 128px; border-radius: 0 0 30px 30px; background: linear-gradient(180deg, #122B4A 0%, #1A3961 52%, #2C4E84 100%); box-shadow: 0 10px 30px rgba(20, 50, 80, .25); text-align: center; }
@@ -2998,15 +2998,16 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 /* The photo is placed to Clark's crop (Nov 29): shown a little larger than the screen and moved up and left, so the
    couple's heads sit just above the cards, the dog shows whole on the left and the cards sit in the middle. The
    numbers are shares of the screen width, so the picture keeps that framing at every desktop width. */
-.dvn-hero { position: relative; height: calc(44.6vw + 30px); min-height: 520px; overflow: hidden; background: #E9E3DB; }
+.dvn-hero { position: relative; height: calc(44.6vw + 30px); min-height: 550px; overflow: hidden; background: #E9E3DB; }
 .dvn-hero-img { position: absolute; top: calc(30px - 16.8vw); left: -5.7%; display: block; width: 116.5%; max-width: none; height: auto; }
 .dvn-cards { position: absolute; top: calc(46px + 8.97vw); left: 0; right: 0; display: flex; justify-content: center; align-items: stretch; gap: 12px; }
 .dvn-card { border-radius: 24px; background: #FAF5F0; box-shadow: 0 14px 40px rgba(20, 50, 80, .22); }
-.dvn-offer { display: flex; flex-direction: column; width: 266px; min-height: 342px; padding: 32px 28px 30px; }
+.dvn-offer { display: flex; flex-direction: column; width: 296px; min-height: 342px; padding: 32px 28px 30px; }
 .dvn-nights { max-width: none; margin: 0 0 0 10px; color: var(--sunriver-blue); font: 900 33px/1.02 var(--font-display); letter-spacing: -0.02em; }
 .dvn-price { max-width: none; margin: 2px 0 0 10px; color: var(--sun-yellow); font: 500 36px/1.1 var(--font-serif); letter-spacing: -0.01em; }
-.dvn-blurb { max-width: none; margin: 14px 4px 18px; color: #143250; font-size: 12.5px; line-height: 1.7; }
-.dvn-offer .btn { width: 100%; min-height: 32px; margin-top: auto; padding: 0 12px; font-size: 13px; }
+.dvn-blurb { max-width: none; margin: 14px 4px 20px; color: #143250; font-size: 14.5px; line-height: 1.6; }
+/* the button keeps the page's button text size (15px); narrow side padding and nowrap keep it on one line */
+.dvn-page .dvn-offer .btn[data-dv-book] { width: 100%; min-height: 46px; margin-top: auto; padding: 0 8px; font-size: 15px; }
 .dvn-brand { display: grid; align-content: center; justify-items: center; gap: 34px; width: 514px; padding: 30px; }
 .dvn-brand .dv-logo { display: block; width: 326px; max-width: 100%; height: auto; margin: 0; }
 .dvn-phone { color: var(--sun-yellow); font: 500 24px/1.2 var(--font-serif); text-decoration: none; }
@@ -3113,14 +3114,14 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
   .dvn-hero-img { position: static; width: 100%; height: 360px; object-fit: cover; object-position: 62% 30%; }
   .dvn-cards { position: relative; top: auto; flex-direction: column; align-items: stretch; margin-top: -70px; padding-bottom: 8px; }
   .dvn-offer { min-height: 0; }
-  .dvn-offer .btn { min-height: 46px; margin-top: 4px; font-size: 15px; }
+  .dvn-page .dvn-offer .btn[data-dv-book] { min-height: 46px; margin-top: 4px; font-size: 15px; }
   .dvn-nights, .dvn-price { margin-left: 0; }
   .dvn-blurb { margin-left: 0; margin-right: 0; }
   .dvn-offer, .dvn-brand { width: auto; }
   .dvn-brand { gap: 20px; padding: 34px 24px; }
   .dvn-brand .dv-logo { width: 230px; }
   .dvn-phone { font-size: 21px; }
-  .dvn-blurb { font-size: 15px; line-height: 1.6; }
+  .dvn-blurb { font-size: 16px; line-height: 1.6; }
   .dvn-gallery { padding: 64px 0 72px; }
   .dvn-gallery h2 { margin-bottom: 26px; font-size: 21px; }
   .dvn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
