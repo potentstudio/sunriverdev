@@ -742,7 +742,7 @@ def build_main(plans, listings):
     quote = '''<div class="dvn-stack">
       <figure class="dvn-tile dvn-oval">%s</figure>
       <blockquote class="dvn-quote"><p>The Discovery Villas were a great way for us to get to know SunRiver's newest community in Toquerville, UT.</p>
-        <footer><span><strong>Rob L.</strong>Stayed at a Discovery Villa</span></footer></blockquote>
+        <footer><img class="dvn-face" src="/assets/img/dv/guest.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>Rob L.</strong>Stayed at a Discovery Villa</span></footer></blockquote>
     </div>''' % img("/assets/img/dv/pickleball.webp", "Four SunRiver members talking and laughing beside the pickleball courts", sizes="320px")
     dvn_reel = (tile("round", "/assets/img/dv/fitness.webp", "Two SunRiver members at the exercise machines in a fitness center", "Fitness center<small>Coming spring 2027</small>", "18% 50%")
                 + tile("tall", V("neighborhood-walk.2u4xr239zlka_.jpg"), "SunRiver members walking through the neighborhood", "A walk down main street")
