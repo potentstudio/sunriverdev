@@ -745,7 +745,7 @@ def build_main(plans, listings):
         <footer><img class="dvn-face" src="/assets/img/dv/guest.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>Rob L.</strong>Stayed at a Discovery Villa</span></footer></blockquote>
     </div>''' % img("/assets/img/dv/pickleball.webp", "Four SunRiver members talking and laughing beside the pickleball courts", sizes="320px")
     dvn_reel = (tile("round", "/assets/img/dv/fitness.webp", "Two SunRiver members at the exercise machines in a fitness center", "Fitness center<small>Coming spring 2027</small>", "18% 50%")
-                + tile("tall", V("neighborhood-walk.2u4xr239zlka_.jpg"), "SunRiver members walking through the neighborhood", "A walk down main street")
+                + tile("tall", "/assets/img/dv/walk.webp", "A couple walking their dog along a tree-lined sidewalk", "A walk down main street")
                 + tile("tall", FG("lo-couple"), "SunRiver members on a mountain bike ride", "Mountain bike ride")
                 + quote
                 + tile("tall", "/assets/img/dv/sxs.webp", "A side-by-side crossing a stream on a red dirt trail near Toquerville", "SXS ride in Toquerville", "45% 40%"))
