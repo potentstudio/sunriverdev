@@ -342,7 +342,7 @@
   function openLightbox(src, alt, zoomable, items, index, onClose) {
     var set = !zoomable && items && items.length > 1 ? items : null, cur = set ? Math.max(0, index || 0) : 0;
     var box = document.createElement('div');
-    box.className = 'lightbox' + (zoomable ? ' is-zoom' : '') + (document.querySelector('.hd') ? ' lb-light' : '');
+    box.className = 'lightbox' + (zoomable ? ' is-zoom' : '') + (document.querySelector('.hd, .dvn-page') ? ' lb-light' : ''); // light backdrop on listings, floor plans and Discovery Villas
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', alt || 'Enlarged image');
