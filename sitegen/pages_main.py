@@ -642,18 +642,27 @@ def build_main(plans, listings):
     # ============================================================== PREVIOUS COMMUNITIES
     # Clark, Nov 2026: Contact Us shows only the SunRiver Firelight sales office. The St. George sales office and the two
     # HOA contacts that used to sit beside it live here, linked from the footer as "Previous Community Information".
+    # Each community is a card with its own logo (Clark's files, Nov 2026); the St. George sales office sits below them.
     add("/previous-communities", "Previous Community Information", "Contact information for SunRiver St. George and SunRiver Villas in St. George, Utah.", "", '''
 %s
 <section class="section">
   <div class="wrap stack-lg">
     <div class="stack"><h2 class="display">SunRiver St. George and <span class="yellow">SunRiver Villas</span></h2><hr class="rule"><p class="lede">Contact information for our previous communities in St. George, Utah. Looking for SunRiver Firelight? <a href="/contact-us">Contact the sales office</a>.</p></div>
-    <div class="grid cols-3 prev-offices">
-      <div class="office"><h3>SunRiver Communities Sales Office</h3><p>1404 W Sun River Pkwy, Suite #200<br>St. George, UT 84790</p><p>Mon to Fri 9am to 5pm<br>Sat and Sun closed</p></div>
-      <div class="office"><h3>SunRiver St. George HOA</h3><p>4275 Country Club Drive<br>St. George, UT 84790<br>(435) 287-3061<br><a href="https://pmprollc.com">pmprollc.com</a></p></div>
-      <div class="office"><h3>SunRiver Villas HOA</h3><p>1404 W Sun River Pkwy, Suite #250<br>St. George, UT 84790<br>(435) 773-6456<br><a href="http://www.swmlife.com">swmlife.com</a></p></div>
+    <div class="prev-offices">
+      <article class="prev-card">
+        <div class="prev-logo">%s</div>
+        <div class="office"><h3>SunRiver St. George HOA</h3><p>4275 Country Club Drive<br>St. George, UT 84790<br>(435) 287-3061<br><a href="https://pmprollc.com">pmprollc.com</a></p></div>
+      </article>
+      <article class="prev-card">
+        <div class="prev-logo">%s</div>
+        <div class="office"><h3>SunRiver Villas HOA</h3><p>1404 W Sun River Pkwy, Suite #250<br>St. George, UT 84790<br>(435) 773-6456<br><a href="http://www.swmlife.com">swmlife.com</a></p></div>
+      </article>
     </div>
+    <div class="office prev-sales"><h3>SunRiver Communities Sales Office</h3><p>1404 W Sun River Pkwy, Suite #200<br>St. George, UT 84790</p><p>Mon to Fri 9am to 5pm<br>Sat and Sun closed</p></div>
   </div>
-</section>''' % full_hero("Previous Community Information", src="/assets/img/previous-communities-hero.webp", alt="", pos="50% 38%"))
+</section>''' % (full_hero("Previous Community Information", src="/assets/img/previous-communities-hero.webp", alt="", pos="50% 38%"),
+                   img("/assets/img/prev/sunriver-st-george.webp", "SunRiver St. George logo", sizes="(max-width: 700px) 60vw, 300px"),
+                   img("/assets/img/prev/sunriver-villas.webp", "SunRiver Villas logo", sizes="(max-width: 700px) 60vw, 300px")))
 
     # ============================================================== FOUNDERS CLUB
     add("/founders-club", "Founders Club", "Join the SunRiver Firelight Founders Club: two years of HOA dues paid by SunRiver and first pick of premium homesites for the first 74 homeowners.", "visit", '''
