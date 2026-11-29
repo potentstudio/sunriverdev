@@ -762,6 +762,7 @@ def build_main(plans, listings):
     # confirmed (groceries about 5 min, St. George 24, Zion 31), and the $399 rate is for two guests ("dual occupancy").
     # The booking link opens the popup on this page.
     dvn_faqs = [("Does the home come fully furnished?", "Yes. Every Discovery Villa is fully furnished, and the kitchen is stocked with everything you need to cook. Just bring your personal belongings and a spirit of adventure."),
+                ("Which floor plan is the Discovery Villa?", 'Every Discovery Villa is our Hamlet floor plan, so your stay doubles as a test drive of a home you can buy. <a href="/floor-plans/hamlet">See the Hamlet floor plan</a>.'),
                 ("Can I use the garage?", "Yes. The one-car garage is yours during your stay. The two-car garage is reserved for SunRiver Firelight use."),
                 ("How far are groceries and restaurants?", "Davis Food and Drug is about 5 minutes away for groceries. Hurricane has plenty of restaurants about 12 minutes out, and St. George has even more just 24 minutes away."),
                 ("What does a stay cost?", "$399 covers your full stay for two guests, tax included: three days and two nights in a furnished SunRiver Firelight home."),
