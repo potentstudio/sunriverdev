@@ -583,7 +583,7 @@ def footer():
   %s
   <div class="wrap">
     <div class="footer-grid">
-      <div class="footer-brand">%s<p>182 Cottonwood Dr<br>Toquerville, UT 84774</p><p><a href="%s">Sales Office: %s</a></p>%s</div>
+      <div class="footer-brand">%s<p><a href="https://maps.app.goo.gl/hs8Xb41QEheGRwBE9" target="_blank" rel="noopener" aria-label="182 Cottonwood Dr, Toquerville, UT 84774: open in Google Maps">182 Cottonwood Dr<br>Toquerville, UT 84774</a></p><p><a href="%s">Sales Office: %s</a></p>%s</div>
       %s
     </div>
   </div>
