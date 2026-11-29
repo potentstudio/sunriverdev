@@ -699,6 +699,16 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
 .pill-nav .nav-link { font-size: 15px; letter-spacing: -0.03em; color: var(--sunriver-blue); padding: 6px 0; }
 .pill-nav .nav-link:hover { color: var(--sun-yellow-deep); }
 .pill-nav .chev { display: none; }
+/* Desktop: a small down arrow after the items that open a dropdown (Clark, Nov 2026). It turns to point up while
+   its dropdown is open. Drawn as a mask so it takes the link's colour and has rounded ends. */
+@media (min-width: 1021px) {
+  .pill-nav .nav-link { gap: 8px; }
+  .pill-nav .chev { display: block; width: 11px; height: 7px; margin-top: 2px; border: 0; background: currentColor; opacity: .62; transform: none; transition: transform .25s cubic-bezier(.2, .8, .2, 1), opacity .2s ease;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 7' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 1.3l4.3 4.2 4.3-4.2'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 7' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 1.3l4.3 4.2 4.3-4.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .pill-nav .nav-link:hover .chev, .pill-nav .nav-item[data-open="true"] .chev { opacity: 1; }
+  .pill-nav .nav-item[data-open="true"] .chev { transform: rotate(180deg); }
+}
 .pill-cta { display: grid; place-items: center; margin-left: -14px; width: 138px; height: 34px; border-radius: 14px; background: var(--sun-yellow); color: var(--white); font-size: 15px; letter-spacing: -0.03em; text-decoration: none; transition: background .2s; }
 .pill-cta:hover { background: var(--sun-yellow-deep); }
 /* Life at SunRiver dropdown, Figma "Home NAV Live In 3": a white card just under the pill, same width,
