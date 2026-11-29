@@ -62,6 +62,11 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   uses HUD's published principal limit factors in `sitegen/hecm_plf.json` (from hud.gov, for case numbers on or after
   October 2, 2017; replace the file if HUD issues new tables). The rate slider is the visitor's own example: SunRiver
   does not publish rates. The page replaced "Mortgage Options"; `/no-mortgage-payments-for-life` redirects to it.
+- **Footer** (`FOOTER_COLS` and `footer()` in `sitegen/lib.py`; styles under "Footer" in `assets/styles.css`): five
+  link columns that mirror the menu (Life at SunRiver, Homes, Solutions, Visit) plus Company, set on the right with
+  the logo, address, phone and social links on the left. Solutions holds Mortgage only until the Title & Escrow and
+  Warranty pages exist. Southern Utah, FAQ, History and Why SunRiver? are tabs on the About page (`ABOUT_TABS`),
+  so the footer links to About only.
 - **Tracking** (`TRACKING` in `sitegen/lib.py`): Google Tag Manager, Google Ads, Google Analytics, HubSpot, Microsoft Ads and
   the Meta pixel, the same ids as the old site. They load only on sunriver.com. To test elsewhere, run
   `localStorage.setItem("sr_track", "1")` in the browser console and reload.

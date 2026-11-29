@@ -559,14 +559,17 @@ SOCIAL = '''<div class="social">
   <a href="https://www.youtube.com/@sunriver_communities" aria-label="SunRiver on YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.8.3c-.4.1-1.4.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.6 1 1.8.2 7.5.2 7.5.2s4.6 0 7.8-.3c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15.1V8.5l6 3.3-6 3.3z"/></svg></a>
 </div>'''
 
+# The footer mirrors the menu (Clark, Nov 2026): one column per menu item, in the same order and with the same names,
+# then the company pages. Every link in the menu is here; the footer adds the pages the menu has no room for.
 FOOTER_COLS = [
-    ("Company", [("Why SunRiver?", "/why-sunriver"), ("About", "/about"), ("Southern Utah", "/southern-utah"), ("FAQ", "/faq"), ("History", "/history")]),
-    ("Find a Home", [("Homes for Sale", "/homes-for-sale"), ("Mortgage Options", "/mortgage"), ("Energy Efficient Homes", "/energy"), ("Design Center", "/design")]),
-    # Clark, Nov 2026: St. George and Villas are shown by name only (no link, no page); SunRiver Firelight is the one to explore
-    ("Communities", [("SunRiver St. George", None), ("SunRiver Firelight", "/sunriver-firelight"), ("SunRiver Villas", None)]),
-    # Clark, Nov 2026: the SunRiverToday.com and SRvillasToday.com links are gone; the St. George and Villas contacts are on their own page
-    ("Get in Touch", [("Contact Us", "/contact-us"), ("Bucketlistliving Blog", "/bucketlistliving"),
-                      ("Previous Community Information", "/previous-communities"), ("Privacy Policy", "/privacy-policy")]),
+    ("Life at SunRiver", [("Live In", "/live-in"), ("Live Out", "/live-out"), ("Live On", "/live-on"), ("SunRiver Firelight", "/sunriver-firelight"),
+                          ("Founders Club", "/founders-club"), ("Bucketlist Living", "/bucketlistliving")]),
+    ("Homes", [("Floor Plans", "/floor-plans"), ("Homes for Sale", "/homes-for-sale"), ("Design Center", "/design"), ("Energy Efficient <br class=\"f-br\">Homes", "/energy")]),
+    # Title & Escrow and Warranty join this column when their pages exist
+    ("Solutions", [("Mortgage", "/mortgage")]),
+    ("Visit", [("Discovery Villas", "/discovery-villas"), ("Contact Us", "/contact-us")]),
+    # Southern Utah, FAQ and History are tabs on the About page, so the footer links to About only (Clark, Nov 2026)
+    ("Company", [("About", "/about"), ("Previous Communities", "/previous-communities"), ("Privacy Policy", "/privacy-policy")]),
 ]
 
 
@@ -575,18 +578,16 @@ def footer():
     centered, the logo with address and phone on the left, four link columns."""
     from .figma_assets import FG
     cols = "".join('<div class="footer-col"><h2>%s</h2><ul>%s</ul></div>' % (
-        t, "".join(('<li><a href="%s"%s>%s</a></li>' % (h, ' class="italic"' if l == "Privacy Policy" else "", l)) if h else '<li><span class="footer-name">%s</span></li>' % l for l, h in links))
-        for t, links in FOOTER_COLS)
+        t, "".join('<li><a href="%s"%s>%s</a></li>' % (h, ' class="italic"' if l == "Privacy Policy" else "", l) for l, h in links)) for t, links in FOOTER_COLS)
     return '''<footer class="site-footer">
   %s
   <div class="wrap">
-    %s
     <div class="footer-grid">
-      <div class="footer-brand">%s<p>182 Cottonwood Dr<br>Toquerville, UT 84774</p><p><a href="%s">Sales Office: %s</a></p></div>
+      <div class="footer-brand">%s<p>182 Cottonwood Dr<br>Toquerville, UT 84774</p><p><a href="%s">Sales Office: %s</a></p>%s</div>
       %s
     </div>
   </div>
-</footer>''' % (img(FG("footer-photo"), "", "footer-bg"), SOCIAL, '<a class="footer-logo" href="/" aria-label="SunRiver Communities home">%s</a>' % LOGO_SVG, PHONE_TEL, PHONE, cols)
+</footer>''' % (img(FG("footer-photo"), "", "footer-bg"), '<a class="footer-logo" href="/" aria-label="SunRiver Communities home">%s</a>' % LOGO_SVG, PHONE_TEL, PHONE, SOCIAL, cols)
 
 
 FONTS = '''<style>
@@ -749,12 +750,18 @@ def sand_hero(eyebrow, title, sub="", tag="h1", src=None, alt="", pos="50% 40%")
     return full_hero(title, sub, eyebrow, src, alt, tag=tag, pos=pos)
 
 
-ABOUT_TABS = [("About Us", "/about"), ("Southern Utah", "/southern-utah"), ("FAQ", "/faq"), ("History", "/history")]  # same order as the footer
+# The About pages share this tab bar. "Why SunRiver?" joined it when the footer was reorganized (Clark, Nov 2026): the
+# footer links to About only, and every other company page is one tab away.
+ABOUT_TABS = [("About Us", "/about"), ("Why SunRiver?", "/why-sunriver"), ("Southern Utah", "/southern-utah"), ("FAQ", "/faq"), ("History", "/history")]
+
+
+def about_tabs(current):
+    tabs = "".join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if h == current else "", t) for t, h in ABOUT_TABS)
+    return '<nav class="tabbar" aria-label="About SunRiver"><ul>%s</ul></nav>' % tabs
 
 
 def yellow_hero(title_html, current, src=None, alt="", pos="50% 40%"):
-    tabs = "".join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if h == current else "", t) for t, h in ABOUT_TABS)
-    return full_hero(title_html, src=src, alt=alt, pos=pos) + '<nav class="tabbar" aria-label="About SunRiver"><ul>%s</ul></nav>' % tabs
+    return full_hero(title_html, src=src, alt=alt, pos=pos) + about_tabs(current)
 
 
 def photo_hero(eyebrow, title, sub, src, alt, cta=None, pos="50% 40%"):
