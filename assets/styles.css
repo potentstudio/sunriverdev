@@ -904,6 +904,8 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
 /* Header: white bar (inner pages) and photo overlay with the Founders tab */
 .on-light .pill-nav { background: rgba(255, 255, 255, .8); box-shadow: 0 4px 18px rgba(20, 40, 80, .08), inset 0 0 0 1px rgba(51, 90, 151, .08); }
 .pill-nav .nav-link[aria-current="page"] { color: var(--sunriver-blue); }
+/* ...but it still turns yellow under the pointer, like every other item (it used to stay blue) */
+.pill-nav .nav-link[aria-current="page"]:hover { color: var(--sun-yellow-deep); }
 .overlay-page main { padding-top: 0; }
 .sand-page main { background: #FAF5EF; }
 
