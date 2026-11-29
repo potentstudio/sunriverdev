@@ -758,6 +758,21 @@ def build_main(plans, listings):
     dvn_near = "".join('''<article class="dvn-place"><div class="dvn-place-photo">%s<span class="dvn-mins"><b>%s</b> drive</span></div><h3>%s</h3><ul>%s</ul></article>''' % (
         img("/assets/img/lp/%s.webp" % f, alt, sizes="(max-width: 860px) 100vw, 330px"), mins, name, "".join("<li>%s</li>" % x for x in todo))
         for name, mins, f, alt, tone, todo in sorted(dests, key=lambda d: order[d[0]]))
+    # Questions and answers are Clark's (Nov 29 2026). The drive times are the ones the rest of the site uses, which he
+    # confirmed (groceries about 5 min, St. George 24, Zion 31), and the $399 rate is for two guests ("dual occupancy").
+    # The booking link opens the popup on this page.
+    dvn_faqs = [("Does the home come fully furnished?", "Yes. Every Discovery Villa is fully furnished, and the kitchen is stocked with everything you need to cook. Just bring your personal belongings and a spirit of adventure."),
+                ("Can I use the garage?", "Yes. The one-car garage is yours during your stay. The two-car garage is reserved for SunRiver Firelight use."),
+                ("How far are groceries and restaurants?", "Davis Food and Drug is about 5 minutes away for groceries. Hurricane has plenty of restaurants about 12 minutes out, and St. George has even more just 24 minutes away."),
+                ("What does a stay cost?", "$399 covers your full stay for two guests, tax included: three days and two nights in a furnished SunRiver Firelight home."),
+                ("How many guests can stay?", "Up to four guests. The $399 rate is based on two guests."),
+                ("Are pets allowed?", "Pets are welcome upon request and may incur an additional fee. Just let us know when you book."),
+                ("When are check-in and check-out?", "Check-in is 3 p.m. Check-out is 11 a.m."),
+                ("How do I book?", 'Call <a href="%s">%s</a> or <a href="/discovery-villas?book=1" data-dv-book>request your stay here</a>.' % (PHONE_TEL, PHONE)),
+                ("Will I have to sit through a sales pitch?", "No. There is no sales pitch. This is your time to live here, not listen to us."),
+                ("What if I need to cancel?", 'Just call us at <a href="%s">%s</a> at least 48 hours before check-in.' % (PHONE_TEL, PHONE)),
+                ("What is there to do nearby?", "Zion National Park is 31 minutes away, with trails, reservoirs, and golf even closer.")]
+    dvn_faq = "".join(faq(q, "<p>%s</p>" % a) for q, a in dvn_faqs)
     dvn_summary = '''<p class="dvn-eyebrow">Discovery Villas</p>
       <h2>Three days.<br> Two nights.<br> <span>$399.</span></h2>
       <p>%s</p>
@@ -807,6 +822,16 @@ def build_main(plans, listings):
     <div class="dvn-near-grid">%s</div>
   </div>
 </section>
+<section class="dvn-faq" id="faq">
+  <div class="wrap dvn-faq-grid">
+    <div class="dvn-faq-head">
+      <p class="dvn-eyebrow">Good to know</p>
+      <h2>Your questions, answered</h2>
+      <button type="button" class="btn" data-dv-book>Request your stay today!</button>
+    </div>
+    <div class="dvn-faq-list">%s</div>
+  </div>
+</section>
 <section class="dvn-club">
   %s
   <div class="wrap"><div class="dvn-club-card"><p><strong>Phase 1 of the Clubhouse will be completed in spring 2027.</strong> It will bring a fitness center, social gathering rooms, auxiliary fitness rooms, a lap pool and four pickleball courts.</p><div class="dvn-progress">%s</div></div></div>
@@ -828,7 +853,7 @@ def build_main(plans, listings):
     <p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy.</p>
   </div>
 </div>''' % (img("/assets/img/dv/hero.webp", "A couple relaxing on the sofa with their dog in a designer-furnished living room", "dvn-hero-img", "eager", priority=True),
-         dvn_offer, dv_logo, PHONE_TEL, PHONE, dvn_grid, dvn_reel, dvn_near,
+         dvn_offer, dv_logo, PHONE_TEL, PHONE, dvn_grid, dvn_reel, dvn_near, dvn_faq,
          img(V("clubhouse-rendering.1ka003naw87xl.jpg"), "Rendering of the future Clubhouse at SunRiver Firelight", "dvn-club-img"),
          dvn_progress, img(FG("fl-trails"), "", sizes="100vw"), dvn_summary, dv_book_form("villas"),
          X, dv_book_form("villas", uid="dvm")), body_class="dv-yellow dvn-page")

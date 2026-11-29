@@ -150,7 +150,7 @@ def _schema(path, doc, pages, posts, image):
         crumbs = _breadcrumbs(path, pages)
         if crumbs:
             graph.append(crumbs)
-    if path == "/faq":
+    if path in ("/faq", "/discovery-villas"):  # pages with questions and answers
         faq = _faq(doc)
         if faq:
             graph.append(faq)

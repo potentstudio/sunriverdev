@@ -53,6 +53,9 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   `/discovery-villas?book=1`, which opens the popup. The "See progress photos" button opens the drone shots in
   `assets/img/dv` (`progress-1.webp`, `progress-2.webp`; add more to the `progress` list). Pets are allowed (Clark,
   Nov 29 2026), so the fine print no longer says otherwise.
+  The page's questions and answers (`dvn_faqs`) are Clark's; they are also marked up as an FAQ for search engines.
+  Its drive times match the rest of the site (groceries about 5 min, St. George 24, Zion 31) and the $399 rate is
+  for two guests. Backgrounds and cards use Riverbed Sand (`#FAF5F0`).
 - **Tracking** (`TRACKING` in `sitegen/lib.py`): Google Tag Manager, Google Ads, Google Analytics, HubSpot, Microsoft Ads and
   the Meta pixel, the same ids as the old site. They load only on sunriver.com. To test elsewhere, run
   `localStorage.setItem("sr_track", "1")` in the browser console and reload.
