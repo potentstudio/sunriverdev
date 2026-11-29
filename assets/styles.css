@@ -3172,7 +3172,8 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 .mg-eyebrow { max-width: none; margin: 0; color: var(--sun-yellow-deep); font: 500 18.5px/1.2 var(--font-display); letter-spacing: -0.01em; }
 .mg-page main h2 { margin: 8px 0 0; color: var(--sunriver-blue); font: 900 39px/1.08 var(--font-display); letter-spacing: -0.02em; }
 .mg-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.mg-page .mg-btns .btn { min-height: 46px; padding: 0 25px; font-size: 14.5px; letter-spacing: -0.01em; text-transform: none; }
+/* buttons follow the site rule: all caps, like .btn everywhere else */
+.mg-page .mg-btns .btn { min-height: 46px; padding: 0 26px; font-size: 13px; }
 .mg-page .btn.mg-ghost { background: transparent; color: var(--sunriver-blue); box-shadow: inset 0 0 0 1.5px var(--sunriver-blue); }
 .mg-page .btn.mg-ghost:hover { background: var(--sunriver-blue); color: #FFFFFF; }
 .mg-page .btn.mg-ghost-light { background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8); }
@@ -3305,6 +3306,6 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
   .mg-bar-row { grid-template-columns: 96px minmax(0, 1fr); }
   .mg-key { margin-left: 0; }
   .mg-loans-grid { grid-template-columns: minmax(0, 1fr); margin-top: 34px; }
-  .mg-page .mg-btns .btn { flex: 1 1 100%; }
+  .mg-page .mg-btns .btn { flex: 1 1 100%; padding: 0 12px; font-size: 12px; letter-spacing: .03em; white-space: nowrap; } /* the longest label stays on one line on a phone */
 }
 @media (prefers-reduced-motion: reduce) { .mg-bar-down, .mg-loan-photo img { transition: none; } }
