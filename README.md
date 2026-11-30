@@ -51,8 +51,8 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   (`dv_book_form()` in `sitegen/lib.py`, shown twice on the page with different field ids; the "Discovery Villas
   popup" block in `assets/site.js`). There is no separate booking page: `/discovery-villas/book` redirects to
   `/discovery-villas?book=1`, which opens the popup. The "See progress photos" button opens the drone shots in
-  `assets/img/dv` (`progress-1.webp`, `progress-2.webp`; add more to the `progress` list). Pets are allowed (Clark,
-  Nov 29 2026), so the fine print no longer says otherwise.
+  `assets/img/dv` (`progress-1.webp`, `progress-2.webp`; add more to the `progress` list). The villas are not pet friendly
+  (Clark, Nov 30 2026): the FAQ says so and the fine print under each form reads "No pets allowed."
   The page's questions and answers (`dvn_faqs`) are Clark's; they are also marked up as an FAQ for search engines.
   Its drive times match the rest of the site (groceries about 5 min, St. George 24, Zion 31) and the $399 rate is
   for two guests. Backgrounds and cards use Riverbed Sand (`#FAF5F0`).

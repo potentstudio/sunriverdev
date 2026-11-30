@@ -726,6 +726,8 @@ def build_main(plans, listings):
     dvn_near = "".join('''<article class="dvn-place"><div class="dvn-place-photo">%s<span class="dvn-mins"><b>%s</b> drive</span></div><h3>%s</h3><ul>%s</ul></article>''' % (
         img("/assets/img/lp/%s.webp" % f, alt, sizes="(max-width: 860px) 100vw, 330px"), mins, name, "".join("<li>%s</li>" % x for x in todo))
         for name, mins, f, alt, tone, todo in sorted(dests, key=lambda d: order[d[0]]))
+    # Pets: the Discovery Villas are not pet friendly (Clark, Nov 30 2026; for one day before that the answer said pets were
+    # welcome on request). The fine print under each form says so too.
     # Questions and answers are Clark's (Nov 29 2026). The drive times are the ones the rest of the site uses, which he
     # confirmed (groceries about 5 min, St. George 24, Zion 31), and the $399 rate is for two guests ("dual occupancy").
     # The booking link opens the popup on this page.
@@ -735,7 +737,7 @@ def build_main(plans, listings):
                 ("How far are groceries and restaurants?", "Davis Food and Drug is about 5 minutes away for groceries. Hurricane has plenty of restaurants about 12 minutes out, and St. George has even more just 24 minutes away."),
                 ("What does a stay cost?", "$399 covers your full stay for two guests, tax included: three days and two nights in a furnished SunRiver Firelight home."),
                 ("How many guests can stay?", "Up to four guests. The $399 rate is based on two guests."),
-                ("Are pets allowed?", "Pets are welcome upon request and may incur an additional fee. Just let us know when you book."),
+                ("Are pets allowed?", "No. The Discovery Villas are not pet friendly."),
                 ("When are check-in and check-out?", "Check-in is 3 p.m. Check-out is 11 a.m."),
                 ("How do I book?", 'Call <a href="%s">%s</a> or <a href="/discovery-villas?book=1" data-dv-book>request your stay here</a>.' % (PHONE_TEL, PHONE)),
                 ("Will I have to sit through a sales pitch?", "No. There is no sales pitch. This is your time to live here, not listen to us."),
@@ -751,7 +753,7 @@ def build_main(plans, listings):
         <li>Zion National Park 31 minutes away</li>
       </ul>
       <p class="dvn-call">Rather talk it through? Call <a href="%s">%s</a></p>
-      <p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy.</p>''' % (dvn_offer, PHONE_TEL, PHONE)
+      <p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy. No pets allowed.</p>''' % (dvn_offer, PHONE_TEL, PHONE)
 
     add("/discovery-villas", "Discovery Villas", "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight. Tour the homes for $399.", "visit-overlay", '''
 <section class="dvn-top">
@@ -819,7 +821,7 @@ def build_main(plans, listings):
     <h2 id="dv-book-title">Request your stay</h2>
     <p class="dvn-modal-sub">Three days, two nights, $399. Tell us when you would like to come and we will be in touch to confirm.</p>
     %s
-    <p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy.</p>
+    <p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy. No pets allowed.</p>
   </div>
 </div>''' % (img("/assets/img/dv/hero.webp", "A couple relaxing on the sofa with their dog in a designer-furnished living room", "dvn-hero-img", "eager", priority=True),
          dvn_offer, dv_logo, PHONE_TEL, PHONE, dvn_grid, dvn_reel, dvn_near, dvn_faq,
@@ -832,10 +834,10 @@ def build_main(plans, listings):
     # the phone number), the form on the first screen and again at the bottom, and a short run of sections between:
     # the villa photos, the guest quote, the drive times and four of the questions. It feeds its own HubSpot form
     # ("villas-meta") and stays out of search (seo.NOINDEX). The form is the short one, without the notes box.
-    lpv_keep = ("What does a stay cost?", "Are pets allowed?", "Will I have to sit through a sales pitch?", "What if I need to cancel?")
+    lpv_keep = ("What does a stay cost?", "How many guests can stay?", "Will I have to sit through a sales pitch?", "What if I need to cancel?")
     lpv_faq = "".join(faq(q, "<p>%s</p>" % a) for q, a in dvn_faqs if q in lpv_keep)
     lpv_sub = "Three days, two nights, $399. Tell us when you would like to come and we will be in touch to confirm."
-    lpv_fine = '<p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy.</p>'
+    lpv_fine = '<p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy. No pets allowed.</p>'
     add("/discovery-villas-meta", "Discovery Villas | Stay at SunRiver Firelight 55+", "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight, a 55+ community near St. George, UT. Tour the homes for $399.", "visit", '''
 <section class="lpv-hero">
   <div class="wrap lpv-hero-grid">
