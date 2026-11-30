@@ -77,6 +77,11 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   first screen and again at the bottom, and on phones a "Request your stay" bar along the bottom whenever no form is
   on screen ("Ad landing page" in `assets/site.js`). Its form is the short one (`dv_book_form(short=True)`, no notes
   box). Styles: "Discovery Villas ad landing page" (`.lpv-*`) in `assets/styles.css`.
+  `/firelight-bing` is the same idea for SunRiver Firelight: "Get Pricing & Floor Plans" on the first screen and at
+  the bottom, with three sections of the live SunRiver Firelight page between them. It is built beside that page in
+  `build_firelight()` (`sitegen/pages_cms.py`) so the two share their photos, drive times and floor plan cards (on
+  the landing page the cards are not links). Both pages get their top bar, footer and phone bar from `lp_chrome()`
+  in `sitegen/lib.py`.
 - **Old blog addresses**: the 220 or so redirects near the top of the blog rules in `vercel.json` map old Squarespace post
   URLs to the same post's new address. They must stay above the catch-all `/bucketlist-living/:path*` rule.
 

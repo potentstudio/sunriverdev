@@ -1543,12 +1543,12 @@ document.querySelectorAll("[data-htl]").forEach(function (tl) {
   });
 })();
 
-// Ad landing page (/discovery-villas-meta): on phones a bar with "Request your stay" slides up from the bottom
+// Ad landing pages (/discovery-villas-meta, /firelight-bing): on phones a bar with the page's button slides up from the bottom
 // whenever neither request form is on the screen, and goes away while one is.
 (function () {
   var bar = document.querySelector('.lpv-sticky');
   if (!bar || !('IntersectionObserver' in window)) return;
-  var forms = document.querySelectorAll('.lpv-card, .dvn-book .dvb-form'), seen = [];
+  var forms = document.querySelectorAll('.lpv-card, .dvn-book form'), seen = [];
   if (!forms.length) return;
   bar.hidden = false;
   var io = new IntersectionObserver(function (entries) {

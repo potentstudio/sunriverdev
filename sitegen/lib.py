@@ -707,6 +707,25 @@ def chat_section(title="Ready to Chat?", intro="Ready to take the next step and 
 </section>''' % dict(fid=fid, title=title, intro=intro, hs=hs_attrs(hs), checks=checks, hp=HONEYPOT)
 
 
+def lp_chrome(cta, target):
+    """The header and footer of an ad landing page, to pass to add(chrome=...): no site menu, just the logo and the
+    phone number at the top, a small footer with the address and the privacy policy, and (phones only) a bar along the
+    bottom with the page's one button, `cta`, which jumps to the form at `target` (site.js "Ad landing page")."""
+    bar = '''<a class="skip" href="#main">Skip to content</a>
+<header class="lpv-bar"><div class="wrap">
+  <span class="lpv-logo" role="img" aria-label="SunRiver Communities">%s</span>
+  <a class="lpv-call" href="%s"><span>Call </span>%s</a>
+</div></header>''' % (LOGO_SVG, PHONE_TEL, PHONE)
+    foot = '''<footer class="lpv-foot"><div class="wrap">
+  <span class="lpv-logo" role="img" aria-label="SunRiver Communities">%s</span>
+  <p>SunRiver Firelight<br>182 Cottonwood Dr, Toquerville, UT 84774</p>
+  <p><a href="%s">Sales Office: %s</a></p>
+  <p class="lpv-foot-small"><a href="/privacy-policy">Privacy Policy</a></p>
+</div></footer>
+<div class="lpv-sticky" hidden><a class="btn" href="%s">%s</a><a class="lpv-sticky-call" href="%s" aria-label="Call %s">Call</a></div>''' % (LOGO_SVG, PHONE_TEL, PHONE, target, cta, PHONE_TEL, PHONE)
+    return bar, foot
+
+
 def dv_book_form(key="villas", uid="dv", short=False):
     """The Discovery Villas request-a-stay form, shared by the Discovery Villas page (on the page and in its popup) and the Meta ad landing page.
     `key` picks the HubSpot form it feeds (a key of HS_FORMS). HubSpot gets name, email, mobile phone and the arrival

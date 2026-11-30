@@ -2,7 +2,7 @@ from pathlib import Path
 """Hand-built pages, matched to the developers' Vercel build (section order, imagery, URLs)
 with SunRiver brand rules applied to the copy (SunRiver members, Zion 31 minutes from
 SunRiver Firelight, no golf at Firelight, no rates or percentages, no em dashes)."""
-from .lib import (about_tabs, dv_book_form, FOUNDERS_BADGE, HONEYPOT, LOGO_SVG, PHONE, PHONE_TEL, S, SQ, V, VP, add, banner, band, btn, chat_section, esc, faq, hs_attrs, img,
+from .lib import (about_tabs, dv_book_form, FOUNDERS_BADGE, HONEYPOT, PHONE, PHONE_TEL, S, SQ, V, VP, add, banner, band, btn, chat_section, esc, faq, hs_attrs, img, lp_chrome,
                   full_hero, photo, photo_hero, sand_hero, simg, star_list, ul, yellow_hero)
 from .figma_assets import FG
 from .pages_cms import fp_card, min_price, plan_card
@@ -441,42 +441,7 @@ def build_main(plans, listings):
         fl_tpl % ((photo_hero("Explore our newest community", "SunRiver's newest community puts Zion in your backyard.", "", V("hero.2h_vl62bxoy8t.jpg"), "SunRiver Firelight homes with red rock mountains behind", btn("Talk with an Agent", "/contact-us")),)
                   + fl_args + (chat_section(),)))
 
-    # Ad landing page (Microsoft Ads send people to /firelight-bing). The same page as on the old sunriver.com: the
-    # headline and "Get Pricing & Floor Plans" form on blue, then the SunRiver Firelight sections above. The form
-    # feeds the landing page's own HubSpot form, so these leads stay separate from the rest of the site's.
-    bing_hero = '''<section class="lp-hero" id="pricing">
-  <div class="wrap lp-hero-grid">
-    <div class="lp-hero-copy">
-      <h1>SunRiver's <span class="yellow">newest</span> community puts Zion in <span class="lp-under">your</span> backyard.</h1>
-      <span class="lp-arrow" aria-hidden="true"></span>
-    </div>
-    <div class="lp-hero-form">
-      <h2>Get Pricing &amp; Floor Plans</h2>
-      <p class="lp-sub">A SunRiver agent will send current availability and pricing within one business day.</p>
-      <form class="chat-form lp-form" %s novalidate aria-label="Get pricing and floor plans">
-        <div class="row">
-          <div><label for="lp-first">First Name</label><input id="lp-first" name="firstname" type="text" autocomplete="given-name" required></div>
-          <div><label for="lp-last">Last Name</label><input id="lp-last" name="lastname" type="text" autocomplete="family-name" required></div>
-        </div>
-        <div><label for="lp-email">Email</label><input id="lp-email" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="lp-phone">Mobile Phone Number</label><input id="lp-phone" name="mobilephone" type="tel" autocomplete="tel" required></div>
-        %s
-        <p class="consent">By clicking "Send me pricing", I authorize SunRiver to contact me about this request via the contact information I provide. I understand calls or texts may use automated technology. I can opt out at any time on the SunRiver website or by unsubscribing. This consent is not required to complete my request.</p>
-        <button class="btn" type="submit">Send me pricing</button>
-        <p class="form-note" role="status" hidden></p>
-      </form>
-    </div>
-  </div>
-</section>''' % (hs_attrs("firelight-bing"), HONEYPOT)
-    bing_close = '''<section class="section yellow-bg lp-close">
-  <div class="wrap center stack">
-    <h2>Get Pricing &amp; Floor Plans</h2>
-    <p>A SunRiver agent will send current availability and pricing within one business day.</p>
-    <div class="btn-row" style="justify-content:center"><a class="btn sand-btn" href="#pricing">Send me pricing</a><a class="btn blue-btn" href="%s">Call %s</a></div>
-  </div>
-</section>''' % (PHONE_TEL, PHONE)
-    add("/firelight-bing", "SunRiver Firelight in Toquerville: Premier 55+ Living", "Welcome to SunRiver Firelight in Toquerville, Utah. Explore a vibrant 55+ community with stunning homes and an active lifestyle near Zion National Park.", "life",
-        fl_tpl % ((bing_hero,) + fl_args + (bing_close,)), body_class="landing")
+    # The Microsoft Ads landing page, /firelight-bing, is built with the live SunRiver Firelight page (pages_cms.build_firelight).
 
     # ============================================================== ST. GEORGE
     stg_amen = [("Golf Course", "Our 18-hole championship course is just a golf cart ride away."), ("Fitness", "A fully stocked fitness center and fitness classes free to members."),
@@ -867,18 +832,6 @@ def build_main(plans, listings):
     # the phone number), the form on the first screen and again at the bottom, and a short run of sections between:
     # the villa photos, the guest quote, the drive times and four of the questions. It feeds its own HubSpot form
     # ("villas-meta") and stays out of search (seo.NOINDEX). The form is the short one, without the notes box.
-    lpv_bar = '''<a class="skip" href="#main">Skip to content</a>
-<header class="lpv-bar"><div class="wrap">
-  <span class="lpv-logo" role="img" aria-label="SunRiver Communities">%s</span>
-  <a class="lpv-call" href="%s"><span>Call </span>%s</a>
-</div></header>''' % (LOGO_SVG, PHONE_TEL, PHONE)
-    lpv_foot = '''<footer class="lpv-foot"><div class="wrap">
-  <span class="lpv-logo" role="img" aria-label="SunRiver Communities">%s</span>
-  <p>SunRiver Firelight<br>182 Cottonwood Dr, Toquerville, UT 84774</p>
-  <p><a href="%s">Sales Office: %s</a></p>
-  <p class="lpv-foot-small"><a href="/privacy-policy">Privacy Policy</a></p>
-</div></footer>
-<div class="lpv-sticky" hidden><a class="btn" href="#stay">Request your stay</a><a class="lpv-sticky-call" href="%s" aria-label="Call %s">Call</a></div>''' % (LOGO_SVG, PHONE_TEL, PHONE, PHONE_TEL, PHONE)
     lpv_keep = ("What does a stay cost?", "Are pets allowed?", "Will I have to sit through a sales pitch?", "What if I need to cancel?")
     lpv_faq = "".join(faq(q, "<p>%s</p>" % a) for q, a in dvn_faqs if q in lpv_keep)
     lpv_sub = "Three days, two nights, $399. Tell us when you would like to come and we will be in touch to confirm."
@@ -947,7 +900,7 @@ def build_main(plans, listings):
         dvn_grid, img("/assets/img/dv/pickleball.webp", "Four SunRiver members talking and laughing beside the pickleball courts", sizes="(max-width: 860px) 100vw, 480px"),
         dvn_near, lpv_faq,
         img(FG("fl-trails"), "", sizes="100vw"), dvn_summary, dv_book_form("villas-meta", uid="lpvb", short=True)),
-        body_class="dv-yellow dvn-page overlay-page lpv-page", chrome=(lpv_bar, lpv_foot))
+        body_class="dv-yellow dvn-page overlay-page lpv-page", chrome=lp_chrome("Request your stay", "#stay"))
 
     # ============================================================== MORTGAGE
     loans = [("The HECM for Purchase", "The Home Equity Conversion Mortgage for Purchase uses a one-time down payment to buy a home, with no required monthly mortgage payments for as long as you live in the home. HUD insured."),

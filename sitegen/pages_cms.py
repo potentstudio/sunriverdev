@@ -12,7 +12,7 @@ import math
 import re
 
 from .figma_assets import FG
-from .lib import (dv_book_form, full_hero, HONEYPOT, PAGES, PHONE, PHONE_TEL, S, V, VP, FOUNDERS_BADGE, add, btn, chat_section, clean, esc, hs_attrs, img, money,
+from .lib import (dv_book_form, full_hero, lp_chrome, HONEYPOT, PAGES, PHONE, PHONE_TEL, S, V, VP, FOUNDERS_BADGE, add, btn, chat_section, clean, esc, hs_attrs, img, money,
                   nice_date, sand_hero, simg, slugify, star_list)
 
 STATUS_ORDER = {"Move in Ready": 0, "For Sale": 1, "Under Contract": 2, "Sold": 3}
@@ -1194,6 +1194,104 @@ def build_firelight(plans):
   </div>
 </section>''' % (img(FG("fl-hero"), "SunRiver Firelight members hiking among red rock and sage near Toquerville", "fah-hero-img", "eager"),
                    mix_html, amen_html, club_html, rows))
+
+    # Ad landing page (Microsoft Ads send people to /firelight-bing). Clark, Nov 30 2026: the same idea as the Meta
+    # page, in this page's look. No site menu or footer, "Get Pricing & Floor Plans" on the first screen and again at
+    # the bottom, and three of the sections above between them (what the community is, the Clubhouse, the floor
+    # plans). The floor plan cards are for looking, not links, so the only thing to do is ask for pricing. It feeds
+    # its own HubSpot form ("firelight-bing") and stays out of search (seo.NOINDEX).
+    lp_sub = "A SunRiver agent will send current availability and pricing within one business day."
+
+    def price_form(uid):
+        return '''<form class="chat-form light lpb-form" %s novalidate aria-label="Get pricing and floor plans">
+        <div class="row">
+          <div><label for="%s-first">First name</label><input id="%s-first" name="firstname" type="text" autocomplete="given-name" required></div>
+          <div><label for="%s-last">Last name</label><input id="%s-last" name="lastname" type="text" autocomplete="family-name" required></div>
+        </div>
+        <div><label for="%s-email">Email</label><input id="%s-email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="%s-phone">Mobile phone</label><input id="%s-phone" name="mobilephone" type="tel" autocomplete="tel" required></div>
+        %s
+        <p class="consent">By clicking "Send me pricing", I authorize SunRiver to contact me about this request via the contact information I provide. I understand calls or texts may use automated technology. I can opt out at any time on the SunRiver website or by unsubscribing. This consent is not required to complete my request.</p>
+        <button class="btn" type="submit">Send me pricing</button>
+        <p class="form-note" role="status" hidden style="color:var(--sunriver-blue)"></p>
+      </form>''' % ((hs_attrs("firelight-bing"),) + (uid,) * 8 + (HONEYPOT,))
+    look = re.sub(r'<a class="po-card"((?: tabindex="-1" aria-hidden="true")?) href="[^"]*">', r'<div class="po-card"\1>', rows).replace("</a>", "</div>")
+    add("/firelight-bing", "SunRiver Firelight in Toquerville: Premier 55+ Living", "Welcome to SunRiver Firelight in Toquerville, Utah. Explore a vibrant 55+ community with stunning homes and an active lifestyle near Zion National Park.", "life", '''
+<section class="lpv-hero">
+  <div class="wrap lpv-hero-grid">
+    <div class="lpv-pitch">
+      <p class="dvn-eyebrow">SunRiver Firelight</p>
+      <h1>SunRiver's <span>newest</span> community puts Zion in your backyard.</h1>
+      <div class="lpv-photo">
+        %s
+        <div class="lpv-offer"><p class="dvn-nights">31 min</p><p class="lpb-to">to Zion National Park</p></div>
+      </div>
+      <p class="lpv-blurb">SunRiver Firelight is the newest community from SunRiver: single-family homes in Toquerville, with Springdale and Zion National Park close enough for a morning trip. Live a little closer.</p>
+      <p class="dvn-call">Rather talk it through? Call <a href="%s">%s</a></p>
+    </div>
+    <div class="lpv-card" id="pricing">
+      <h2>Get Pricing &amp; Floor Plans</h2>
+      <p class="lpv-card-sub">%s</p>
+      %s
+    </div>
+  </div>
+</section>
+<section class="li-plans fl-mix">
+  <div class="wrap li-in">
+    <h2 class="li-title">Everything you came to<br> Southern Utah for.</h2>
+    <div class="lon-carousel fl-carousel" data-carousel aria-roledescription="carousel" aria-label="Just the right mix">
+      <div class="lon-car-track" data-car-track>%s</div>
+      <div class="lon-car-nav"><button type="button" data-car-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" data-car-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="lo-weather">
+      <h3>Live a little closer.</h3>
+      <div class="lo-stats">
+        <div><strong>31 min</strong><span>To Zion National Park</span></div>
+        <div><strong>24 min</strong><span>To St. George</span></div>
+        <div><strong>35 min</strong><span>To Cedar City and the Utah Shakespeare Festival</span></div>
+      </div>
+      <p class="li-copy">Toquerville Parkway, the new bypass now under construction, will run right past SunRiver Firelight with direct access to I-15 and Zion National Park.</p>
+    </div>
+  </div>
+</section>
+<section class="li-ready fl-amen" id="clubhouse">
+  <div class="wrap li-in">
+    <h2 class="li-title">The future heart of<br> SunRiver Firelight.</h2>
+    <p class="li-copy">Phase 1 of the Clubhouse is under construction now. When it opens, this is where SunRiver members will work out, gather, take a class and start the next club.</p>
+    <div class="fl-amen-grid">%s</div>
+    <div class="li-btns"><a class="li-btn solid" href="#pricing">Send me pricing</a></div>
+  </div>
+</section>
+<section class="li-plans fl-homes lpb-plans">
+  <div class="wrap li-in">
+    <h2 class="li-title">Seven floor plans.<br> Your choice of homesite.</h2>
+    <p class="li-copy">Pick the plan, pick the lot, then finish it your way at the Design Center.</p>
+  </div>
+  <div class="li-plan-rows" aria-label="Floor plans">%s</div>
+  <div class="wrap li-in">
+    <div class="li-btns li-plans-more"><a class="li-btn solid" href="#pricing">Get pricing and floor plans</a></div>
+  </div>
+</section>
+<section class="dvn-book" id="book">
+  <div class="dvn-book-bg" aria-hidden="true">%s</div>
+  <div class="wrap dvn-book-grid">
+    <div class="dvn-summary">
+      <p class="dvn-eyebrow">SunRiver Firelight</p>
+      <h2>Get pricing<br> and <span>floor plans.</span></h2>
+      <p>%s</p>
+      <ul class="dvn-list">
+        <li>Seven floor plans and your choice of homesite</li>
+        <li>Phase 1 of the Clubhouse will be completed in spring 2027</li>
+        <li>Zion National Park 31 minutes away</li>
+      </ul>
+      <p class="dvn-call">Rather talk it through? Call <a href="%s">%s</a></p>
+    </div>
+    %s
+  </div>
+</section>''' % (img(FG("fl-hero"), "SunRiver Firelight members hiking among red rock and sage near Toquerville", loading="eager", sizes="(max-width: 860px) 100vw, 58vw", priority=True),
+                 PHONE_TEL, PHONE, lp_sub, price_form("lpb"), mix_html, amen_html, look,
+                 img(FG("fl-trails"), "", sizes="100vw"), lp_sub, PHONE_TEL, PHONE, price_form("lpbb")),
+        body_class="overlay-page lpv-page lpb-page", chrome=lp_chrome("Send me pricing", "#pricing"))
 
 
 # A card on each Live In / Out / On page pointing to the SunRiver Firelight overview
