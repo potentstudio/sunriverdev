@@ -3232,12 +3232,12 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
    page's sections (.dvn-*) and adds its own top: no site menu, just the logo and the phone number, with the photo and
    the offer on the left and the request form on the right, so the form is on the first screen. ===== */
 .lpv-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
-.lpv-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 34px; }
+.lpv-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; }
 .lpv-logo { display: block; width: 168px; --logo-word: #FFFFFF; --logo-accent: var(--sun-yellow); }
 .lpv-logo .logo-svg { display: block; width: 100%; height: auto; }
 .lpv-call { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); color: #FFFFFF; font: 900 12px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: pre; transition: background-color .2s, color .2s; }
 .lpv-call:hover, .lpv-call:focus-visible { background: #FFFFFF; color: var(--sunriver-blue); }
-.lpv-hero { position: relative; padding: 130px 0 96px; border-radius: 0 0 30px 30px; background: linear-gradient(180deg, #122B4A 0%, #1A3961 52%, #2C4E84 100%); color: #FFFFFF; }
+.lpv-hero { position: relative; padding: 166px 0 96px; border-radius: 0 0 30px 30px; background: linear-gradient(180deg, #122B4A 0%, #1A3961 52%, #2C4E84 100%); color: #FFFFFF; }
 .lpv-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 60px; align-items: start; }
 .lpv-hero h1 { margin: 8px 0 0; color: #FFFFFF; font: 900 clamp(38px, 3.5vw, 52px)/1.06 var(--font-display); letter-spacing: -0.02em; }
 .lpv-hero h1 span { color: var(--sun-yellow); }
@@ -3294,7 +3294,7 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
   .lpv-bar .wrap { padding-top: 20px; }
   .lpv-logo { width: 132px; }
   .lpv-call { min-height: 40px; padding: 0 18px; }
-  .lpv-hero { padding: 104px 0 60px; border-radius: 0 0 24px 24px; }
+  .lpv-hero { padding: 130px 0 60px; border-radius: 0 0 24px 24px; }
   .lpv-hero h1 { font-size: 33px; }
   .lpv-photo { margin-top: 22px; }
   .lpv-photo > img { aspect-ratio: 16 / 11; border-radius: 18px; object-position: 46% 42%; }
