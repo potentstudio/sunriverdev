@@ -2,7 +2,7 @@ from pathlib import Path
 """Hand-built pages, matched to the developers' Vercel build (section order, imagery, URLs)
 with SunRiver brand rules applied to the copy (SunRiver members, Zion 31 minutes from
 SunRiver Firelight, no golf at Firelight, no rates or percentages, no em dashes)."""
-from .lib import (about_tabs, dv_book_form, FOUNDERS_BADGE, HONEYPOT, PHONE, PHONE_TEL, S, SQ, V, VP, add, banner, band, btn, chat_section, esc, faq, hs_attrs, img,
+from .lib import (about_tabs, dv_book_form, FOUNDERS_BADGE, HONEYPOT, LOGO_SVG, PHONE, PHONE_TEL, S, SQ, V, VP, add, banner, band, btn, chat_section, esc, faq, hs_attrs, img,
                   full_hero, photo, photo_hero, sand_hero, simg, star_list, ul, yellow_hero)
 from .figma_assets import FG
 from .pages_cms import fp_card, min_price, plan_card
@@ -713,14 +713,7 @@ def build_main(plans, listings):
          btn("Let's Talk", "/contact-us"), band(V("neighborhood-walk.2u4xr239zlka_.jpg"), "SunRiver members walking through the neighborhood"), chat_section(hs="founders")))
 
     # ============================================================== DISCOVERY VILLAS
-    # The pieces just below (logo, copy, fine print, photos, places) are still used by the Meta ad landing page further down.
     dv_logo = '<img class="dv-logo" src="/assets/img/dv-logo.svg" alt="Discovery Villas" width="285" height="112">'
-    dv_copy = "See SunRiver Firelight the way you'll live it. Spend three days and two nights in a designer-furnished villa and make this community your basecamp while you explore. Tour the homes, walk the neighborhood, and picture your greatest chapter, at your own pace, with no compromises."
-    dv_fine = '<p class="lp-fine">Introductory rate of $399 includes state and local taxes for dual occupancy.</p>'
-
-    dv_photos = [("dv-exterior", "A Discovery Villa at SunRiver Firelight from the street"), ("dv-great-room", "The great room and kitchen of a Discovery Villa"),
-                 ("dv-bedroom", "A bedroom in a Discovery Villa"), ("dv-kitchen", "The kitchen and dining area of a Discovery Villa")]
-    dv_gallery = "".join('<a class="photo lp-shot" href="/assets/img/lp/%s.webp" data-lightbox>%s</a>' % (n, img("/assets/img/lp/%s.webp" % n, t)) for n, t in dv_photos)
 
     # The three places and what to do there are the old page's. The drive times are the ones this site already states
     # (Zion's Springdale entrance 31 min, St. George 24 min, Cedar City 35 min per Clark), not the old page's "25 min" for all three.
@@ -869,41 +862,92 @@ def build_main(plans, listings):
          dvn_progress, img(FG("fl-trails"), "", sizes="100vw"), dvn_summary, dv_book_form("villas"),
          X, dv_book_form("villas", uid="dvm")), body_class="dv-yellow dvn-page")
 
-    # Ad landing page (Meta ads send people to /discovery-villas-meta): the same offer and photos without the photo
-    # header, with the same request-a-stay form as the Discovery Villas page (Clark, Nov 2026) feeding the landing page's
-    # own HubSpot form. Its drive-time cards are the ones the page launched with.
-    near = [("5 min", "Groceries", "Stock the kitchen in La Verkin, just down the road."),
-            ("13 min", "Urgent care", "Care close by, whenever you need it."),
-            ("24 min", "St. George", "Shopping, dining and the rest of the city."),
-            ("31 min", "Zion National Park", "The Springdale entrance, red rock and all.")]
-    near_html = "".join('<div class="dv-near-card"><strong>%s</strong><h3>%s</h3><p>%s</p></div>' % x for x in near)
+    # Ad landing page (Meta ads send people to /discovery-villas-meta). Clark, Nov 30 2026: it takes the look of the
+    # Discovery Villas page but is built for one thing, the stay request. No site menu or footer (just the logo and
+    # the phone number), the form on the first screen and again at the bottom, and a short run of sections between:
+    # the villa photos, the guest quote, the drive times and four of the questions. It feeds its own HubSpot form
+    # ("villas-meta") and stays out of search (seo.NOINDEX). The form is the short one, without the notes box.
+    lpv_bar = '''<a class="skip" href="#main">Skip to content</a>
+<header class="lpv-bar"><div class="wrap">
+  <span class="lpv-logo" role="img" aria-label="SunRiver Communities">%s</span>
+  <a class="lpv-call" href="%s"><span>Call </span>%s</a>
+</div></header>''' % (LOGO_SVG, PHONE_TEL, PHONE)
+    lpv_foot = '''<footer class="lpv-foot"><div class="wrap">
+  <span class="lpv-logo" role="img" aria-label="SunRiver Communities">%s</span>
+  <p>SunRiver Firelight<br>182 Cottonwood Dr, Toquerville, UT 84774</p>
+  <p><a href="%s">Sales Office: %s</a></p>
+  <p class="lpv-foot-small"><a href="/privacy-policy">Privacy Policy</a></p>
+</div></footer>
+<div class="lpv-sticky" hidden><a class="btn" href="#stay">Request your stay</a><a class="lpv-sticky-call" href="%s" aria-label="Call %s">Call</a></div>''' % (LOGO_SVG, PHONE_TEL, PHONE, PHONE_TEL, PHONE)
+    lpv_keep = ("What does a stay cost?", "Are pets allowed?", "Will I have to sit through a sales pitch?", "What if I need to cancel?")
+    lpv_faq = "".join(faq(q, "<p>%s</p>" % a) for q, a in dvn_faqs if q in lpv_keep)
+    lpv_sub = "Three days, two nights, $399. Tell us when you would like to come and we will be in touch to confirm."
+    lpv_fine = '<p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy.</p>'
     add("/discovery-villas-meta", "Discovery Villas | Stay at SunRiver Firelight 55+", "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight, a 55+ community near St. George, UT. Tour the homes for $399.", "visit", '''
-<section class="section sand lp-dv" id="stay">
-  <div class="wrap lp-dv-grid">
-    <div class="lp-dv-photo">%s</div>
-    <div class="stack lp-dv-copy">
+<section class="lpv-hero">
+  <div class="wrap lpv-hero-grid">
+    <div class="lpv-pitch">
+      <p class="dvn-eyebrow">Discovery Villas</p>
+      <h1>Consider it <span>Undercover</span> Research</h1>
+      <div class="lpv-photo">
+        %s
+        <div class="lpv-offer"><p class="dvn-nights">3 Days<br>2 Nights</p><p class="dvn-price">$399</p></div>
+      </div>
+      <p class="lpv-blurb">%s</p>
+      <p class="dvn-call">Rather talk it through? Call <a href="%s">%s</a></p>
+    </div>
+    <div class="lpv-card" id="stay">
+      <h2>Request your stay</h2>
+      <p class="lpv-card-sub">%s</p>
       %s
-      <hr class="rule">
-      <h1 class="lp-dv-title">Consider It Undercover Research</h1>
-      <p>%s</p>
-      <p class="serif price-callout">3 days, 2 nights | <span class="yellow">$399</span></p>
-      %s
-      <p class="serif lp-call">or call us to book your stay <a href="%s">%s</a></p>
       %s
     </div>
   </div>
 </section>
-<section class="section">
-  <div class="wrap lp-gallery">%s</div>
-</section>
-<section class="section sand">
-  <div class="wrap stack-lg">
-    <div class="center stack"><h2 class="display">Close to everything that makes <span class="yellow">Southern Utah special</span></h2><hr class="rule center"></div>
-    <div class="dv-near-grid">%s</div>
-    <div class="center btn-row" style="justify-content:center"><a class="btn" href="#stay">Request your stay</a><a class="btn blue-btn" href="%s">Call to book your stay</a></div>
+<section class="dvn-gallery">
+  <div class="wrap">
+    <h2>Explore your new home for the weekend!</h2>
+    <div class="dvn-grid">%s</div>
+    <p class="lpv-cta"><a class="btn lpv-go" href="#stay">Request your stay</a></p>
   </div>
-</section>''' % (img("/assets/img/lp/dv-firepit.webp", "SunRiver members around the fire pit at the Discovery Villas", sizes="(max-width: 860px) 100vw, 50vw"), dv_logo, dv_copy, dv_book_form("villas-meta"),
-        PHONE_TEL, PHONE, dv_fine, dv_gallery, near_html, PHONE_TEL), body_class="landing")
+</section>
+<section class="lpv-quote">
+  <div class="wrap lpv-quote-grid">
+    <figure class="lpv-quote-photo">%s</figure>
+    <blockquote>
+      <p>The Discovery Villas were a great way for us to get to know SunRiver's newest community in Toquerville, UT.</p>
+      <footer><img class="dvn-face" src="/assets/img/dv/guest.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><span><strong>Rob L.</strong>Stayed at a Discovery Villa</span></footer>
+    </blockquote>
+  </div>
+</section>
+<section class="dvn-near">
+  <div class="wrap">
+    <div class="dvn-near-head"><p class="dvn-eyebrow">From your basecamp</p><h2>Close to everything that makes Southern Utah special</h2></div>
+    <div class="dvn-near-grid">%s</div>
+  </div>
+</section>
+<section class="dvn-faq" id="faq">
+  <div class="wrap dvn-faq-grid">
+    <div class="dvn-faq-head">
+      <p class="dvn-eyebrow">Good to know</p>
+      <h2>Your questions, answered</h2>
+      <a class="btn lpv-go" href="#stay">Request your stay</a>
+    </div>
+    <div class="dvn-faq-list">%s</div>
+  </div>
+</section>
+<section class="dvn-book" id="book">
+  <div class="dvn-book-bg" aria-hidden="true">%s</div>
+  <div class="wrap dvn-book-grid">
+    <div class="dvn-summary">%s</div>
+    %s
+  </div>
+</section>''' % (img("/assets/img/dv/hero.webp", "A couple relaxing on the sofa with their dog in a designer-furnished living room", loading="eager", sizes="(max-width: 860px) 100vw, 58vw", priority=True),
+        dvn_offer, PHONE_TEL, PHONE, lpv_sub, dv_book_form("villas-meta", uid="lpv", short=True), lpv_fine,
+        dvn_grid, img("/assets/img/dv/pickleball.webp", "Four SunRiver members talking and laughing beside the pickleball courts", sizes="(max-width: 860px) 100vw, 480px"),
+        dvn_near, lpv_faq,
+        img(FG("fl-trails"), "", sizes="100vw"), dvn_summary, dv_book_form("villas-meta", uid="lpvb", short=True)),
+        body_class="dv-yellow dvn-page overlay-page lpv-page", chrome=(lpv_bar, lpv_foot))
 
     # ============================================================== MORTGAGE
     loans = [("The HECM for Purchase", "The Home Equity Conversion Mortgage for Purchase uses a one-time down payment to buy a home, with no required monthly mortgage payments for as long as you live in the home. HUD insured."),

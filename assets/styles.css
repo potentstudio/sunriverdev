@@ -3228,6 +3228,101 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 }
 @media (prefers-reduced-motion: reduce) { .dvn-modal, .dvn-modal-box, .dvn-shot img { transition: none; } }
 
+/* ===== Discovery Villas ad landing page (/discovery-villas-meta; Clark, Nov 30 2026). It borrows the Discovery Villas
+   page's sections (.dvn-*) and adds its own top: no site menu, just the logo and the phone number, with the photo and
+   the offer on the left and the request form on the right, so the form is on the first screen. ===== */
+.lpv-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+.lpv-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 34px; }
+.lpv-logo { display: block; width: 168px; --logo-word: #FFFFFF; --logo-accent: var(--sun-yellow); }
+.lpv-logo .logo-svg { display: block; width: 100%; height: auto; }
+.lpv-call { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); color: #FFFFFF; font: 900 12px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: pre; transition: background-color .2s, color .2s; }
+.lpv-call:hover, .lpv-call:focus-visible { background: #FFFFFF; color: var(--sunriver-blue); }
+.lpv-hero { position: relative; padding: 130px 0 96px; border-radius: 0 0 30px 30px; background: linear-gradient(180deg, #122B4A 0%, #1A3961 52%, #2C4E84 100%); color: #FFFFFF; }
+.lpv-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 60px; align-items: start; }
+.lpv-hero h1 { margin: 8px 0 0; color: #FFFFFF; font: 900 clamp(38px, 3.5vw, 52px)/1.06 var(--font-display); letter-spacing: -0.02em; }
+.lpv-hero h1 span { color: var(--sun-yellow); }
+.lpv-photo { position: relative; margin-top: 34px; }
+.lpv-photo > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 42% 42%; border-radius: 24px; background: #2C4E84; }
+/* the offer sits on the photo's lower right corner, over the empty hallway floor */
+.lpv-offer { position: absolute; right: -20px; bottom: -24px; padding: 22px 30px 20px 26px; border-radius: 22px; background: #FAF5F0; box-shadow: 0 14px 40px rgba(10, 25, 45, .35); }
+.lpv-offer .dvn-nights { margin: 0; font-size: 28px; }
+.lpv-offer .dvn-price { margin: 4px 0 0; font-size: 36px; }
+.lpv-blurb { max-width: 560px; margin: 52px 0 0; font-size: 17px; line-height: 1.6; }
+.lpv-hero .dvn-call { margin-top: 20px; }
+.lpv-card { padding: 32px 36px 30px; border-radius: 26px; background: var(--riverbed-sand); color: var(--sunriver-blue); box-shadow: 0 24px 70px rgba(8, 20, 38, .45); scroll-margin-top: 24px; }
+.lpv-card h2 { margin: 0; color: var(--sunriver-blue); font: 900 32px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.lpv-card-sub { max-width: none; margin: 8px 0 18px; color: #143250; font-size: 15.5px; line-height: 1.5; }
+.lpv-page .lpv-card .chat-form { max-width: none; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.lpv-card .dvn-fine { color: #143250; }
+.lpv-page .btn.lpv-go { min-height: 46px; padding: 0 28px; font-size: 12px; letter-spacing: .06em; white-space: nowrap; }
+.lpv-cta { max-width: none; margin: 44px 0 0; text-align: center; }
+.lpv-quote { padding: 104px 0 110px; background: #FAF5F0; }
+.lpv-quote-grid { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 72px; align-items: center; }
+.lpv-quote-photo { margin: 0; aspect-ratio: 16 / 10; border-radius: 999px; overflow: hidden; background: #E9E3DB; }
+.lpv-quote-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+.lpv-quote blockquote { margin: 0; padding-left: 34px; border-left: 4px solid var(--sun-yellow); }
+.lpv-quote blockquote p { max-width: 640px; margin: 0; text-wrap: balance; color: var(--sunriver-blue); font: 500 clamp(26px, 2.5vw, 36px)/1.3 var(--font-serif); letter-spacing: -0.015em; }
+.lpv-quote blockquote footer { display: flex; align-items: center; gap: 14px; margin-top: 28px; color: #143250; font-size: 14px; line-height: 1.35; }
+.lpv-quote blockquote footer strong { display: block; color: var(--sunriver-blue); font-size: 17px; font-weight: 900; }
+.lpv-quote .dvn-face { width: 56px; height: 56px; }
+.lpv-foot { padding: 56px 0 60px; background: #FFFFFF; color: #143250; text-align: center; font-size: 14px; line-height: 22px; font-weight: 500; }
+.lpv-foot .wrap { display: grid; justify-items: center; gap: 14px; }
+.lpv-foot .lpv-logo { width: 170px; margin-bottom: 10px; --logo-word: #325A96; --logo-accent: #F5AF1C; }
+.lpv-foot p { max-width: none; margin: 0; }
+.lpv-foot a { color: #143250; text-decoration: none; background: linear-gradient(#FFCB05, #FFCB05) 0 100% / 0 2px no-repeat; transition: background-size .25s ease; padding-bottom: 2px; }
+.lpv-foot a:hover { background-size: 100% 2px; }
+.lpv-foot-small a { font-style: italic; }
+.lpv-sticky { display: none; }
+@media (max-width: 1100px) {
+  .lpv-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 44px; }
+  .lpv-card { padding: 30px 28px 28px; }
+  .lpv-offer { right: -12px; }
+}
+/* one column: the form moves up to sit right under the photo, ahead of the paragraph, so it starts on the first screen */
+@media (max-width: 960px) {
+  .lpv-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: calc(680px + 2 * var(--gutter)); }
+  .lpv-pitch { display: contents; }
+  .lpv-pitch > .dvn-eyebrow { order: 1; }
+  .lpv-pitch > h1 { order: 2; }
+  .lpv-photo { order: 3; }
+  .lpv-card { order: 4; margin-top: 56px; }
+  .lpv-blurb { order: 5; margin-top: 40px; }
+  .lpv-hero .dvn-call { order: 6; }
+  .lpv-offer { right: 14px; }
+}
+@media (max-width: 860px) {
+  .lpv-bar .wrap { padding-top: 20px; }
+  .lpv-logo { width: 132px; }
+  .lpv-call { min-height: 40px; padding: 0 18px; }
+  .lpv-hero { padding: 104px 0 60px; border-radius: 0 0 24px 24px; }
+  .lpv-hero h1 { font-size: 33px; }
+  .lpv-photo { margin-top: 22px; }
+  .lpv-photo > img { aspect-ratio: 16 / 11; border-radius: 18px; object-position: 46% 42%; }
+  .lpv-offer { right: 10px; bottom: -20px; padding: 14px 20px 13px 18px; border-radius: 18px; }
+  .lpv-offer .dvn-nights { font-size: 20px; }
+  .lpv-offer .dvn-price { font-size: 27px; }
+  .lpv-blurb { margin-top: 34px; font-size: 16px; }
+  .lpv-card { margin-top: 46px; }
+  .lpv-card { padding: 28px 20px 24px; border-radius: 22px; }
+  .lpv-card h2 { font-size: 27px; }
+  .lpv-cta { margin-top: 30px; }
+  .lpv-quote { padding: 64px 0 70px; }
+  .lpv-quote-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .lpv-quote blockquote { padding-left: 22px; }
+  .lpv-quote blockquote p { font-size: 24px; }
+  .lpv-foot { padding: 44px 0 110px; }
+  /* phones: once the form is off the screen, a bar along the bottom keeps the request one tap away */
+  .lpv-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(250, 245, 240, .96); box-shadow: 0 -6px 24px rgba(20, 50, 80, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transform: translateY(110%); transition: transform .28s ease; }
+  .lpv-sticky[hidden] { display: none; }
+  .lpv-sticky.is-in { transform: none; }
+  .lpv-sticky .btn { flex: 1 1 auto; min-height: 48px; padding: 0 12px; font-size: 12.5px; letter-spacing: .06em; }
+  .lpv-sticky-call { flex: none; display: grid; place-items: center; min-width: 84px; min-height: 48px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--sunriver-blue); color: var(--sunriver-blue); font: 900 12.5px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+}
+/* phones: the two name fields and the guests and city fields stay side by side, which keeps the form short */
+@media (max-width: 640px) { .lpv-page .dvb-form .row:nth-of-type(1), .lpv-page .dvb-form .row:nth-of-type(4) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 400px) { .lpv-call span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lpv-sticky { transition: none; } }
+
 /* ===== Mortgage page (/mortgage, Solutions menu): Brandon Hansen of Guild Mortgage, the loan calculator, the loans.
    The calculator's sums are in site.js ("Mortgage calculator"). ===== */
 .mg-eyebrow { max-width: none; margin: 0; color: var(--sun-yellow-deep); font: 500 18.5px/1.2 var(--font-display); letter-spacing: -0.01em; }

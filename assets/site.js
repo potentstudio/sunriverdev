@@ -1543,6 +1543,21 @@ document.querySelectorAll("[data-htl]").forEach(function (tl) {
   });
 })();
 
+// Ad landing page (/discovery-villas-meta): on phones a bar with "Request your stay" slides up from the bottom
+// whenever neither request form is on the screen, and goes away while one is.
+(function () {
+  var bar = document.querySelector('.lpv-sticky');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  var forms = document.querySelectorAll('.lpv-card, .dvn-book .dvb-form'), seen = [];
+  if (!forms.length) return;
+  bar.hidden = false;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { var k = seen.indexOf(en.target); if (en.isIntersecting && k < 0) seen.push(en.target); if (!en.isIntersecting && k >= 0) seen.splice(k, 1); });
+    bar.classList.toggle('is-in', seen.length === 0);
+  }, { threshold: 0.05 });
+  forms.forEach(function (f) { io.observe(f); });
+})();
+
 // Email signup card (#sr-pop): the small card with the drifting photos in the bottom right corner. It slides in 15 seconds
 // after a page loads, on screens 700px and wider. Closing it or signing up keeps it away for 30 days (this browser).
 // Its form is an ordinary data-hs-form, so the Forms block above sends it to HubSpot.

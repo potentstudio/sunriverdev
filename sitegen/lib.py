@@ -626,7 +626,9 @@ def signup_card():
 </aside>''' % (tiles, tiles, hs_attrs("popup"), HONEYPOT)
 
 
-def add(path, title, description, active, body, body_class=""):
+def add(path, title, description, active, body, body_class="", chrome=None):
+    """chrome: a (header, footer) pair of HTML for a page that does not use the site menu and footer (an ad landing
+    page). Such a page also leaves out the email signup card, so its own form is the only thing to do."""
     full_title = title if SITE_NAME in title else "%s | %s" % (title, SITE_NAME)
     if body.lstrip().startswith('<section class="fah-hero') and not active.endswith("-overlay"):
         active = (active or "page") + "-overlay"  # full photo hero: the header and nav sit on the photo
@@ -666,7 +668,8 @@ def add(path, title, description, active, body, body_class=""):
 </body>
 </html>
 ''' % (esc(full_title), esc(description), esc(full_title), esc(description), FONTS, preload_link(body), asset_v("styles.css"), TRACKING,
-       ' class="%s"' % body_class if body_class else "", header(active), body, footer(), signup_card(), asset_v("site.js"))
+       ' class="%s"' % body_class if body_class else "", chrome[0] if chrome else header(active), body,
+       chrome[1] if chrome else footer(), "" if chrome else signup_card(), asset_v("site.js"))
     assert "—" not in doc, "em dash found on %s" % path
     PAGES[path] = doc
 
@@ -704,11 +707,13 @@ def chat_section(title="Ready to Chat?", intro="Ready to take the next step and 
 </section>''' % dict(fid=fid, title=title, intro=intro, hs=hs_attrs(hs), checks=checks, hp=HONEYPOT)
 
 
-def dv_book_form(key="villas", uid="dv"):
+def dv_book_form(key="villas", uid="dv", short=False):
     """The Discovery Villas request-a-stay form, shared by the Discovery Villas page (on the page and in its popup) and the Meta ad landing page.
     `key` picks the HubSpot form it feeds (a key of HS_FORMS). HubSpot gets name, email, mobile phone and the arrival
     date; checkout, guests and notes ride along in the message. Checkout fills in from the arrival date (site.js).
-    `uid` starts every field id, so a page can hold the form twice (on the page and in the popup)."""
+    `uid` starts every field id, so a page can hold the form twice (on the page and in the popup).
+    `short` leaves out the "Questions or notes" box (the ad landing page, where a shorter form matters more)."""
+    notes = "" if short else '<div><label for="%s-msg">Questions or notes</label><textarea id="%s-msg" name="message" placeholder="Flexible dates, accessibility needs, anything we should know"></textarea></div>' % (uid, uid)
     return '''<form class="chat-form light dvb-form" %(hs)s novalidate aria-label="Request a Discovery Villas stay">
       <div class="row">
         <div><label for="%(u)s-first">First name</label><input id="%(u)s-first" name="firstname" type="text" autocomplete="given-name" required></div>
@@ -726,12 +731,12 @@ def dv_book_form(key="villas", uid="dv"):
         <div><label for="%(u)s-guests">Guests</label><select id="%(u)s-guests" name="guests" data-hs-note="Guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
         <div><label for="%(u)s-from">Traveling from</label><input id="%(u)s-from" name="city" type="text" autocomplete="address-level2" placeholder="City, State"></div>
       </div>
-      <div><label for="%(u)s-msg">Questions or notes</label><textarea id="%(u)s-msg" name="message" placeholder="Flexible dates, accessibility needs, anything we should know"></textarea></div>
+      %(notes)s
       <p class="consent">By clicking "Request my stay", I authorize SunRiver to contact me about this request via the contact information I provide. I understand calls or texts may use automated technology. I can opt out at any time on the SunRiver website or by unsubscribing. This consent is not required to complete my request.</p>
       %(pot)s
       <button class="btn" type="submit">Request my stay</button>
       <p class="form-note" role="status" hidden style="color:var(--sunriver-blue)"></p>
-    </form>''' % {"u": uid, "hs": hs_attrs(key), "pot": HONEYPOT}
+    </form>''' % {"u": uid, "hs": hs_attrs(key), "pot": HONEYPOT, "notes": notes}
 
 
 def full_hero(title, sub="", eyebrow="", src=None, alt="", cta=None, pos="50% 40%", extra="", tag="h1", cls=""):

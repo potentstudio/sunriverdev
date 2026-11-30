@@ -72,6 +72,11 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   `localStorage.setItem("sr_track", "1")` in the browser console and reload.
 - **Ad landing pages**: `/firelight-bing` (Microsoft Ads) and `/discovery-villas-meta` (Meta ads) are built in
   `sitegen/pages_main.py`, each with its own HubSpot form.
+  `/discovery-villas-meta` has the Discovery Villas look but is built for one thing, the stay request: no site menu
+  or footer (`add(..., chrome=(header, footer))` in `sitegen/lib.py`), no email signup card, the request form on the
+  first screen and again at the bottom, and on phones a "Request your stay" bar along the bottom whenever no form is
+  on screen ("Ad landing page" in `assets/site.js`). Its form is the short one (`dv_book_form(short=True)`, no notes
+  box). Styles: "Discovery Villas ad landing page" (`.lpv-*`) in `assets/styles.css`.
 - **Old blog addresses**: the 220 or so redirects near the top of the blog rules in `vercel.json` map old Squarespace post
   URLs to the same post's new address. They must stay above the catch-all `/bucketlist-living/:path*` rule.
 
