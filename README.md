@@ -92,13 +92,18 @@ Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings
 1. **Prices and status** come from `data/inventory.json` (the sales team's Move-In Ready sheet; `asOf` is the sheet's
    date). Update the homes, prices and statuses from the new sheet and set `asOf`. A home marked Sold drops off the
    site. The sheet can hold buyers' names and lender details: none of that goes in the repo, in Sanity or on the site.
-2. **Photos** live in Sanity on each `homeListing` (`photo` is the lead photo, `gallery` the rest). The sales team
-   puts new photos in the shared Google Drive folder named "Homesites" (Adam's, shared with Clark), one subfolder
-   per home named by lot, for example "Lot #60 - ElmWood - 1991". For each lot folder, compare its photos with the
-   listing's gallery and bring in what is new: drop exact duplicates, lead with the best front exterior, then the
-   living spaces, kitchen, bedrooms, baths and outdoor spaces. The "Social Media" subfolder is not for listings.
-3. **Videos** in a lot folder (.MOV, .MP4) cannot go on a listing as files. Listings show YouTube videos
-   (`youtubeShortIds`), so tell Clark which lots have a new video to post.
+2. **Photos** of a home live in this repo, in `assets/img/homes/<lot>/`: `01.webp`, `02.webp` and so on (1600 px
+   on the long side) each with a small `01-t.webp` (640 px), listed in order under that home's `"photos"` in
+   `data/inventory.json`. The first one leads, so add `"exterior": false` when there is no photo of the front yet and
+   the plan's rendering will lead instead. The sales team puts new photos in the shared Google Drive folder named
+   "Homesites" (Adam's, shared with Clark), one subfolder per home named by lot, for example
+   "Lot #60 - ElmWood - 1991". For each lot folder, compare its photos with the home's set here and bring in what
+   is new: drop exact and near duplicates, anything with a person in it, and photos of a different home (the
+   phone's time and location on each photo show which ones were taken together), then lead with the best front
+   exterior, followed by the living spaces, kitchen, bedrooms, baths and outdoor spaces. Save them without the
+   phone's location data. The "Social Media" subfolder is not for listings.
+3. **Videos** in a lot folder (.MOV, .MP4) cannot go on a listing as files. Listings show YouTube videos (the
+   home's `"videos"` list of YouTube ids in `data/inventory.json`), so tell Clark which lots have a new video to post.
 4. Show Clark what changed (which homes, prices, statuses and photos) before or as it goes live.
 
 ## Images
