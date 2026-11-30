@@ -85,6 +85,22 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
 - **Old blog addresses**: the 220 or so redirects near the top of the blog rules in `vercel.json` map old Squarespace post
   URLs to the same post's new address. They must stay above the catch-all `/bucketlist-living/:path*` rule.
 
+## Keeping the homes for sale current (each new sales sheet)
+
+Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings from it and check the photo folder.
+
+1. **Prices and status** come from `data/inventory.json` (the sales team's Move-In Ready sheet; `asOf` is the sheet's
+   date). Update the homes, prices and statuses from the new sheet and set `asOf`. A home marked Sold drops off the
+   site. The sheet can hold buyers' names and lender details: none of that goes in the repo, in Sanity or on the site.
+2. **Photos** live in Sanity on each `homeListing` (`photo` is the lead photo, `gallery` the rest). The sales team
+   puts new photos in the shared Google Drive folder named "Homesites" (Adam's, shared with Clark), one subfolder
+   per home named by lot, for example "Lot #60 - ElmWood - 1991". For each lot folder, compare its photos with the
+   listing's gallery and bring in what is new: drop exact duplicates, lead with the best front exterior, then the
+   living spaces, kitchen, bedrooms, baths and outdoor spaces. The "Social Media" subfolder is not for listings.
+3. **Videos** in a lot folder (.MOV, .MP4) cannot go on a listing as files. Listings show YouTube videos
+   (`youtubeShortIds`), so tell Clark which lots have a new video to post.
+4. Show Clark what changed (which homes, prices, statuses and photos) before or as it goes live.
+
 ## Images
 
 - **Every `<img>` goes through `img()` in `sitegen/lib.py`.** For an image stored in this repo (`media/`, `assets/img/`) it
