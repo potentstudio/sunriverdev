@@ -402,7 +402,7 @@ def build_homes(listings, plans=()):
     %s
     <div class="li-walk"><div><h3>Walk the ground.</h3><p>The right location makes more sense in person.</p></div><div class="li-walk-btns"><a class="li-btn solid" href="/contact-us">Meet with an agent</a><a class="li-btn" href="#home-grid">See all homes for sale</a></div></div>
   </div>
-</section>''' % (img(FG("hfs-hero"), "Aerial view of SunRiver Firelight with Pine Valley Mountain behind it", "fah-hero-img", "eager"), comm, stat, sqft,
+</section>''' % (img("/assets/img/hfs-red-rock.webp", "Red rock formations and desert brush under a clear blue sky", "fah-hero-img", "eager"), comm, stat, sqft,
                   plus_group("beds", "Beds", [2, 3, 4]), plus_group("baths", "Bath", [2, 3, 4]), plus_group("garage", "Garage", [2, 3, 4]),
                   plus_group("hobby", "Hobby", [1, 2]), len(ls), cards, btn("Contact Sales", "/contact-us"), lotmap.svg(plans, listings)), body_class="sand-page")
 

@@ -956,8 +956,10 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
 /* ---------- Homes for sale */
 /* Homes for Sale: full-bleed aerial hero running up under the header */
 .hfs-hero { height: 620px; background: #6E8FB8; }
-.hfs-hero .fah-hero-img { opacity: 1; object-position: 50% 8%; }
-.hfs-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, .18) 26%, rgba(255, 255, 255, 0) 42%), linear-gradient(0deg, rgba(24, 52, 96, .55) 0%, rgba(24, 52, 96, .28) 45%, rgba(24, 52, 96, 0) 75%); }
+/* Clark's red rock photo (Nov 30 2026): mostly sky, with the rocks along the bottom. He chose 60%, which brings the
+   rocks up behind the title; a smaller number lowers them (30% puts the title on clear sky). */
+.hfs-hero .fah-hero-img { opacity: 1; object-position: 50% 60%; }
+.hfs-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, .18) 26%, rgba(255, 255, 255, 0) 42%), linear-gradient(0deg, rgba(24, 52, 96, .26) 0%, rgba(24, 52, 96, .12) 45%, rgba(24, 52, 96, 0) 75%); }
 .hfs-hero .fah-hero-inner { z-index: 2; padding-top: 330px; }
 .hfs-hero h1 { display: inline-block; max-width: none; font-size: 64px; line-height: 70px; text-shadow: 0 2px 18px rgba(20, 50, 80, .3); }
 .hfs-hero h1::after { content: ""; display: block; height: 7px; margin-top: 4px; background: #F6AF1D; border-radius: 3px; }
