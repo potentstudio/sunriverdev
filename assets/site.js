@@ -546,6 +546,20 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll('#home-grid .home-card'));
     var count = document.getElementById('home-count');
     var empty = document.getElementById('home-empty');
+    // "Sort by" (Clark, Dec 2026): the cards are put back into the grid in price order, or in the order the page
+    // was built in. A home with no public price goes last either way. Sorting and filtering work together.
+    var grid = document.getElementById('home-grid'), sortSel = document.getElementById('home-sort');
+    cards.forEach(function (c, i) { c.dataset.i = i; });
+    var sortCards = function () {
+      var v = sortSel ? sortSel.value : '';
+      cards.slice().sort(function (a, b) {
+        var byBuild = a.dataset.i - b.dataset.i;
+        if (!v) return byBuild;
+        var pa = parseFloat(a.dataset.price) || 0, pb = parseFloat(b.dataset.price) || 0;
+        if (!pa || !pb) return pa ? -1 : pb ? 1 : byBuild;
+        return (v === 'price-asc' ? pa - pb : pb - pa) || byBuild;
+      }).forEach(function (c) { grid.appendChild(c); });
+    };
     var checked = function (name) { return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; }); };
     var radio = function (name) { var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? parseFloat(r.value) : 0; };
     var apply = function () {
@@ -568,11 +582,17 @@
       var params = new URLSearchParams();
       ['community', 'status', 'sqft'].forEach(function (k) { checked(k).forEach(function (v) { params.append(k, v); }); });
       ['beds', 'baths', 'garage', 'hobby'].forEach(function (k) { if (radio(k)) params.set(k, radio(k)); });
+      if (sortSel && sortSel.value) params.set('sort', sortSel.value);
       var q = params.toString();
       history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
     };
     // Restore filters from the URL so a filtered view can be shared.
     var initial = new URLSearchParams(location.search);
+    if (sortSel) {
+      if (/^price-(asc|desc)$/.test(initial.get('sort') || '')) { sortSel.value = initial.get('sort'); sortCards(); }
+      initial.delete('sort');
+      sortSel.addEventListener('change', function () { sortCards(); syncUrl(); });
+    }
     if (Array.from(initial.keys()).length) {
       form.querySelectorAll('input[type="checkbox"]').forEach(function (i) { i.checked = initial.getAll(i.name).indexOf(i.value) > -1; });
     }

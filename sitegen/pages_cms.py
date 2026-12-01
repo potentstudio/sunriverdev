@@ -333,9 +333,11 @@ def listing_card(l):
     """Homes for sale card, styled like the developers' Vercel build (sunriver-website.vercel.app/homes-for-sale):
     status pill with a dot, plan name and square feet with a yellow underline, address and home number, price, spec chips."""
     photo = simg(l["photo"], l.get("photoAlt") or l.get("title"), 568, sizes="(max-width: 700px) 100vw, 284px") if l.get("photo") else ""
-    data = 'data-community="%s" data-status="%s" data-sqft="%s" data-beds="%s" data-baths="%s" data-garage="%s" data-hobby="%s"' % (
+    # data-price drives the "Sort by" control: 0 for a home with no public price, which sorts to the end either way
+    data = 'data-community="%s" data-status="%s" data-sqft="%s" data-beds="%s" data-baths="%s" data-garage="%s" data-hobby="%s" data-price="%s"' % (
         esc(l.get("community", "")), esc(l.get("status", "")), l.get("squareFootage") or 0, l.get("beds") or 0,
-        l.get("baths") or 0, l.get("garageSpaces") or 0, l.get("hobbyRooms") or 0)
+        l.get("baths") or 0, l.get("garageSpaces") or 0, l.get("hobbyRooms") or 0,
+        0 if (l.get("askForPricing") or not l.get("price")) else int(l["price"]))
     st = l.get("status") or ""
     badge = '<span class="home-badge is-%s"><i aria-hidden="true"></i>%s</span>' % (slugify(st), esc(BADGE_LABEL.get(st, st))) if st else ""
     n = homesite_no(l)
@@ -388,7 +390,16 @@ def build_homes(listings, plans=()):
       </form>
     </aside>
     <div class="hfs-results">
-      <p class="results-count" aria-live="polite"><span id="home-count">%d</span> homes</p>
+      <div class="hfs-bar">
+        <p class="results-count" aria-live="polite"><span id="home-count">%d</span> homes</p>
+        <label class="hfs-sort"><span>Sort by</span>
+          <select id="home-sort" aria-label="Sort homes">
+            <option value="">Floor plan: A to Z</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </label>
+      </div>
       <div class="home-grid" id="home-grid">%s</div>
       <div class="empty-state" id="home-empty" hidden><h2 class="h3">No homes match those filters.</h2><p>Try widening your search, or talk with our sales team about homes coming soon.</p>%s</div>
     </div>
