@@ -1516,6 +1516,10 @@
   ],
   "rewrites": [
     {
+      "source": "/christmas-party",
+      "destination": "/assets/ecard/christmas-party.html"
+    },
+    {
       "source": "/cdn-img/:path*",
       "destination": "https://cdn.sanity.io/images/ib6s13lu/production/:path*"
     },
