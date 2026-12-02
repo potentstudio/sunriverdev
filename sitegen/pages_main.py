@@ -1155,6 +1155,7 @@ def build_main(plans, listings):
   <div class="wrap mg-hero-inner">
     <p class="mg-hero-eyebrow">SunRiver Firelight</p>
     <h1>Warranty and Customer Care</h1>
+    <div class="mg-btns"><a class="btn" href="#account">Set up my 2-10 account</a><a class="btn mg-ghost-light" href="#contact">Who to contact</a></div>
   </div>
 </section>
 <section class="wr-triage">
