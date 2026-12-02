@@ -279,6 +279,11 @@ def listing_sort_key(l):
     return (STATUS_ORDER.get(l.get("status"), 9), -int((l.get("statusDate") or "0000-00-00").replace("-", "")), l.get("title") or "")
 
 
+def listing_sort_price(l):
+    """The number the "Sort by" control uses: 0 for a home with no public price."""
+    return 0 if (l.get("askForPricing") or not l.get("price")) else int(l["price"])
+
+
 def listing_price(l):
     if l.get("askForPricing") or not l.get("price"):
         return "Ask for pricing"
@@ -329,15 +334,16 @@ def is_founders(l):
     return l.get("community") == "SunRiver Firelight" and n.isdigit() and 1 <= int(n) <= FOUNDERS_HOMESITES
 
 
-def listing_card(l):
+def listing_card(l, plan_order=None):
     """Homes for sale card, styled like the developers' Vercel build (sunriver-website.vercel.app/homes-for-sale):
     status pill with a dot, plan name and square feet with a yellow underline, address and home number, price, spec chips."""
     photo = simg(l["photo"], l.get("photoAlt") or l.get("title"), 568, sizes="(max-width: 700px) 100vw, 284px") if l.get("photo") else ""
     # data-price drives the "Sort by" control: 0 for a home with no public price, which sorts to the end either way
     data = 'data-community="%s" data-status="%s" data-sqft="%s" data-beds="%s" data-baths="%s" data-garage="%s" data-hobby="%s" data-price="%s"' % (
         esc(l.get("community", "")), esc(l.get("status", "")), l.get("squareFootage") or 0, l.get("beds") or 0,
-        l.get("baths") or 0, l.get("garageSpaces") or 0, l.get("hobbyRooms") or 0,
-        0 if (l.get("askForPricing") or not l.get("price")) else int(l["price"]))
+        l.get("baths") or 0, l.get("garageSpaces") or 0, l.get("hobbyRooms") or 0, listing_sort_price(l))
+    if plan_order is not None:
+        data += ' data-i="%d"' % plan_order   # the card's place in "Floor plan: A to Z" order, for the Sort by control
     st = l.get("status") or ""
     badge = '<span class="home-badge is-%s"><i aria-hidden="true"></i>%s</span>' % (slugify(st), esc(BADGE_LABEL.get(st, st))) if st else ""
     n = homesite_no(l)
@@ -367,8 +373,12 @@ def plus_group(name, label, options):
 
 
 def build_homes(listings, plans=()):
+    # The page opens sorted by price, low to high (Clark, Dec 2 2026): the cards are written in that order, so it is
+    # right before any script runs. Each card also carries its place in the floor plan order (data-i), which the
+    # "Floor plan: A to Z" choice puts back. A home with no public price goes last.
     ls = sorted(listings, key=listing_sort_key)
-    cards = "".join(listing_card(l) for l in ls)
+    by_price = sorted(enumerate(ls), key=lambda il: (listing_sort_price(il[1]) == 0, listing_sort_price(il[1]), il[0]))
+    cards = "".join(listing_card(l, i) for i, l in by_price)
     comm = "".join(box("community", c, c, c == "SunRiver Firelight") for c in COMMUNITIES)
     stat = "".join(box("status", st, st) for st in STATUS_ORDER)
     sqft = "".join(box("sqft", "%d-%d" % (a, b), "%d-%d <small>ft2</small>" % (a, b)) for a, b in SQFT_RANGES)
@@ -394,9 +404,9 @@ def build_homes(listings, plans=()):
         <p class="results-count" aria-live="polite"><span id="home-count">%d</span> homes</p>
         <label class="hfs-sort"><span>Sort by</span>
           <select id="home-sort" aria-label="Sort homes">
-            <option value="">Floor plan: A to Z</option>
-            <option value="price-asc">Price: low to high</option>
+            <option value="price-asc" selected>Price: low to high</option>
             <option value="price-desc">Price: high to low</option>
+            <option value="plan">Floor plan: A to Z</option>
           </select>
         </label>
       </div>

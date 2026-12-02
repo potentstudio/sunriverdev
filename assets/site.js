@@ -552,15 +552,16 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll('#home-grid .home-card'));
     var count = document.getElementById('home-count');
     var empty = document.getElementById('home-empty');
-    // "Sort by" (Clark, Dec 2026): the cards are put back into the grid in price order, or in the order the page
-    // was built in. A home with no public price goes last either way. Sorting and filtering work together.
+    // "Sort by" (Clark, Dec 2026): the page opens with price low to high, the order the cards are written in. The
+    // control puts them back into the grid in price order either way, or in floor plan order (each card's data-i).
+    // A home with no public price goes last when sorting by price. Sorting and filtering work together.
     var grid = document.getElementById('home-grid'), sortSel = document.getElementById('home-sort');
-    cards.forEach(function (c, i) { c.dataset.i = i; });
+    cards.forEach(function (c, i) { if (!c.dataset.i) c.dataset.i = i; });
     var sortCards = function () {
-      var v = sortSel ? sortSel.value : '';
+      var v = sortSel ? sortSel.value : 'price-asc';
       cards.slice().sort(function (a, b) {
         var byBuild = a.dataset.i - b.dataset.i;
-        if (!v) return byBuild;
+        if (v === 'plan') return byBuild;
         var pa = parseFloat(a.dataset.price) || 0, pb = parseFloat(b.dataset.price) || 0;
         if (!pa || !pb) return pa ? -1 : pb ? 1 : byBuild;
         return (v === 'price-asc' ? pa - pb : pb - pa) || byBuild;
@@ -588,14 +589,15 @@
       var params = new URLSearchParams();
       ['community', 'status', 'sqft'].forEach(function (k) { checked(k).forEach(function (v) { params.append(k, v); }); });
       ['beds', 'baths', 'garage', 'hobby'].forEach(function (k) { if (radio(k)) params.set(k, radio(k)); });
-      if (sortSel && sortSel.value) params.set('sort', sortSel.value);
+      if (sortSel && sortSel.value !== 'price-asc') params.set('sort', sortSel.value);   // low to high is the default, so it stays out of the address
       var q = params.toString();
       history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
     };
     // Restore filters from the URL so a filtered view can be shared.
     var initial = new URLSearchParams(location.search);
     if (sortSel) {
-      if (/^price-(asc|desc)$/.test(initial.get('sort') || '')) { sortSel.value = initial.get('sort'); sortCards(); }
+      if (/^(price-asc|price-desc|plan)$/.test(initial.get('sort') || '')) sortSel.value = initial.get('sort');
+      if (sortSel.value !== 'price-asc') sortCards();   // also covers a choice the browser restored on going back
       initial.delete('sort');
       sortSel.addEventListener('change', function () { sortCards(); syncUrl(); });
     }
