@@ -8,13 +8,13 @@
         fill: #637168;
       }
       .lmc-12 {
-        fill: #8070af;
+        fill: #7c63b5;
       }
       .lmc-13 {
         fill: #eae4d8;
       }
       .lmc-14 {
-        fill: #335b97;
+        fill: #38559c;
         font-size: 9.98px;
       }
       .lmc-14, .lmc-15, .lmc-16, .lmc-17, .lmc-18, .lmc-19, .lmc-20, .lmc-21, .lmc-22, .lmc-23, .lmc-24, .lmc-25, .lmc-26 {
@@ -28,7 +28,7 @@
         font-size: 9.93px;
       }
       .lmc-32 {
-        fill: #809981;
+        fill: #7a9a79;
       }
       .lmc-2 {
         stroke-width: .3px;
@@ -50,34 +50,34 @@
         font-size: 8.14px;
       }
       .lmc-39, .lmc-37 {
-        fill: #819f85;
+        fill: #7ba17d;
       }
       .lmc-40 {
-        fill: #297aa7;
+        fill: #3a78ad;
       }
       .lmc-41 {
-        fill: #e07e35;
+        fill: #df6f29;
       }
       .lmc-17, .lmc-20 {
         font-size: 9.93px;
       }
       .lmc-17, .lmc-20, .lmc-42 {
-        fill: #d8d9d8;
+        fill: #dadad8;
       }
       .lmc-17, .lmc-43 {
         opacity: .6;
       }
       .lmc-33 {
-        stroke: #335b97;
+        stroke: #38559c;
       }
       .lmc-33, .lmc-44, .lmc-26 {
-        fill: #f3f0e8;
+        fill: #f5f3e9;
       }
       .lmc-45 {
-        fill: #8a8f99;
+        fill: #868c98;
       }
       .lmc-46 {
-        fill: #baced6;
+        fill: #bbd0d7;
       }
       .lmc-4 {
         stroke: #20442e;
@@ -104,7 +104,7 @@
         font-size: 3.6px;
       }
       .lmc-50 {
-        fill: #738876;
+        fill: #6b866f;
       }
       .lmc-51 {
         fill: #123151;
@@ -149,13 +149,13 @@
         font-size: 8.69px;
       }
       .lmc-24, .lmc-60, .lmc-61 {
-        fill: #99917c;
+        fill: #948e74;
       }
       .lmc-24, .lmc-61 {
         font-size: 9.31px;
       }
       .lmc-62 {
-        fill: #eae188;
+        fill: #e5e56e;
       }
       .lmc-63 {
         fill: #bfb897;
@@ -164,17 +164,17 @@
         opacity: .3;
       }
       .lmc-64 {
-        fill: #ee9e63;
+        fill: #ed914f;
       }
       .lmc-65 {
-        fill: #8ec4dd;
+        fill: #93cae0;
       }
       .lmc-8 {
         stroke: #bacbe0;
         stroke-width: .41px;
       }
       .lmc-66 {
-        fill: #c16089;
+        fill: #bf4689;
       }
       .lmc-67 {
         opacity: .19;
@@ -186,7 +186,7 @@
         stroke-width: .53px;
       }
       .lmc-69 {
-        fill: #335b94;
+        fill: #375599;
       }
       .lmc-70 {
         fill: #accc9a;
@@ -360,7 +360,7 @@
         letter-spacing: -.03em;
       }
       .lmc-127 {
-        fill: #33637a;
+        fill: #355e7a;
       }
       .lmc-128 {
         letter-spacing: -.03em;
@@ -381,7 +381,7 @@
         letter-spacing: -.03em;
       }
       .lmc-134 {
-        fill: #8ec1da;
+        fill: #92c6dd;
       }
       .lmc-135 {
         letter-spacing: 0em;
@@ -402,7 +402,7 @@
         letter-spacing: -.01em;
       }
       .lmc-9 {
-        stroke: #99917c;
+        stroke: #948e74;
         stroke-width: .58px;
       }
       .lmc-141 {
@@ -438,13 +438,13 @@
         fill: #6c806e;
       }
       .lmc-146 {
-        fill: #a0bd91;
+        fill: #9bc183;
       }
       .lmc-147 {
-        fill: #a7aaae;
+        fill: #a4a7aa;
       }
       .lmc-148 {
-        fill: #e9e8e7;
+        fill: #ebeae8;
       }
       .lmc-61 {
         font-family: GothamBook, GothamBook;
@@ -460,11 +460,14 @@
         stroke-width: .3px;
       }
       .lmc-150 {
-        fill: #a8c995;
+        fill: #a3cf86;
       }
       .lmc-151 {
         fill: #c6bc9e;
       }
+    
+      .lm-dc { fill: #f5f3e9; stroke: #38559c; stroke-width: 1px; stroke-miterlimit: 10; }
+      .lm-dc-t { fill: #38559c; }
     </style>
     <clipPath id="lm-clippath">
       <path class="lmc-1" d="M287.2,62.92l-46.97.16s-37.05-2.79-40.61-3.72-23.46-5-26.92-5.29-10.28,1.1-13.07,8.54c-2.79,7.44-8.06,34.26-8.22,36.74s-3.41,29.3-5.12,33.33-13.49,35.81-15.66,42.78-4.81,28.52-5.12,37.82,3.41,28.99,5.58,36.43c2.17,7.44,6.36,22.17,6.36,22.17l2.19,9.73,64.89-15.23,25.58-24.73,11.81,10.75,44.65-42.44,59.91-.54.35-20.23,42.47.35.28-112.25s-.63-13.88-14.85-14.66c-14.22-.78-87.54.3-87.54.3Z" />
@@ -767,7 +770,7 @@
           <g class="lmc-43">
             <text class="lmc-20" transform="translate(67.83 659.18) rotate(97.88)"><tspan class="lmc-101" x="0" y="0">H</tspan><tspan class="lmc-81" x="7.13" y="0">on</tspan><tspan class="lmc-101" x="18.42" y="0">e</tspan><tspan class="lmc-105" x="23.62" y="0">y</tspan><tspan class="lmc-82" x="28.65" y="0"> </tspan><tspan class="lmc-111" x="30.97" y="0">M</tspan><tspan class="lmc-81" x="40.03" y="0">esqui</tspan><tspan class="lmc-97" x="63.75" y="0">t</tspan><tspan class="lmc-81" x="67.41" y="0">e </tspan><tspan class="lmc-133" x="75.04" y="0">D</tspan><tspan class="lmc-90" x="82" y="0">r</tspan></text>
           </g>
-          <polygon class="lmc-53" points="280.42 683.17 251.02 688.6 249.25 679.02 242.2 680.33 238.36 659.45 245.38 658.14 243.39 647.37 272.79 641.93 280.42 683.17" />
+          <polygon class="lm-dc" points="280.42 683.17 247.58 688.61 245.6 679.02 241.51 659.36 241.28 658.14 239.05 647.37 271.89 641.93 280.42 683.17" />
           <line class="lmc-5" x1="195.73" y1="655.14" x2="195.73" y2="665.27" />
           <line class="lmc-5" x1="203.1" y1="655.14" x2="203.1" y2="665.27" />
           <line class="lmc-5" x1="211.78" y1="654.49" x2="211.78" y2="664.61" />
@@ -781,7 +784,7 @@
           <line class="lmc-5" x1="179.79" y1="679.13" x2="179.24" y2="689.24" />
           <line class="lmc-5" x1="236.43" y1="665.27" x2="227.94" y2="666.85" />
           <line class="lmc-5" x1="237.82" y1="673.8" x2="229.09" y2="675.4" />
-          <text class="lmc-23" transform="translate(245.43 668.21) rotate(-10.32)"><tspan x="0" y="0">Design</tspan><tspan class="lmc-137" x=".29" y="6.89">C</tspan><tspan x="6.13" y="6.89">e</tspan><tspan class="lmc-136" x="11" y="6.89">n</tspan><tspan class="lmc-140" x="16.12" y="6.89">t</tspan><tspan x="19.53" y="6.89">e</tspan><tspan class="lmc-84" x="24.41" y="6.89">r</tspan></text>
+          <text class="lmc-23 lm-dc-t" transform="translate(246.9 667.2) rotate(-10.32) scale(.86)"><tspan x="0" y="0">Design</tspan><tspan class="lmc-137" x=".29" y="6.89">C</tspan><tspan x="6.13" y="6.89">e</tspan><tspan class="lmc-136" x="11" y="6.89">n</tspan><tspan class="lmc-140" x="16.12" y="6.89">t</tspan><tspan x="19.53" y="6.89">e</tspan><tspan class="lmc-84" x="24.41" y="6.89">r</tspan></text>
           <g>
             </g>
           <g>
@@ -2031,4 +2034,13 @@
       </g>
     </g>
   </g>
-</svg>
+<defs>
+<linearGradient id="lm-fade-s" gradientUnits="userSpaceOnUse" x1="0" y1="990" x2="0" y2="1006"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+<linearGradient id="lm-fade-e" gradientUnits="userSpaceOnUse" x1="431" y1="0" x2="439" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
+</defs>
+<g class="lm-fades" aria-hidden="true">
+<rect x="0" y="990" width="622.66" height="59.15" fill="url(#lm-fade-s)"/>
+<polygon points="318,989 330,973.6 350,963 370,948.4 390,939.8 410,917.4 430,902.6 450,887.6 470,873 490,868 510,860.4 530,844.6 550,829 570,813 587,800.6 622.66,772.6 622.66,1049.15 318,1049.15" fill="#fff" fill-opacity=".93"/>
+<rect x="431" y="318" width="45" height="84" fill="url(#lm-fade-e)"/>
+<polygon points="0,366 19.4,366 20.6,372 37.6,452 38.6,456 0,456" fill="#fff"/>
+</g></svg>

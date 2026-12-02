@@ -123,6 +123,14 @@ Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings
    home's `"videos"` list of YouTube ids in `data/inventory.json`), so tell Clark which lots have a new video to post.
 4. Show Clark what changed (which homes, prices, statuses and photos) before or as it goes live.
 
+**The lot map follows the sheet's community map (page 2).** Since the 12/1/26 sheet the site's map is drawn to match
+it: same colours, the Design Center and Sales Center as cream boxes with a blue outline, status icons at the sheet's
+size, position and angle, a white background, and the roads that run on past the neighbourhood faded out. With each
+new sheet, compare the two maps lot by lot and update `data/lots.json` (status per lot). Where things live:
+`sitegen/lotmap_template.svg` (the drawing, its colours and the white washes in `.lm-fades`), `sitegen/lotmap.py`
+(`MARKS`: icon and label sizes measured off the sheet), `sitegen/lotmap_geo.json` (`"mark"`: where the sheet puts each
+lot's icon and at what angle; a lot without one uses its own centre) and `data/lots.json` (`colors`).
+
 ## Images
 
 - **Every `<img>` goes through `img()` in `sitegen/lib.py`.** For an image stored in this repo (`media/`, `assets/img/`) it

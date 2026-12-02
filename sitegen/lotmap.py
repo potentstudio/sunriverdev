@@ -17,12 +17,13 @@ TEMPLATE = (ROOT / "sitegen" / "lotmap_template.svg").read_text()
 RED = "#D91E37"
 WHITE = "#FFFFFF"
 NUM_LIGHT = "#F3F0E8"
-BADGE = {"slate": "#33637A", "sage": "#819F85", "orange": "#E07E35", "gray": "#8A8F99"}
+BADGE = {"slate": "#355E7A", "sage": "#7BA17D", "orange": "#DF6F29", "gray": "#868C98"}
 STATUS_LABEL = {"available": "Available", "sold": "Sold", "model": "Model home", "future": "Future model",
                 "sales": "Sales Center", "upcoming": "Future release", "build": "Build job", "occupied": "Occupied",
                 "villa": "Discovery Villa"}
-LABEL_BLUE = "#335A97"
-VILLA_GOLD = "#E8A93A"
+LABEL_BLUE = "#38559C"
+VILLA_GOLD = "#F0A70F"
+VILLA_NAVY = "#1C304D"
 
 
 def _icon(name):
@@ -38,18 +39,32 @@ def _icon(name):
 ICONS = {k: _icon(k) for k in ("build", "occupied", "villa")}
 
 
-def icon_mark(kind, cx, cy, label_lines, width, angle=0):
-    """An icon with a small caps label under it, the pair centred in the lot's box and turned to the lot's angle,
-    like the printed map (cx, cy, angle come from the lot's best-fit rotated rectangle)."""
+# How each status mark is drawn, measured off the sales team's printed map (the 12/1/26 sheet): icon width, the gap from
+# icon to label, the label's cap height, its type size and how wide each label line runs, and the label colour.
+MARKS = {
+    "build": {"width": 12.77, "gap": 5.24, "cap": 3.36, "size": 4.75, "lines": [("BUILD JOB", 24.24)], "fill": LABEL_BLUE},
+    "occupied": {"width": 19.65, "gap": 3.02, "cap": 3.5, "size": 4.75, "lines": [("OCCUPIED", 24.86)], "fill": LABEL_BLUE},
+    "villa": {"width": 16.6, "gap": 2.6, "cap": 3.5, "size": 4.75, "lines": [("DISCOVERY", 27.6), ("VILLA", 14.6)], "fill": VILLA_NAVY, "lead": 5.0},
+}
+
+
+def icon_mark(kind, cx, cy, angle=0):
+    """An icon with a small caps label under it, centred on (cx, cy) and turned by angle, like the printed map.
+    Lots that carry an icon on the printed map store its exact centre and angle (lotmap_geo.json, "mark"); any other
+    lot falls back to the centre and angle of its best-fit rotated rectangle ("box")."""
+    spec = MARKS[kind]
     w, h, inner = ICONS[kind]
+    width = spec["width"]
     s = width / w
-    ih, gap, cap, lead = h * s, 2.4, 3.1, 5.2  # icon height, icon to label, label cap height (4.3 font), line step
-    total = ih + gap + cap + lead * (len(label_lines) - 1)
+    ih, gap, cap, lead = h * s, spec["gap"], spec["cap"], spec.get("lead", 5.2)
+    lines = spec["lines"]
+    total = ih + gap + cap + lead * (len(lines) - 1)
     top = cy - total / 2
     out = '<g transform="translate(%.2f %.2f) scale(%.4f)">%s</g>' % (cx - width / 2, top, s, inner)
     y = top + ih + gap + cap
-    for line in label_lines:
-        out += '<text class="lm-lbl" x="%.2f" y="%.2f" fill="%s">%s</text>' % (cx, y, LABEL_BLUE, line)
+    for line, length in lines:
+        out += '<text class="lm-lbl" x="%.2f" y="%.2f" fill="%s" style="font-size:%spx" textLength="%s" lengthAdjust="spacing">%s</text>' % (
+            cx, y, spec["fill"], spec["size"], length, line)
         y += lead
     if abs(angle) >= 0.5:
         out = '<g transform="rotate(%.1f %.2f %.2f)">%s</g>' % (angle, cx, cy, out)
@@ -161,13 +176,9 @@ def _art(plans=(), listings=()):
         if "c" not in g:
             continue
         cx, cy = g["c"]
-        ix, iy, ia = g.get("box", g["c"] + [0])  # centre and angle of the lot's rotated box, for the icons
-        if st == "build":
-            marks.append(icon_mark("build", ix, iy, ["BUILD JOB"], 12, ia))
-        elif st == "occupied":
-            marks.append(icon_mark("occupied", ix, iy, ["OCCUPIED"], 15, ia))
-        elif st == "villa":
-            marks.append(icon_mark("villa", ix, iy, ["DISCOVERY", "VILLA"], 11, ia))
+        ix, iy, ia = g.get("mark") or g.get("box", g["c"] + [0])  # where the printed map puts the icon, else the lot's rotated box
+        if st in ("build", "occupied", "villa"):
+            marks.append(icon_mark(st, ix, iy, ia))
         elif st == "sold":
             marks.append('<circle cx="%.2f" cy="%.2f" r="8.47" fill="%s"/>' % (cx, cy, WHITE))
             marks.append('<text x="%.2f" y="%.2f" fill="%s">%d</text>' % (cx, cy + 3.45, RED, n))
