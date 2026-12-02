@@ -565,7 +565,8 @@ FOOTER_COLS = [
     ("Life at SunRiver", [("Live In", "/live-in"), ("Live Out", "/live-out"), ("Live On", "/live-on"), ("SunRiver Firelight", "/sunriver-firelight"),
                           ("Founders Club", "/founders-club"), ("Bucketlist Living", "/bucketlistliving")]),
     ("Homes", [("Floor Plans", "/floor-plans"), ("Homes for Sale", "/homes-for-sale"), ("Design Center", "/design"), ("Energy Efficient <br class=\"f-br\">Homes", "/energy")]),
-    # Title & Escrow and Warranty join this column when their pages exist
+    # Title & Escrow joins this column when its page exists. Warranty (/warranty) is built but not linked yet: Clark is
+    # reviewing it (Dec 2026). When he approves, add ("Warranty", "/warranty") here and take it out of seo.NOINDEX.
     ("Solutions", [("Mortgage", "/mortgage")]),
     ("Visit", [("Discovery Villas", "/discovery-villas"), ("Contact Us", "/contact-us")]),
     # Southern Utah, FAQ and History are tabs on the About page, so the footer links to About only (Clark, Nov 2026)

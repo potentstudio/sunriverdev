@@ -27,6 +27,7 @@ NOINDEX = {
     "/sunriver-firelight-v2",  # draft
     "/firelight-bing",         # Microsoft Ads landing page
     "/discovery-villas-meta",  # Meta ads landing page
+    "/warranty",               # built for the owner to review; not linked anywhere yet
 }
 
 ADDRESS = {"@type": "PostalAddress", "streetAddress": "182 Cottonwood Dr", "addressLocality": "Toquerville",

@@ -1043,6 +1043,225 @@ def build_main(plans, listings):
          img("/assets/img/mortgage/dunes.webp", "", sizes="100vw"),
          GUILD, ext, BH_TEL, BH_PHONE, ext), body_class="mg-page")
 
+    # ============================================================== WARRANTY
+    # The homeowner page for warranty and customer care (Clark, Dec 2026). Every fact here comes from four documents
+    # he supplied: the SunRiver Firelight welcome letter and Customer Care Guide (who to contact for what, the trade
+    # emergency numbers, how repairs are scheduled) and 2-10 Home Buyers Warranty's warranty booklet and New Home
+    # Maintenance Manual, both hosted in assets/docs. The sign-up steps match 2-10's own screens as checked on
+    # Dec 1, 2026 (2-10.com/homeowner, Homeowners: Sign In, then Create Account, then email and password).
+    # This page is a summary: the booklet and each home's Certificate of Warranty Coverage define the coverage.
+    P210 = "https://www.2-10.com/homeowner"
+    CARE = "customercare@sunriver.com"
+    care_link = '<a href="mailto:%s">%s</a>' % (CARE, CARE)
+    NHC = '<a href="tel:+17205316754">(720) 531-6754</a>'
+    BOOKLET, MANUAL = "/assets/docs/2-10-warranty-booklet.pdf", "/assets/docs/2-10-new-home-maintenance-manual.pdf"
+    pending = lambda t: '<p class="wr-pending"><strong>[PENDING]</strong> %s</p>' % t
+    ico = {
+        "wrench": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L3 18l3 3 6.5-6.5a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+        "mail": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
+        "phone": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.6 4.4-2.3 1.5a11 11 0 0 0 5.8 5.8l1.5-2.3L20 15v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+        "list": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>',
+        "cone": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4h4l4.5 14h-13zM4 20h16M8.3 10h7.4M7 14h10"/></svg>',
+        "tree": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 6 11h3l-4 6h14l-4-6h3zM12 17v4"/></svg>',
+        "drop": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.3 6 11a6 6 0 0 1-12 0c0-4.700 6-11 6-11z"/></svg>',
+        "bolt": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.500h6L10 22l9-12h-6z"/></svg>',
+        "fan": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600 5.600 18.400"/></svg>',
+        "doc": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>',
+        "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    }
+    wr_steps = [
+        ("Go to 2-10.com/homeowner", "The yellow button in this box opens it in a new tab.",
+         '<div class="wr-screen"><span class="wr-url">2-10.com/homeowner</span></div>'),
+        ("Under Homeowners, choose Sign In", "It is the first of the four boxes on the page.",
+         '<div class="wr-screen"><span class="wr-s-label">Homeowners</span><span class="wr-s-btn">Sign In</span></div>'),
+        ("Choose Create Account", "You will find it under the sign in box.",
+         '<div class="wr-screen"><span class="wr-s-note">Don\'t have an account yet?</span><span class="wr-s-btn wr-s-ghost">Create Account</span></div>'),
+        ("Enter your email and create a password", "Use an email address you check often.",
+         '<div class="wr-screen"><span class="wr-s-field">Email</span><span class="wr-s-field">Create Password</span><span class="wr-s-btn">Create Account</span></div>'),
+    ]
+    wr_steps_html = "".join('<li><div class="wr-step-copy"><h4>%s</h4><p>%s</p></div>%s</li>' % s for s in wr_steps)
+    trades = [("drop", "Plumbing", "Larsen Plumbing", "(435) 688-2947", "+14356882947"),
+              ("bolt", "Electrical", "Red Cliffs Electric", "(435) 313-1382", "+14353131382"),
+              ("fan", "Heating and cooling", "Mt. River HVAC", "(435) 669-4537", "+14356694537")]
+    trades_html = "".join('<a class="wr-trade" href="tel:%s"><span class="wr-ico">%s</span><span class="wr-trade-kind">%s</span><span class="wr-trade-name">%s</span><span class="wr-trade-num">%s</span></a>' % (
+        tel, ico[i], kind, name, num) for i, kind, name, num, tel in trades)
+    who = [
+        ("wrench", "wr-who-main", "Something needs to be fixed", "Not an emergency. This is the main channel for your home.",
+         '<p>Submit it in your 2-10 warranty portal. Choose <strong>Service Requests</strong>, then <strong>New Request</strong>. Every request is tracked, and a member of our construction team reviews it and responds within one business day.</p>'
+         '<p class="wr-who-foot"><a class="btn" href="%s" target="_blank" rel="noopener">Open the 2-10 portal</a><span>Portal trouble? Call NewHome Care at %s.</span></p>' % (P210, NHC)),
+        ("mail", "", "You have a question", "Still getting settled, or not sure where something goes?",
+         '<p>Email %s. This is our Customer Care team inbox. Use it while you are getting settled and for questions about how the home works.</p>'
+         '<p>If you email us something that needs a repair, we will ask you to enter it in the portal so it is tracked and nothing gets lost.</p>' % care_link),
+        ("list", "", "Your punch list", "The items we wrote down and signed together at your home demonstration.",
+         '<p><strong>Nothing to do. We already have it.</strong> These are the unfinished or on order items we noted before you closed. The punch list is separate from warranty, and our construction team completes it without a request from you. A trade may call you directly to schedule.</p>'
+         '<p>Please do not enter these in the portal. Anything you notice afterward is a new item and goes in the portal.</p>'),
+        ("cone", "", "Construction near your home", "Noise, early starts, parking, trash, or a trade on your property.",
+         '<p>Email %s and tell us what happened and when. This is not a warranty item, and you should not have to manage it. We will.</p>' % care_link),
+        ("tree", "", "Community or landscape maintenance", "Questions about the community and its landscaping.",
+         '<p>Call the Whitestone Community Management Office at <a href="tel:+14357736456">(435) 773-6456</a> or email <a href="mailto:admin@whitestoneut.com">admin@whitestoneut.com</a>.</p>'),
+    ]
+    who_html = "".join('<article class="wr-who %s"><span class="wr-ico">%s</span><h3>%s</h3><p class="wr-who-sub">%s</p>%s</article>' % (c, ico[i], t, s, b) for i, c, t, s, b in who)
+    cover = [
+        ("Workmanship", "The fit, finish and materials used in the construction of your home.",
+         ["Cabinets and countertops", "Carpentry and framing", "Windows", "Flooring finishes", "Exterior finishes", "Paint", "Roof and flashing", "Doors", "Trim", "Tile"]),
+        ("Distribution systems", "How electrical, plumbing and mechanical functions are delivered throughout your home.",
+         ["Supply piping", "Waste piping", "Ductwork", "Electrical wiring"]),
+        ("Structural", "The designated load-bearing elements of your home.",
+         ["Roof framing systems", "Load-bearing walls and partitions", "Beams", "Columns", "Footings and foundation systems", "Floor framing systems", "Girders", "Lintels", "Masonry arches"]),
+    ]
+    cover_html = "".join('<article class="wr-cover-card"><h3>%s</h3><p>%s</p>%s</article>' % (t, d, ul(items)) for t, d, items in cover)
+    tips = [("HVAC filters", "Change them according to the manufacturer's recommended schedule."),
+            ("HVAC system", "Have it inspected annually, either in spring or fall."),
+            ("Windows and doors", "Inspect for cracks and gaps in summer and winter."),
+            ("Grading", "Maintain the grading your builder established so water drains away from the foundation of the home."),
+            ("Toilets, sinks, dishwashers and tubs", "Check for leaks. Caulk or repair as needed."),
+            ("Wood floors and wall finishes", "Clean and preserve."),
+            ("Irrigation systems", "In cold climates, drain, blow out and disconnect all hoses before the first freeze."),
+            ("Landscape", "Plant trees and shrubs at the proper distance from your home.")]
+    tips_html = "".join("<li><strong>%s</strong> %s</li>" % t for t in tips)
+    wr_faqs = [
+        ("How do I set up my 2-10 account?",
+         '<p>Go to <a href="%s" target="_blank" rel="noopener">2-10.com/homeowner</a>. Under Homeowners choose Sign In, then Create Account, and enter your email and a password. If you get stuck, call NewHome Care at %s or email %s.</p>' % (P210, NHC, care_link)),
+        ("How do I ask for a repair?",
+         '<p>Sign in to your <a href="%s" target="_blank" rel="noopener">2-10 warranty portal</a> and choose Service Requests, then New Request. Every request is tracked, and a member of our construction team reviews it and responds within one business day.</p>' % P210),
+        ("What counts as an emergency?",
+         '<p>No water or hot water, total loss of power, no heating or cooling, or an active leak. Call the trade directly, any hour, any day, using the <a href="#emergency">emergency numbers</a> on this page. Then email %s so we can follow up.</p>' % care_link),
+        ("How long does my warranty last?",
+         '<p>Your home has a full one-year builder warranty covering workmanship and the systems behind the walls, plus structural coverage for the term on your Certificate of Warranty Coverage. The effective date and each warranty term are listed on that certificate.</p>'),
+        ("Is it ever too late to report something?",
+         '<p>Nothing you report inside your first year is ever late. You can report anything at any time, and urgent items are handled when you report them. Your warranty booklet asks that every item is reported before its warranty term ends, so if you notice something, put it in the portal.</p>'),
+        ("When will my repairs be done?",
+         '<p>Urgent items are handled when you report them. For everything else, two visits work well for most homeowners, and we can come at your request: around 45 days after you move in, and around 11 months, once the home has settled through its first year of seasons.</p>'),
+        ("My portal says \"declined\" or \"deferred\". What does that mean?",
+         '<p>That is an automated first response from 2-10, not our decision. Skyler and our construction team review every request and make the final call. If there is something we cannot repair, we will tell you why in person. The standards we measure against begin on <a href="%s#page=17" target="_blank" rel="noopener">page 17 of your 2-10 warranty booklet</a>.</p>' % BOOKLET),
+        ("Do I need to report my punch list items?",
+         '<p>No. The punch list is the set of items we wrote down and signed together at your home demonstration. It is separate from warranty, and our construction team completes it without a request from you. Anything you notice afterward is a new item and goes in the portal.</p>'),
+        ("Who do I contact about construction noise, parking or trash near my home?",
+         '<p>Email %s and tell us what happened and when. This is not a warranty item, and you should not have to manage it. We will.</p>' % care_link),
+        ("Who handles community and landscape maintenance?",
+         '<p>The Whitestone Community Management Office: <a href="tel:+14357736456">(435) 773-6456</a> or <a href="mailto:admin@whitestoneut.com">admin@whitestoneut.com</a>.</p>'),
+        ("What maintenance am I responsible for?",
+         '<p>You are responsible for proper maintenance of your home. Your warranty booklet explains that the builder is not responsible for problems that come from skipping normal maintenance. The <a href="#documents">maintenance tips and manual</a> on this page are a good place to start.</p>'),
+        ("Does the warranty transfer if I sell my home?",
+         '<p>Yes. The warranty stays with the home for the rest of each warranty term. Give the buyer your warranty booklet and Certificate of Warranty Coverage before the sale closes. The new owner can register the certificate in their name at <a href="https://www.2-10.com/SHRForm" target="_blank" rel="noopener">2-10.com/SHRForm</a>.</p>'),
+        ("I lost my Certificate of Warranty Coverage. What do I do?",
+         '<p>Contact 2-10 Home Buyers Warranty, your warranty administrator, at <a href="tel:+18554292109">(855) 429-2109</a> or <a href="mailto:warrantyadministration@2-10.com">warrantyadministration@2-10.com</a>.</p>'),
+        ("How do I register my heating and cooling equipment?",
+         '<p>Registering it online extends the manufacturer warranty from 5 years to 10, and it is the one item with a deadline.</p>' + pending("The steps, the website and the deadline for registering the equipment.")),
+    ]
+    add("/warranty", "Warranty", "Warranty and Customer Care for SunRiver Firelight homeowners: set up your 2-10 account, find who to contact for what, and open your warranty booklet and maintenance manual.", "page-overlay", '''
+<section class="mg-hero wr-hero">
+  ''' + img("/assets/img/warranty/hero.webp", "The roofline of a SunRiver Firelight home against a clear blue sky", "mg-hero-img", "eager", priority=True) + '''
+  <div class="wrap mg-hero-inner">
+    <p class="mg-hero-eyebrow">Warranty and Customer Care</p>
+    <h1>We stand behind your home</h1>
+    <p class="mg-hero-sub">A full one-year builder warranty, and a Customer Care team that responds within one business day.</p>
+    <div class="mg-btns"><a class="btn" href="#account">Set up my 2-10 account</a><a class="btn mg-ghost-light" href="#contact">Who to contact</a></div>
+  </div>
+</section>
+<section class="wr-triage">
+  <div class="wrap">
+    <div class="wr-triage-grid">
+      <a class="wr-tri" href="''' + P210 + '''" target="_blank" rel="noopener"><span class="wr-ico">''' + ico["wrench"] + '''</span><span class="wr-tri-q">Needs fixing?</span><span class="wr-tri-a">Use the 2-10 portal.</span><span class="wr-tri-go">Open the portal ''' + ico["arrow"] + '''</span></a>
+      <a class="wr-tri" href="mailto:''' + CARE + '''"><span class="wr-ico">''' + ico["mail"] + '''</span><span class="wr-tri-q">Have a question?</span><span class="wr-tri-a">Email us.</span><span class="wr-tri-go">''' + CARE + ''' ''' + ico["arrow"] + '''</span></a>
+      <a class="wr-tri wr-tri-urgent" href="#emergency"><span class="wr-ico">''' + ico["phone"] + '''</span><span class="wr-tri-q">Cannot wait?</span><span class="wr-tri-a">Call the trade.</span><span class="wr-tri-go">Emergency numbers ''' + ico["arrow"] + '''</span></a>
+    </div>
+    <nav class="wr-jump" aria-label="On this page"><span>On this page</span><a class="wr-chip" href="#account">Your first month</a><a class="wr-chip" href="#contact">Who to contact</a><a class="wr-chip" href="#coverage">What is covered</a><a class="wr-chip" href="#schedule">Repair visits</a><a class="wr-chip" href="#documents">Documents</a><a class="wr-chip" href="#faq">FAQ</a></nav>
+  </div>
+</section>
+<section class="wr-first" id="account">
+  <div class="wrap">
+    <div class="wr-head"><p class="mg-eyebrow">Start here</p><h2>Three things to do in your first month</h2></div>
+    <article class="wr-account">
+      <div class="wr-account-intro">
+        <span class="wr-num">1</span>
+        <h3>Create your 2&#8209;10 warranty portal account</h3>
+        <p>Every request for your home is tracked in the 2-10 NewHome Care portal, and our Customer Care team reviews each one and arranges the work. Set up your account now and it is ready when you need it.</p>
+        <div class="mg-btns"><a class="btn" href="''' + P210 + '''" target="_blank" rel="noopener">Create my 2-10 account</a></div>
+        <p class="wr-help"><strong>Stuck?</strong> Call NewHome Care at ''' + NHC + ''' or email us at ''' + care_link + '''.</p>
+      </div>
+      <ol class="wr-steps">''' + wr_steps_html + '''</ol>
+      ''' + pending("What 2-10 asks for after the account is created to connect it to the home (for example an address or a number from the Certificate of Warranty Coverage).") + '''
+    </article>
+    <div class="wr-first-grid">
+      <article class="wr-todo"><span class="wr-num">2</span><h3>Register your heating and cooling equipment online</h3><p>It extends the manufacturer warranty from 5 years to 10, and it is the one item with a deadline.</p>''' + pending("Where to register, what the homeowner needs on hand, and the deadline.") + '''</article>
+      <article class="wr-todo"><span class="wr-num">3</span><h3>Put your Customer Care Guide on the fridge</h3><p>One page, who to contact for what, emergency numbers included. Everything on it is also on this page, so you can find it from your phone.</p>''' + pending("A link to the finished one-page guide, once it is final, so it can be printed again.") + '''</article>
+    </div>
+  </div>
+</section>
+<section class="wr-contact" id="contact">
+  <div class="wrap">
+    <div class="wr-head"><p class="mg-eyebrow">Your Customer Care Guide</p><h2>Who to contact for what</h2></div>
+    <article class="wr-emergency" id="emergency">
+      <div class="wr-em-copy">
+        <p class="wr-em-tag">It is an emergency</p>
+        <h3>No water or hot water, total loss of power, no heating or cooling, or an active leak</h3>
+        <p>Call the trade directly, any hour, any day.</p>
+        <ul class="wr-em-tips"><li><strong>For a leak,</strong> turn off the main water shut off in your garage first.</li><li><strong>For lost power,</strong> check the breaker panel and the GFI reset in the garage first.</li><li>Then email us at ''' + care_link + ''' so we can follow up.</li></ul>
+      </div>
+      <div class="wr-trades">''' + trades_html + '''</div>
+    </article>
+    <div class="wr-who-grid">''' + who_html + '''</div>
+  </div>
+</section>
+<section class="wr-coverage" id="coverage">
+  <div class="wrap">
+    <div class="wr-head"><p class="mg-eyebrow">Your warranty in plain terms</p><h2>What your warranty covers</h2>
+      <p>Your home has a full one-year builder warranty covering workmanship and the systems behind the walls, plus structural coverage for the term on your Certificate of Warranty Coverage. Report anything, anytime, in your first year.</p></div>
+    <div class="wr-cover-grid">''' + cover_html + '''</div>
+    <p class="wr-fine">This page is a summary. Your <a href="''' + BOOKLET + '''" target="_blank" rel="noopener">2-10 warranty booklet</a> and your Certificate of Warranty Coverage are the documents that define your coverage, including the effective date and each warranty term.</p>
+  </div>
+</section>
+<section class="wr-schedule" id="schedule">
+  <div class="wrap">
+    <div class="wr-head"><p class="mg-eyebrow">How warranty repairs are scheduled</p><h2>Two visits work well for most homeowners</h2>
+      <p>You can report anything at any time, and urgent items are handled when you report them. For everything else, at your request, we can come at these times.</p></div>
+    <ol class="wr-timeline">
+      <li><span class="wr-when">Any time</span><h3>Urgent items</h3><p>Handled when you report them.</p></li>
+      <li><span class="wr-when">Around 45 days</span><h3>After you move in</h3><p>This gives you time to settle in and learn the home before we send trades through.</p></li>
+      <li><span class="wr-when">Around 11 months</span><h3>Near the end of year one</h3><p>A new home settles through its first year of seasons, so drywall and similar items are usually best fixed once, near the end.</p></li>
+    </ol>
+    <p class="wr-quote">Nothing you report inside your first year is ever late.</p>
+  </div>
+</section>
+<section class="wr-docs" id="documents">
+  <div class="wrap">
+    <div class="wr-head"><p class="mg-eyebrow">Keep these handy</p><h2>Your warranty documents</h2></div>
+    <div class="wr-docs-grid">
+      <article class="wr-doc">
+        <a class="wr-doc-cover" href="''' + BOOKLET + '''" target="_blank" rel="noopener" aria-label="Open the 2-10 Warranty Booklet">''' + img("/assets/img/warranty/booklet-cover.webp", "Cover of the 2-10 Home Buyers Warranty booklet for SunRiver Firelight", sizes="200px") + '''</a>
+        <div><h3>2-10 Warranty Booklet</h3><p class="wr-doc-meta">PDF, 48 pages</p><p>The full terms of your workmanship, distribution systems and structural warranties. The standards we measure against begin on page 17.</p>
+          <div class="mg-btns"><a class="btn" href="''' + BOOKLET + '''" target="_blank" rel="noopener">Open the booklet</a><a class="btn mg-ghost" href="''' + BOOKLET + '''#page=17" target="_blank" rel="noopener">Go to page 17</a></div></div>
+      </article>
+      <article class="wr-doc">
+        <a class="wr-doc-cover" href="''' + MANUAL + '''" target="_blank" rel="noopener" aria-label="Open the New Home Maintenance Manual">''' + img("/assets/img/warranty/manual-cover.webp", "Cover of the 2-10 New Home Maintenance Manual", sizes="200px") + '''</a>
+        <div><h3>New Home Maintenance Manual</h3><p class="wr-doc-meta">PDF, 22 pages</p><p>2-10's guide to looking after your home, from the roof and exterior to cabinets, doors, windows and plumbing fixtures.</p>
+          <div class="mg-btns"><a class="btn" href="''' + MANUAL + '''" target="_blank" rel="noopener">Open the manual</a></div>
+          <p class="wr-doc-note">For repairs, please use the 2-10 portal instead of the paper request forms at the back of this manual.</p></div>
+      </article>
+    </div>
+    <div class="wr-tips">
+      <div class="wr-tips-head"><h3>A few of the most important maintenance tips</h3><p>From your 2-10 warranty booklet. More tips and checklists are at <a class="wr-link wr-nowrap" href="https://www.2-10.com/maintain-my-home" target="_blank" rel="noopener">2-10.com/maintain-my-home</a>.</p></div>
+      <ul>''' + tips_html + '''</ul>
+    </div>
+  </div>
+</section>
+<section class="dvn-faq wr-faq" id="faq">
+  <div class="wrap dvn-faq-grid">
+    <div class="dvn-faq-head"><p class="mg-eyebrow">Questions</p><h2>Warranty FAQ</h2><a class="btn" href="mailto:''' + CARE + '''">Email Customer Care</a></div>
+    <div class="dvn-faq-list">''' + "".join(faq(q, a) for q, a in wr_faqs) + '''</div>
+  </div>
+</section>
+<section class="mg-cta wr-cta">
+  <div class="mg-cta-bg" aria-hidden="true">''' + img("/assets/img/mortgage/patio.webp", "", sizes="100vw") + '''</div>
+  <div class="wrap mg-cta-inner">
+    <h2>Now go enjoy it</h2>
+    <p>Nobody acts their age here.</p>
+    <div class="mg-btns"><a class="btn" href="mailto:''' + CARE + '''">Email Customer Care</a><a class="btn mg-ghost-light" href="''' + P210 + '''" target="_blank" rel="noopener">Open the 2-10 portal</a></div>
+    <p class="wr-team"><strong>Your SunRiver Firelight Customer Care Team</strong><span>Janeen Langford, Design Manager</span><span>Skyler Stephens, Construction Manager</span></p>
+  </div>
+</section>''', body_class="mg-page wr-page")
+
     # ============================================================== ENERGY
     add("/energy", "Energy Efficient Homes", "How SunRiver builds energy efficient homes, measured with the HERS Index and verified by independent testing.", "homes", '''
 %s

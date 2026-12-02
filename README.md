@@ -85,6 +85,22 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
 - **Old blog addresses**: the 220 or so redirects near the top of the blog rules in `vercel.json` map old Squarespace post
   URLs to the same post's new address. They must stay above the catch-all `/bucketlist-living/:path*` rule.
 
+## Warranty page (`/warranty`)
+
+The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (styles: `.wr-*` in `assets/styles.css`).
+
+- **Sources**: the SunRiver Firelight welcome letter and Customer Care Guide (who to contact, trade emergency numbers,
+  repair visits) and 2-10 Home Buyers Warranty's booklet and maintenance manual. Nothing on the page goes beyond them.
+  The page is a summary; the booklet and each home's Certificate of Warranty Coverage define the coverage.
+- **PDFs**: `assets/docs/2-10-warranty-booklet.pdf` (the 21 MB original with its images resampled to 120 dpi, 5.7 MB)
+  and `assets/docs/2-10-new-home-maintenance-manual.pdf`. `vercel.json` keeps `/assets/docs/` out of search results.
+- **Sign-up steps** match 2-10's own screens as checked on Dec 1, 2026. Re-check them if 2-10 changes its site.
+- **Header photo** (`assets/img/warranty/hero.webp`): the Lot 58 exterior from the Homesites Drive folder. The home is
+  untouched; the sky was extended up and to the left and the neighbouring roof at the far left replaced with sky.
+- **Status (Dec 2026)**: built but hidden. It is in `NOINDEX` and nothing links to it. Open items are marked
+  `[PENDING]` on the page. To launch: fill those in, add `("Warranty", "/warranty")` to the footer's Solutions column
+  in `sitegen/lib.py`, and remove `/warranty` from `NOINDEX` in `sitegen/seo.py`.
+
 ## Keeping the homes for sale current (each new sales sheet)
 
 Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings from it and check the photo folder.
@@ -129,7 +145,8 @@ About and Contact; breadcrumbs on inner pages; `BlogPosting` on posts; `FAQPage`
 
 - **Share photo**: floor plans, listings and posts use their own first photo. Every other page uses
   `assets/img/share.jpg`.
-- **Hidden pages**: paths in `NOINDEX` (the two `-v2` drafts, the two ad landing pages and the 404 page) get a
+- **Hidden pages**: paths in `NOINDEX` (the two `-v2` drafts, the two ad landing pages, `/warranty` while the owner
+  reviews it, and the 404 page) get a
   `noindex` tag and are left out of the sitemap. They still open for anyone with the link. Remove a path from the set
   when the page should be found on Google.
 - **After launch**: submit `https://www.sunriver.com/sitemap.xml` in Google Search Console.
