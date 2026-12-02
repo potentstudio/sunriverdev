@@ -259,14 +259,17 @@
   //   data-hs-bool   a single yes/no checkbox, sent as "true" or "false"
   //   data-hs-date   a date input, sent the way HubSpot stores dates (midnight UTC, in milliseconds)
   //   data-hs-note   not a HubSpot field: its label and value are added to the message instead
+  //   data-hs-flag   not a HubSpot field: a tag for the sales agents (a special offer). It heads the message and is
+  //                  added to the page name sent with the submission
   //   fieldset[data-required]   at least one box in the group must be ticked
   var HS_PORTAL = '242537243';
   var HS_SUBMIT = 'https://api-na2.hsforms.com/submissions/v3/integration/submit/' + HS_PORTAL + '/';
   function hsCookie(name) { var m = document.cookie.match('(?:^|; )' + name + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
   function hsFields(form) {
-    var out = [], multi = {}, notes = [], message = '';
+    var out = [], multi = {}, notes = [], message = '', flag = '';
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name || el.disabled || el.name === 'company_website' || el.type === 'submit' || el.type === 'button') return;
+      if (el.hasAttribute('data-hs-flag')) { flag = el.value; return; }
       if (el.hasAttribute('data-hs-note')) { if (el.value) notes.push(el.getAttribute('data-hs-note') + ': ' + el.value); return; }
       if (el.type === 'checkbox') {
         if (el.hasAttribute('data-hs-bool')) { out.push({ name: el.name, value: el.checked ? 'true' : 'false' }); return; }
@@ -282,6 +285,7 @@
     });
     Object.keys(multi).forEach(function (name) { out.push({ name: name, value: multi[name].join(';') }); });
     if (notes.length) message = (message ? message + '\n\n' : '') + notes.join('\n');
+    if (flag) message = flag + (message ? '\n\n' + message : '');
     if (message) out.push({ name: 'message', value: message });
     return out.map(function (f) { return { objectTypeId: '0-1', name: f.name, value: f.value }; });
   }
@@ -322,6 +326,8 @@
       var trap = form.querySelector('[name="company_website"]');
       if (trap && trap.value) { done(); return; }
       var body = { fields: hsFields(form), context: { pageUri: location.href, pageName: document.title } };
+      var offer = form.querySelector('[data-hs-flag]');
+      if (offer && offer.value) body.context.pageName += ' | ' + offer.value;
       var hutk = hsCookie('hubspotutk');
       if (hutk) body.context.hutk = hutk;
       var btn = form.querySelector('button[type="submit"]'), label = btn ? btn.textContent : '';

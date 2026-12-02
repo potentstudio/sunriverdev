@@ -1,3 +1,5 @@
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 """Hand-built pages, matched to the developers' Vercel build (section order, imagery, URLs)
 with SunRiver brand rules applied to the copy (SunRiver members, Zion 31 minutes from
@@ -743,9 +745,40 @@ def build_main(plans, listings):
                 ("Will I have to sit through a sales pitch?", "No. There is no sales pitch. This is your time to live here, not listen to us."),
                 ("What if I need to cancel?", 'Just call us at <a href="%s">%s</a> at least 48 hours before check-in.' % (PHONE_TEL, PHONE)),
                 ("What is there to do nearby?", "Zion National Park is 31 minutes away, with trails, reservoirs, and golf even closer.")]
-    dvn_faq = "".join(faq(q, "<p>%s</p>" % a) for q, a in dvn_faqs)
-    dvn_summary = '''<p class="dvn-eyebrow">Discovery Villas</p>
-      <h2>Three days.<br> Two nights.<br> <span>$399.</span></h2>
+    # End of Year Special (Clark, Dec 2 2026, from the sales email): three days and two nights for $149 instead of $399
+    # when the stay is requested by December 31st 2026; the regular price is back on January 1st. It shows on the main
+    # Discovery Villas page only: the Meta landing page keeps the regular price until its ads change.
+    # How it switches back: every piece of the special carries data-dv-sp and sits beside its regular twin, which
+    # carries data-dv-reg and starts hidden. A short script at the foot of the page swaps them from midnight on
+    # January 1st, Utah time, so the page is right even if the site has not been rebuilt. Any build from that day on
+    # leaves the special out altogether. To end it early, set DV_SPECIAL to None. Requests sent while it runs are
+    # tagged for the sales agents (the hidden data-hs-flag field in the form; see the Forms block in site.js).
+    DV_SPECIAL = {"name": "End of Year Special", "price": "$149", "was": "$399", "deadline": "Must book before December 31st 2026",
+                  "last_day": date(2026, 12, 31), "ends_utc": "Date.UTC(2027, 0, 1, 7)",   # midnight Jan 1 in Utah (UTC-7)
+                  "flag": "END OF YEAR SPECIAL: $149 rate (regular price $399)"}
+    sp = DV_SPECIAL if DV_SPECIAL and datetime.now(ZoneInfo("America/Denver")).date() <= DV_SPECIAL["last_day"] else None
+
+    def either(special, regular, tag="p", cls=""):
+        """A piece of the page in both versions: the special shows now, the regular one takes over on January 1st."""
+        c = ' class="%s"' % cls if cls else ""
+        if not sp:
+            return "<%s%s>%s</%s>" % (tag, c, regular, tag)
+        return "<%s%s data-dv-sp>%s</%s><%s%s data-dv-reg hidden>%s</%s>" % (tag, c, special, tag, tag, c, regular, tag)
+
+    dvn_special_answers = {
+        "What does a stay cost?": "$149 with our End of Year Special when you book before December 31st 2026 (regularly $399). It covers your full stay for two guests, tax included: three days and two nights in a furnished SunRiver Firelight home.",
+        "How many guests can stay?": "Up to four guests. The $149 End of Year Special rate is based on two guests.",
+    } if sp else {}
+    dvn_faq = "".join(faq(q, either(dvn_special_answers[q], a) if q in dvn_special_answers else "<p>%s</p>" % a) for q, a in dvn_faqs)
+    DVN_FINE_REGULAR = "Introductory rate of $399 includes state and local taxes for dual occupancy. No pets allowed."
+    dvn_fine = either("%(name)s rate of %(price)s includes state and local taxes for dual occupancy. %(deadline)s. No pets allowed." % sp if sp else "",
+                      DVN_FINE_REGULAR, cls="dvn-fine")
+
+    def dv_summary(deal):
+        """The pitch beside the booking form. deal is the special offer to show, or None for the regular $399."""
+        one = lambda special, regular, tag="p", cls="": either(special, regular, tag, cls) if deal else "<%s%s>%s</%s>" % (tag, ' class="%s"' % cls if cls else "", regular, tag)
+        return '''%s
+      <h2>Three days.<br> Two nights.<br> %s</h2>%s
       <p>%s</p>
       <ul class="dvn-list">
         <li>A designer-furnished villa, right in the community</li>
@@ -753,18 +786,26 @@ def build_main(plans, listings):
         <li>Zion National Park 31 minutes away</li>
       </ul>
       <p class="dvn-call">Rather talk it through? Call <a href="%s">%s</a></p>
-      <p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy. No pets allowed.</p>''' % (dvn_offer, PHONE_TEL, PHONE)
+      %s''' % (
+            one(deal["name"] if deal else "", "Discovery Villas", cls="dvn-eyebrow"),
+            ('<span class="dvn-deal" data-dv-sp><s>%(was)s</s> <span>%(price)s.</span></span><span data-dv-reg hidden>$399.</span>' % deal) if deal else "<span>$399.</span>",
+            '\n      <p class="dvn-deadline" data-dv-sp>%s</p>' % deal["deadline"] if deal else "",
+            dvn_offer, PHONE_TEL, PHONE, dvn_fine if deal else '<p class="dvn-fine">%s</p>' % DVN_FINE_REGULAR)
 
-    add("/discovery-villas", "Discovery Villas", "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight. Tour the homes for $399.", "visit-overlay", '''
+    dvn_summary = dv_summary(sp)
+    dv_modal_tail = "Tell us when you would like to come and we will be in touch to confirm."
+
+    add("/discovery-villas", "Discovery Villas", ("Spend three days and two nights in a designer-furnished villa at SunRiver Firelight. End of Year Special: $149 when you book before December 31st 2026." if sp
+         else "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight. Tour the homes for $399."), "visit-overlay", '''
 <section class="dvn-top">
-  <div class="wrap"><div class="dvn-title"><h1>Consider it <span>Undercover</span> Research</h1><p>Discovery Villas</p></div></div>
+  <div class="wrap"><div class="dvn-title"><h1>Consider it <span>Undercover</span> Research</h1><p>Discovery Villas</p></div>%s</div>
 </section>
 <section class="dvn-hero">
   %s
   <div class="wrap dvn-cards">
-    <div class="dvn-card dvn-offer">
+    <div class="dvn-card dvn-offer%s">%s
       <p class="dvn-nights">3 Days<br>2 Nights</p>
-      <p class="dvn-price">$399</p>
+      %s%s
       <p class="dvn-blurb">%s</p>
       <button type="button" class="btn" data-dv-book>Request your stay today!</button>
     </div>
@@ -819,15 +860,28 @@ def build_main(plans, listings):
     <button type="button" class="dvn-modal-x" aria-label="Close">%s</button>
     <p class="dvn-eyebrow">Discovery Villas</p>
     <h2 id="dv-book-title">Request your stay</h2>
-    <p class="dvn-modal-sub">Three days, two nights, $399. Tell us when you would like to come and we will be in touch to confirm.</p>
     %s
-    <p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy. No pets allowed.</p>
+    %s
+    %s
   </div>
-</div>''' % (img("/assets/img/dv/hero.webp", "A couple relaxing on the sofa with their dog in a designer-furnished living room", "dvn-hero-img", "eager", priority=True),
+</div>%s''' % ('\n    <p class="dvn-special" data-dv-sp><button type="button" data-dv-book><b>%(name)s</b><span>3 days, 2 nights for <s>%(was)s</s> <strong>%(price)s</strong></span><i>%(deadline)s</i></button></p>' % sp if sp else "",
+         img("/assets/img/dv/hero.webp", "A couple relaxing on the sofa with their dog in a designer-furnished living room", "dvn-hero-img", "eager", priority=True),
+         " has-deal" if sp else "", '\n      <p class="dvn-tag" data-dv-sp>%s</p>' % sp["name"] if sp else "",
+         either('<s>%(was)s</s> <b>%(price)s</b>' % sp if sp else "", "$399", cls="dvn-price"),
+         '\n      <p class="dvn-deadline" data-dv-sp>%s</p>' % sp["deadline"] if sp else "",
          dvn_offer, dv_logo, PHONE_TEL, PHONE, dvn_grid, dvn_reel, dvn_near, dvn_faq,
          img(V("clubhouse-rendering.1ka003naw87xl.jpg"), "Rendering of the future Clubhouse at SunRiver Firelight", "dvn-club-img"),
-         dvn_progress, img(FG("fl-trails"), "", sizes="100vw"), dvn_summary, dv_book_form("villas"),
-         X, dv_book_form("villas", uid="dvm")), body_class="dv-yellow dvn-page")
+         dvn_progress, img(FG("fl-trails"), "", sizes="100vw"), dvn_summary, dv_book_form("villas", flag=sp["flag"] if sp else ""),
+         X, either(("%(name)s: three days, two nights, %(price)s (regularly %(was)s). " % sp if sp else "") + dv_modal_tail, "Three days, two nights, $399. " + dv_modal_tail, cls="dvn-modal-sub"),
+         dv_book_form("villas", uid="dvm", flag=sp["flag"] if sp else ""), dvn_fine,
+         # from midnight on January 1st (Utah time) the regular price takes over, whether or not the site was rebuilt
+         ("""
+<script>(function () {
+  if (Date.now() < %s) return;
+  document.querySelectorAll("[data-dv-sp]").forEach(function (el) { el.remove(); });
+  document.querySelectorAll("[data-dv-reg]").forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll(".dvn-offer.has-deal").forEach(function (el) { el.classList.remove("has-deal"); });
+})();</script>""" % sp["ends_utc"]) if sp else ""), body_class="dv-yellow dvn-page")
 
     # Ad landing page (Meta ads send people to /discovery-villas-meta). Clark, Nov 30 2026: it takes the look of the
     # Discovery Villas page but is built for one thing, the stay request. No site menu or footer (just the logo and
@@ -901,7 +955,7 @@ def build_main(plans, listings):
         dvn_offer, PHONE_TEL, PHONE, lpv_sub, dv_book_form("villas-meta", uid="lpv", short=True), lpv_fine,
         dvn_grid, img("/assets/img/dv/pickleball.webp", "Four SunRiver members talking and laughing beside the pickleball courts", sizes="(max-width: 860px) 100vw, 480px"),
         dvn_near, lpv_faq,
-        img(FG("fl-trails"), "", sizes="100vw"), dvn_summary, dv_book_form("villas-meta", uid="lpvb", short=True)),
+        img(FG("fl-trails"), "", sizes="100vw"), dv_summary(None), dv_book_form("villas-meta", uid="lpvb", short=True)),
         body_class="dv-yellow dvn-page overlay-page lpv-page", chrome=lp_chrome("Request your stay", "#stay"))
 
     # ============================================================== MORTGAGE

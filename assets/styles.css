@@ -3089,6 +3089,28 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 .dvn-nights { max-width: none; margin: 0 0 0 10px; color: var(--sunriver-blue); font: 900 33px/1.02 var(--font-display); letter-spacing: -0.02em; }
 .dvn-price { max-width: none; margin: 2px 0 0 10px; color: var(--sun-yellow); font: 500 36px/1.1 var(--font-serif); letter-spacing: -0.01em; }
 .dvn-blurb { max-width: none; margin: 14px 4px 20px; color: #143250; font-size: 14.5px; line-height: 1.6; }
+/* Discovery Villas special offer (End of Year Special): the old price struck through in yellow beside the new one,
+   a tag on the offer card, the deadline under the price and a banner under the page title. */
+[data-dv-reg][hidden] { display: none !important; }
+.dvn-deal s, .dvn-price s, .dvn-special s { position: relative; text-decoration: none; }
+.dvn-deal s::after, .dvn-price s::after, .dvn-special s::after { content: ""; position: absolute; left: -5%; right: -5%; top: 50%; height: .09em; min-height: 2px; border-radius: 4px; background: var(--sun-yellow); transform: rotate(-9deg); }
+.dvn-tag { align-self: flex-start; max-width: none; margin: 0 0 14px 8px; padding: 7px 13px 6px; border-radius: 999px; background: var(--sun-yellow); color: #FFFFFF; font: 900 11.5px/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.dvn-offer.has-deal { min-height: 0; padding-top: 26px; }
+.dvn-price s { margin-right: 10px; color: #8493AB; font-size: 27px; }
+.dvn-price b { color: var(--sun-yellow); font-weight: 500; font-size: 47px; line-height: 1; }
+.dvn-offer .dvn-deadline { max-width: none; margin: 8px 0 0 10px; color: var(--sunriver-blue); font: 900 13.5px/1.3 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.dvn-offer.has-deal .dvn-blurb { margin-top: 12px; }
+.dvn-special { max-width: none; margin: 32px 0 0; }
+.dvn-special button { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding: 9px 22px 9px 9px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); color: #FFFFFF; font: 500 17px/1.3 var(--font-display); cursor: pointer; transition: background-color .2s ease; }
+.dvn-special button:hover { background: rgba(255, 255, 255, .2); }
+.dvn-special b { padding: 9px 15px 8px; border-radius: 999px; background: var(--sun-yellow); font: 900 12.5px/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.dvn-special span { font: 500 20px/1.2 var(--font-serif); }
+.dvn-special s { margin: 0 3px; opacity: .75; }
+.dvn-special strong { color: var(--sun-yellow); font-weight: 500; font-size: 1.18em; }
+.dvn-special i { font-style: normal; font-size: 14.5px; opacity: .9; }
+.dvn-summary .dvn-deal s { margin-right: 14px; color: rgba(255, 255, 255, .62); font-size: .62em; }
+.dvn-summary .dvn-deadline { max-width: none; margin: 14px 0 0; color: var(--sun-yellow); font: 900 16px/1.3 var(--font-display); }
+.dvn-page .dvn-top:has(.dvn-special) { padding-top: 214px; padding-bottom: 84px; }
 /* narrow side padding and nowrap keep the button on one line */
 .dvn-page .dvn-offer .btn[data-dv-book] { width: 100%; min-height: 46px; margin-top: auto; padding: 0 8px; font-size: 12px; }
 .dvn-brand { display: grid; align-content: center; justify-items: center; gap: 34px; width: 514px; padding: 30px; }
@@ -3199,6 +3221,11 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
   .dvn-offer { min-height: 0; }
   .dvn-page .dvn-offer .btn[data-dv-book] { min-height: 46px; margin-top: 4px; font-size: 12px; }
   .dvn-nights, .dvn-price { margin-left: 0; }
+  .dvn-tag, .dvn-offer .dvn-deadline { margin-left: 0; }
+  .dvn-special { margin-top: 26px; }
+  .dvn-special button { flex-direction: column; gap: 8px; padding: 14px 18px 15px; border-radius: 22px; }
+  .dvn-special span { font-size: 19px; }
+  .dvn-page .dvn-top:has(.dvn-special) { padding-top: 150px; padding-bottom: 60px; }
   .dvn-blurb { margin-left: 0; margin-right: 0; }
   .dvn-offer, .dvn-brand { width: auto; }
   .dvn-brand { gap: 20px; padding: 34px 24px; }

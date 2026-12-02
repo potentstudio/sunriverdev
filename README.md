@@ -85,6 +85,19 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
 - **Old blog addresses**: the 220 or so redirects near the top of the blog rules in `vercel.json` map old Squarespace post
   URLs to the same post's new address. They must stay above the catch-all `/bucketlist-living/:path*` rule.
 
+## Discovery Villas special offer
+
+`DV_SPECIAL` in `sitegen/pages_main.py` holds the End of Year Special (Dec 2026): $149 instead of $399 for stays
+requested by December 31st 2026, shown on `/discovery-villas` only (banner under the title, offer card, booking
+section, popup, two FAQ answers, fine print, page description). The Meta ad landing page keeps the regular price.
+
+- **Switching back**: each piece of the special (`data-dv-sp`) sits beside its regular twin (`data-dv-reg`, hidden).
+  A short script at the foot of the page swaps them from midnight on January 1st, Utah time, so the price is right
+  without a rebuild. A build on or after January 1st leaves the special out. To end it early set `DV_SPECIAL = None`.
+- **Tag for the sales agents**: while it runs, both request forms carry a hidden `data-hs-flag` field. `site.js` puts
+  its text at the top of the message HubSpot receives and adds it to the page name on the submission.
+- **Another special later**: change the name, prices, deadline, `last_day`, `ends_utc` and `flag` in `DV_SPECIAL`.
+
 ## Warranty page (`/warranty`)
 
 The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (styles: `.wr-*` in `assets/styles.css`).

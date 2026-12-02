@@ -728,12 +728,15 @@ def lp_chrome(cta, target):
     return bar, foot
 
 
-def dv_book_form(key="villas", uid="dv", short=False):
+def dv_book_form(key="villas", uid="dv", short=False, flag=""):
     """The Discovery Villas request-a-stay form, shared by the Discovery Villas page (on the page and in its popup) and the Meta ad landing page.
     `key` picks the HubSpot form it feeds (a key of HS_FORMS). HubSpot gets name, email, mobile phone and the arrival
     date; checkout, guests and notes ride along in the message. Checkout fills in from the arrival date (site.js).
     `uid` starts every field id, so a page can hold the form twice (on the page and in the popup).
-    `short` leaves out the "Questions or notes" box (the ad landing page, where a shorter form matters more)."""
+    `short` leaves out the "Questions or notes" box (the ad landing page, where a shorter form matters more).
+    `flag` tags the request for the sales agents while a special offer runs: it heads the message HubSpot receives and
+    is added to the page name on the submission. The page removes it when the offer ends (data-dv-sp)."""
+    flag_field = '<input type="hidden" name="offer" data-hs-flag data-dv-sp value="%s">' % html.escape(flag, quote=True) if flag else ""
     notes = "" if short else '<div><label for="%s-msg">Questions or notes</label><textarea id="%s-msg" name="message" placeholder="Flexible dates, accessibility needs, anything we should know"></textarea></div>' % (uid, uid)
     return '''<form class="chat-form light dvb-form" %(hs)s novalidate aria-label="Request a Discovery Villas stay">
       <div class="row">
@@ -754,10 +757,10 @@ def dv_book_form(key="villas", uid="dv", short=False):
       </div>
       %(notes)s
       <p class="consent">By clicking "Request my stay", I authorize SunRiver to contact me about this request via the contact information I provide. I understand calls or texts may use automated technology. I can opt out at any time on the SunRiver website or by unsubscribing. This consent is not required to complete my request.</p>
-      %(pot)s
+      %(pot)s%(flag)s
       <button class="btn" type="submit">Request my stay</button>
       <p class="form-note" role="status" hidden style="color:var(--sunriver-blue)"></p>
-    </form>''' % {"u": uid, "hs": hs_attrs(key), "pot": HONEYPOT, "notes": notes}
+    </form>''' % {"u": uid, "hs": hs_attrs(key), "pot": HONEYPOT, "notes": notes, "flag": flag_field}
 
 
 def full_hero(title, sub="", eyebrow="", src=None, alt="", cta=None, pos="50% 40%", extra="", tag="h1", cls=""):
