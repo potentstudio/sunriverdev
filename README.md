@@ -98,8 +98,9 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
 - **Header photo** (`assets/img/warranty/hero.webp`): the Lot 58 exterior from the Homesites Drive folder. The home is
   untouched; the sky was extended up and to the left and the neighbouring roof at the far left replaced with sky.
 - **Status (Dec 2026)**: built but hidden. It is in `NOINDEX` and nothing links to it. Open items are marked
-  `[PENDING]` on the page. To launch: fill those in, add `("Warranty", "/warranty")` to the footer's Solutions column
-  in `sitegen/lib.py`, and remove `/warranty` from `NOINDEX` in `sitegen/seo.py`.
+  `[PENDING]` on the page. The footer's Solutions column lists "Warranty" as plain text, not a link. To launch: fill
+  the pending items in, change `("Warranty", None)` to `("Warranty", "/warranty")` in `FOOTER_COLS`
+  (`sitegen/lib.py`), and remove `/warranty` from `NOINDEX` in `sitegen/seo.py`.
 
 ## Keeping the homes for sale current (each new sales sheet)
 

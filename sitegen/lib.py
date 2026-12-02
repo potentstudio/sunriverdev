@@ -565,9 +565,9 @@ FOOTER_COLS = [
     ("Life at SunRiver", [("Live In", "/live-in"), ("Live Out", "/live-out"), ("Live On", "/live-on"), ("SunRiver Firelight", "/sunriver-firelight"),
                           ("Founders Club", "/founders-club"), ("Bucketlist Living", "/bucketlistliving")]),
     ("Homes", [("Floor Plans", "/floor-plans"), ("Homes for Sale", "/homes-for-sale"), ("Design Center", "/design"), ("Energy Efficient <br class=\"f-br\">Homes", "/energy")]),
-    # Title & Escrow joins this column when its page exists. Warranty (/warranty) is built but not linked yet: Clark is
-    # reviewing it (Dec 2026). When he approves, add ("Warranty", "/warranty") here and take it out of seo.NOINDEX.
-    ("Solutions", [("Mortgage", "/mortgage")]),
+    # Title & Escrow joins this column when its page exists. Warranty shows as plain text (no address) while Clark
+    # reviews the page (Dec 2026). To launch it: change None to "/warranty" here and take it out of seo.NOINDEX.
+    ("Solutions", [("Mortgage", "/mortgage"), ("Warranty", None)]),
     ("Visit", [("Discovery Villas", "/discovery-villas"), ("Contact Us", "/contact-us")]),
     # Southern Utah, FAQ and History are tabs on the About page, so the footer links to About only (Clark, Nov 2026)
     ("Company", [("About", "/about"), ("Previous Communities", "/previous-communities"), ("Privacy Policy", "/privacy-policy")]),
@@ -579,7 +579,8 @@ def footer():
     centered, the logo with address and phone on the left, four link columns."""
     from .figma_assets import FG
     cols = "".join('<div class="footer-col"><h2>%s</h2><ul>%s</ul></div>' % (
-        t, "".join('<li><a href="%s"%s>%s</a></li>' % (h, ' class="italic"' if l == "Privacy Policy" else "", l) for l, h in links)) for t, links in FOOTER_COLS)
+        t, "".join('<li><a href="%s"%s>%s</a></li>' % (h, ' class="italic"' if l == "Privacy Policy" else "", l) if h else '<li><span>%s</span></li>' % l
+                   for l, h in links)) for t, links in FOOTER_COLS)
     return '''<footer class="site-footer">
   %s
   <div class="wrap">

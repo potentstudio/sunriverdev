@@ -638,6 +638,7 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
 .footer-col a:hover, .footer-col a:focus-visible, .footer-brand a:hover { background-size: 100% 2px; }
 .footer-brand a { background: linear-gradient(#FFCB05, #FFCB05) 0 100% / 0 2px no-repeat; transition: background-size .25s ease; padding-bottom: 2px; }
 .footer-col a.italic { font-style: italic; }
+.footer-col li > span { display: inline-block; padding-bottom: 2px; color: #143250; font-weight: 500; font-size: 14px; line-height: 22px; } /* a page that is listed but not linked yet */
 .footer-brand .social { margin: 26px 0 0; }
 .footer-col h2 { white-space: nowrap; }
 .f-br { display: none; }
@@ -672,7 +673,7 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
   .footer-brand .social { margin-top: 18px; }
   /* phones: a little larger than desktop, so links are easy to tap */
   .footer-col h2 { font-size: 16px; margin-bottom: 14px; }
-  .footer-col a, .footer-brand { font-size: 15px; }
+  .footer-col a, .footer-col li > span, .footer-brand { font-size: 15px; }
   .footer-brand p:nth-of-type(1) { margin-top: 24px; }
   .footer-brand p:nth-of-type(2) { margin-top: 12px; }
   /* phones: keep the links on a soft white fade and let the photo show below them */
