@@ -3506,7 +3506,8 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
 /* ---------------------------------------------------------------- Warranty and Customer Care (/warranty)
    The homeowner page. It borrows the Mortgage page's hero, buttons and closing band (.mg-*). */
 .wr-page main p { max-width: none; }
-.wr-hero { background: #3F66B4; }
+.wr-hero { min-height: min(62vh, 560px); background: #3F66B4; }
+.wr-hero .mg-hero-inner { padding-top: 200px; padding-bottom: 64px; }
 .wr-hero .mg-hero-img { object-position: 100% 100%; }
 .wr-hero::before { background: linear-gradient(180deg, rgba(20, 50, 80, .5) 0%, rgba(20, 50, 80, 0) 34%), linear-gradient(90deg, rgba(20, 50, 80, .5) 0%, rgba(20, 50, 80, .28) 40%, rgba(20, 50, 80, 0) 66%); }
 .wr-hero .mg-hero-sub { max-width: 560px; }
@@ -3639,6 +3640,8 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
   .wr-tips { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 860px) {
+  .wr-hero { min-height: 430px; }
+  .wr-hero .mg-hero-inner { padding-top: 150px; padding-bottom: 44px; }
   .wr-hero .mg-hero-img { object-position: 84% 100%; }
   .wr-triage { padding: 34px 0 44px; }
   .wr-triage-grid, .wr-first-grid, .wr-who-grid, .wr-cover-grid, .wr-docs-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
