@@ -1,5 +1,5 @@
 {
- "_readme": "SunRiver Firelight lot map (Live In and Homes for Sale). Statuses: available (white lot, numbered; add 'color' when a plan is selected), build (Build Job icon), occupied (Occupied icon), villa (Discovery Villa), model, future (future model), sales (Sales Center), upcoming (lots 75-84). 'badge' is the number-circle color (sage and orange mark lot premiums). 'premium' is stored but not shown on the site. Updated 2026-11-05 from Adam's map.",
+ "_readme": "SunRiver Firelight lot map (Live In and Homes for Sale). Statuses: available (white lot, numbered; add 'color' when a plan is selected), build (Build Job icon), occupied (Occupied icon), villa (Discovery Villa), model, future (future model), sales (Sales Center), upcoming (lots 75-84). 'badge' is the number-circle color (sage and orange mark lot premiums). 'premium' is stored but not shown on the site. Updated 2026-12-01 from the community map on the 12/1/26 Move-In Ready Homes sheet.",
  "colors": {
   "navy": {
    "hex": "#297AA7",
@@ -146,7 +146,7 @@
   },
   {
    "lot": 31,
-   "status": "build",
+   "status": "available",
    "premium": 5000
   },
   {
@@ -194,11 +194,11 @@
   },
   {
    "lot": 41,
-   "status": "available"
+   "status": "build"
   },
   {
    "lot": 42,
-   "status": "build"
+   "status": "occupied"
   },
   {
    "lot": 43,
@@ -206,7 +206,7 @@
   },
   {
    "lot": 44,
-   "status": "available"
+   "status": "build"
   },
   {
    "lot": 45,
@@ -220,7 +220,7 @@
   },
   {
    "lot": 47,
-   "status": "build",
+   "status": "occupied",
    "plan": "Evergreen"
   },
   {
@@ -262,7 +262,7 @@
   },
   {
    "lot": 56,
-   "status": "build",
+   "status": "occupied",
    "plan": "Hamlet"
   },
   {
