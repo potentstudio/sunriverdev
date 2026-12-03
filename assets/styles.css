@@ -2915,6 +2915,8 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 .hm-status.is-ready::before { background: #2E9E5B; }
 .hm-status.is-soon::before { background: #325A96; }
 .hm-status.is-contract::before { background: #E39C0A; }
+.hm-status.is-sold { background: #D91E37; color: #FFFFFF; font-weight: 900; }
+.hm-status.is-sold::before { background: #FFFFFF; }
 .hm-status.is-construction { background: #F5AF1C; color: #FAF5F0; font-weight: 900; }
 .hm-status.is-construction::before { background: #FAF5F0; }
 .hm-count { position: absolute; right: 18px; bottom: 18px; }

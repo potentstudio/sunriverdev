@@ -125,7 +125,8 @@ Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings
    "homes available now" count. A home whose sheet total already has the $10,000
    design upgrade credit in it takes `"creditIncluded": true`: its price is unchanged and the listing's price
    breakdown box shows a "Design upgrade credit" row (only there). A home marked Sold drops off the
-   site. The sheet can hold buyers' names and lender details: none of that goes in the repo, in Sanity or on the site.
+   site, unless it has `"show": true`: then it stays listed with a red "Sold" tag and its total price only, with no
+   base price and upgrades box (Homesite 28, Dec 2026). The sheet can hold buyers' names and lender details: none of that goes in the repo, in Sanity or on the site.
 2. **Photos** of a home live in this repo, in `assets/img/homes/<lot>/`: `01.webp`, `02.webp` and so on (1600 px
    on the long side) each with a small `01-t.webp` (640 px), listed in order under that home's `"photos"` in
    `data/inventory.json`. The first one leads, so add `"exterior": false` when there is no photo of the front yet and

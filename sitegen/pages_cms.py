@@ -570,6 +570,8 @@ def build_listing(l, path=None, plans=(), listings=()):
     media = listing_media(l, pics, vids, alt, plan_url, "homesite-map" if locator else "location") if pics or vids else ""
     addr = short_address(l) or l.get("address") or ""
     street, _, city = addr.partition(",")
+    if l.get("noStreet"):   # no street address on file: the homesite number heads the page
+        street, city = "Homesite %s" % home_no, addr
     stats = [(num(l["beds"]), "Beds") if l.get("beds") else None, (num(l["baths"]), "Baths") if l.get("baths") else None,
              (num(l["garageSpaces"]), "Car garage") if l.get("garageSpaces") else None,
              ("{:,}".format(l["squareFootage"]), "Sq. ft.") if l.get("squareFootage") else None]
@@ -584,7 +586,7 @@ def build_listing(l, path=None, plans=(), listings=()):
     _, story = listing_story(l)
     feat = '<p class="hd-feat"><strong>Featured Home</strong>Ask for pricing!</p>' if l.get("featured") else ""
     breakdown = ""
-    if l.get("basePrice"):
+    if l.get("basePrice") and l.get("status") != "Sold":   # a sold home shows its total price only (Clark, Dec 4 2026)
         rows = [("%s base price" % title, money(l["basePrice"]))]
         rows += [(clean(lbl), money(a) if a else "Included") for lbl, a in l.get("options") or []]
         if l.get("upgrades"):

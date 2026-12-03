@@ -124,7 +124,7 @@ def inventory_listings(sanity, plans):
     out, matched = [], 0
     credit = inv.get("credit") or {}   # shown as its own row in the price breakdown of a home marked "creditIncluded"
     for h in inv["homes"]:
-        if h.get("status") == "Sold":
+        if h.get("status") == "Sold" and not h.get("show"):
             continue
         spec = inv["plans"][h["plan"]]
         parts = h["base"] + sum(a for _, a in h.get("options", [])) + h["upgrades"] - (credit.get("amount") or 0 if h.get("creditIncluded") else 0)
@@ -135,7 +135,8 @@ def inventory_listings(sanity, plans):
         base = dict(base or {})
         plan = plan_by_name.get(h["plan"]) or {}
         slug = base.get("slug") or "%s-lot-%d" % (h["plan"].lower(), h["lot"])
-        base.update({"title": h["plan"], "slug": slug, "address": "Home %d, %s, %s" % (h["lot"], h["address"], inv["city"]),
+        base.update({"title": h["plan"], "slug": slug, "address": ("Home %d, %s, %s" % (h["lot"], h["address"], inv["city"])) if h["address"] else "Home %d, %s" % (h["lot"], inv["city"]),
+                     "noStreet": not h["address"],
                      "lot": h["lot"], "status": h["status"], "price": h["price"], "askForPricing": False,
                      "credit": (credit.get("amount") or 0) if h.get("creditIncluded") else 0, "creditLabel": credit.get("label") or "",
                      "featured": bool(h.get("featured")), "basePrice": h["base"], "options": h.get("options", []),
@@ -146,7 +147,7 @@ def inventory_listings(sanity, plans):
             base["youtubeShortIds"] = h["videos"]
         if h.get("photos"):  # the home's own photos (assets/img/homes/<lot>/), first one leads
             pics = ["/assets/img/homes/%d/%s" % (h["lot"], f) for f in h["photos"]]
-            alt = "Homesite %d, %s" % (h["lot"], h["plan"])
+            alt = h.get("photoAlt") or "Homesite %d, %s" % (h["lot"], h["plan"])
             if h.get("exterior") is False:  # no photo of the front yet: the plan's front rendering leads, the photos follow
                 g = [x.get("asset") for x in plan.get("gallery") or [] if isinstance(x, dict) and x.get("asset")]
                 if g:
