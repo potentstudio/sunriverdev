@@ -499,21 +499,24 @@ def yt_thumb(vid):
 
 
 def listing_media(l, pics, vids, alt, plan_url, map_anchor):
-    """The photos at the top of a listing (Clark, Nov 2026). Video tours sit in with the photos, right after the first
-    one, as a tile with a play button. Five or more photos and videos make a mosaic, one large and four small; a home
-    with fewer shows one wide photo, with its videos in a column beside it. Any tile, "Photo Gallery", "Video Tour" or
-    the count opens the full-screen viewer (site.js "Photo viewer"), which reads everything from the JSON list here
-    and plays the videos in place."""
+    """The photos at the top of a listing (Clark, Nov 2026). Video tours come after all the photos, on every listing
+    (Clark, Dec 3 2026): in the viewer they are the last items, and "Video Tour" jumps straight to the first one.
+    Five or more photos and videos make a mosaic, one large and four small, which is all photos whenever the home
+    has five of them; a home with fewer shows one wide photo, with its videos in a column beside it. Any tile,
+    "Photo Gallery", "Video Tour" or the count opens the full-screen viewer (site.js "Photo viewer"), which reads
+    everything from the JSON list here and plays the videos in place."""
     name = clean(l.get("title")) or "this home"
-    items = [("p", r) for r in pics[:1]] + [("v", v) for v in vids] + [("p", r) for r in pics[1:]]
+    items = [("p", r) for r in pics] + [("v", v) for v in vids]
     n, n_pics = len(items), len(pics)
-    side = min(2, sum(1 for kind, _ in items[1:] if kind == "v"))
+    first_vid = n_pics if vids else None   # where the videos start in the viewer
+    numbered = list(enumerate(items))
+    side = min(2, sum(1 for _, (kind, _) in numbered[1:] if kind == "v"))
     mosaic = n >= 5
-    shown = items[:5] if mosaic else items[:1 + side]
+    shown = numbered[:5] if mosaic else numbered[:1] + [x for x in numbered[1:] if x[1][0] == "v"][:side]
     layout = "hm-mosaic" if mosaic else ("hm-duo hm-duo-%d" % side if side else "hm-solo")
     tiles, shot = [], 0
-    for k, (kind, r) in enumerate(shown):
-        big = k == 0
+    for pos, (k, (kind, r)) in enumerate(shown):
+        big = pos == 0
         if kind == "v":
             tiles.append('<button type="button" class="hm-tile is-vid" data-pv-open="%d" aria-label="Play the video tour of %s"><img src="%s" alt="" loading="%s" decoding="async"><span class="hm-play">%s</span></button>' % (
                 k, esc(name), yt_thumb(r), "eager" if big else "lazy", ICON_PLAY))
@@ -531,7 +534,7 @@ def listing_media(l, pics, vids, alt, plan_url, map_anchor):
     if n_pics > 1:
         btns.append('<button type="button" class="hm-pill" data-pv-open="0">Photo Gallery</button>')
     if vids:
-        btns.append('<button type="button" class="hm-pill" data-pv-open="%d">%sVideo Tour</button>' % (1 if pics else 0, ICON_PLAY))
+        btns.append('<button type="button" class="hm-pill" data-pv-open="%d">%sVideo Tour</button>' % (first_vid, ICON_PLAY))
     if plan_url:
         btns.append('<a class="hm-pill" href="%s">%s Floor Plan</a>' % (plan_url, esc(clean(l.get("title")))))
     btns.append('<a class="hm-pill" href="#%s">Map</a>' % map_anchor)
