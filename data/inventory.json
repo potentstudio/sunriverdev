@@ -1,6 +1,10 @@
 {
- "_readme": "SunRiver Firelight homes for sale. Source of truth: the 'New & Upgraded Move-In Ready Homes' sheet from the sales team (not the MLS). To update, send Claude a screenshot of the latest sheet: it rewrites 'asOf' and 'homes' to match the sheet exactly, then builds and pushes. One entry per home on the sheet, sold ones included (status 'Sold' keeps them off the site). Fields: lot, plan (must match a floor plan name), address (street only, Toquerville is added), base (the plan price on the sheet), options (each add-on line with its amount: garage extension, B elevation, tub option, lot premium), upgrades (design upgrades), price (the big total on the sheet, used as the price on the site), garage (only when the sheet says it, like '3.5 Gar'; otherwise the floor plan's garage is used), featured (the sheet's 'Featured Home / Ask for pricing!'), status ('Move in Ready', 'Under Construction' for a home still being built, or 'Sold'). Bed, bath, sqft and hobby room come from 'plans' below, copied from the plan bars on the sheet. Homes in other communities still come from data/mls_listings.json. 'videos' lists the YouTube Shorts (IDs from youtube.com/@sunriver_communities, titled like 'Tara | Home 59') embedded on that home's page; it replaces any videos set in Sanity. 'photos' lists the home's own photos in assets/img/homes/<lot>/ (WebP, 1600px, location data stripped, each with a -t.webp thumbnail); the first one leads the listing card and page. The first photo must be the front of the house; when a home has no exterior photo yet, 'exterior': false puts the plan's front rendering first.",
+ "_readme": "SunRiver Firelight homes for sale. Source of truth: the 'New & Upgraded Move-In Ready Homes' sheet from the sales team (not the MLS). To update, send Claude a screenshot of the latest sheet: it rewrites 'asOf' and 'homes' to match the sheet exactly, then builds and pushes. One entry per home on the sheet, sold ones included (status 'Sold' keeps them off the site). Fields: lot, plan (must match a floor plan name), address (street only, Toquerville is added), base (the plan price on the sheet), options (each add-on line with its amount: garage extension, B elevation, tub option, lot premium), upgrades (design upgrades), price (the big total on the sheet, used as the price on the site), garage (only when the sheet says it, like '3.5 Gar'; otherwise the floor plan's garage is used), featured (the sheet's 'Featured Home / Ask for pricing!'), status ('Move in Ready', 'Under Construction' for a home still being built, or 'Sold'). Bed, bath, sqft and hobby room come from 'plans' below, copied from the plan bars on the sheet. 'credit' at the top is the $10,000 design upgrade credit (Clark, Dec 3 2026). A home with 'creditIncluded': true has that credit already in its sheet total (Homesites 26 and 57 on the 12/1/26 sheet): its price stays as on the sheet, and the listing page shows the credit as its own row in the price breakdown box, and nowhere else. The other homes show no credit and keep their sheet price until the next sheet says otherwise. Homes in other communities still come from data/mls_listings.json. 'videos' lists the YouTube Shorts (IDs from youtube.com/@sunriver_communities, titled like 'Tara | Home 59') embedded on that home's page; it replaces any videos set in Sanity. 'photos' lists the home's own photos in assets/img/homes/<lot>/ (WebP, 1600px, location data stripped, each with a -t.webp thumbnail); the first one leads the listing card and page. The first photo must be the front of the house; when a home has no exterior photo yet, 'exterior': false puts the plan's front rendering first.",
  "asOf": "2026-12-01",
+ "credit": {
+  "label": "Design upgrade credit",
+  "amount": 10000
+ },
  "city": "Toquerville, UT",
  "plans": {
   "Hamlet": {
@@ -49,6 +53,7 @@
    "options": [],
    "upgrades": 19834,
    "price": 499900,
+   "creditIncluded": true,
    "status": "Under Construction",
    "photos": [
     "01.webp"
@@ -153,6 +158,7 @@
    "options": [],
    "upgrades": 88435,
    "price": 629900,
+   "creditIncluded": true,
    "status": "Move in Ready",
    "videos": [
     "iQ63JtKmvkM"

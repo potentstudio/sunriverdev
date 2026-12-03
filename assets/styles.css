@@ -1021,6 +1021,8 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
 .home-sf { flex: none; text-decoration: underline 3px #F5AF1C; text-underline-offset: 2px; }
 .home-address { display: block; color: #143250; font-size: 11px; line-height: 16.5px; letter-spacing: -0.03em; }
 .home-no { color: #9499AD; }
+/* the design upgrade credit row in a listing's price breakdown */
+.hm-break .hm-break-credit { color: #B47A06; font-weight: 900; }
 .home-price { display: block; margin-top: 4px; color: #325A96; font-weight: 900; font-size: 22px; line-height: 33px; letter-spacing: -0.03em; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid #C8C4C0; border-radius: 999px; color: #C8C4C0; font-size: 11px; line-height: 16.5px; letter-spacing: -0.03em; white-space: nowrap; }

@@ -589,8 +589,10 @@ def build_listing(l, path=None, plans=(), listings=()):
         rows += [(clean(lbl), money(a) if a else "Included") for lbl, a in l.get("options") or []]
         if l.get("upgrades"):
             rows.append(("Design upgrades", money(l["upgrades"])))
-        breakdown = '<dl class="hm-break">%s<div class="hm-break-total"><dt>Price</dt><dd>%s</dd></div></dl>' % (
-            "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(a), b) for a, b in rows), listing_price(l))
+        # the design upgrade credit shows here, in the price breakdown, and nowhere else on the listing (Clark, Dec 3 2026)
+        credit_row = '<div class="hm-break-credit"><dt>%s</dt><dd>&minus;%s</dd></div>' % (esc(l["creditLabel"]), money(l["credit"])) if l.get("credit") else ""
+        breakdown = '<dl class="hm-break">%s%s<div class="hm-break-total"><dt>Price</dt><dd>%s</dd></div></dl>' % (
+            "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(a), b) for a, b in rows), credit_row, listing_price(l))
     more = []
     if plan_url:
         more.append('<a href="%s">%s floor plan</a>' % (plan_url, esc(title)))

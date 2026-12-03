@@ -122,7 +122,9 @@ Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings
 1. **Prices and status** come from `data/inventory.json` (the sales team's Move-In Ready sheet; `asOf` is the sheet's
    date). Update the homes, prices and statuses from the new sheet and set `asOf`. A home still being built takes the status
    `Under Construction`: it stays listed, wears a yellow "Under Construction" tag with sand lettering and is left out of the
-   "homes available now" count. A home marked Sold drops off the
+   "homes available now" count. A home whose sheet total already has the $10,000
+   design upgrade credit in it takes `"creditIncluded": true`: its price is unchanged and the listing's price
+   breakdown box shows a "Design upgrade credit" row (only there). A home marked Sold drops off the
    site. The sheet can hold buyers' names and lender details: none of that goes in the repo, in Sanity or on the site.
 2. **Photos** of a home live in this repo, in `assets/img/homes/<lot>/`: `01.webp`, `02.webp` and so on (1600 px
    on the long side) each with a small `01-t.webp` (640 px), listed in order under that home's `"photos"` in

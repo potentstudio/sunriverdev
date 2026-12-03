@@ -122,11 +122,12 @@ def inventory_listings(sanity, plans):
     by_street = {_street(l.get("address")): l for l in sanity}
     plan_by_name = {p.get("name"): p for p in plans}
     out, matched = [], 0
+    credit = inv.get("credit") or {}   # shown as its own row in the price breakdown of a home marked "creditIncluded"
     for h in inv["homes"]:
         if h.get("status") == "Sold":
             continue
         spec = inv["plans"][h["plan"]]
-        parts = h["base"] + sum(a for _, a in h.get("options", [])) + h["upgrades"]
+        parts = h["base"] + sum(a for _, a in h.get("options", [])) + h["upgrades"] - (credit.get("amount") or 0 if h.get("creditIncluded") else 0)
         if parts != h["price"]:
             print("  inventory note: lot %d adds up to %s, the sheet total is %s (sheet total used)" % (h["lot"], parts, h["price"]))
         base = by_street.get(_street(h["address"]))
@@ -136,6 +137,7 @@ def inventory_listings(sanity, plans):
         slug = base.get("slug") or "%s-lot-%d" % (h["plan"].lower(), h["lot"])
         base.update({"title": h["plan"], "slug": slug, "address": "Home %d, %s, %s" % (h["lot"], h["address"], inv["city"]),
                      "lot": h["lot"], "status": h["status"], "price": h["price"], "askForPricing": False,
+                     "credit": (credit.get("amount") or 0) if h.get("creditIncluded") else 0, "creditLabel": credit.get("label") or "",
                      "featured": bool(h.get("featured")), "basePrice": h["base"], "options": h.get("options", []),
                      "upgrades": h["upgrades"], "squareFootage": spec["sqft"], "beds": spec["beds"], "baths": spec["baths"],
                      "garageSpaces": h.get("garage") or PLAN_GARAGE.get(h["plan"]), "hobbyRooms": spec["hobby"],
