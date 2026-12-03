@@ -15,7 +15,8 @@ from .figma_assets import FG
 from .lib import (dv_book_form, full_hero, lp_chrome, HONEYPOT, PAGES, PHONE, PHONE_TEL, S, V, VP, FOUNDERS_BADGE, add, btn, chat_section, clean, esc, hs_attrs, img, money,
                   nice_date, sand_hero, simg, slugify, star_list)
 
-STATUS_ORDER = {"Move in Ready": 0, "For Sale": 1, "Under Contract": 2, "Sold": 3}
+# "Under Construction" (Clark, Dec 3 2026): a home for sale that is still being built. It wears a red and yellow tag.
+STATUS_ORDER = {"Move in Ready": 0, "Under Construction": 1, "For Sale": 2, "Under Contract": 3, "Sold": 4}
 COMMUNITIES = ["SunRiver Firelight", "SunRiver Villas", "SunRiver St George"]  # add "Sand Ridge" back when a Sand Ridge home is listed
 COMMUNITY_LABEL = {"SunRiver St George": "SunRiver St. George", "Sand Ridge": "Sand Ridge, St. George"}
 SQFT_RANGES = [(1250, 1400), (1450, 1700), (1750, 1900)]
@@ -455,6 +456,7 @@ def listing_story(l):
     spec = (", ".join(parts[:-1]) + " and " + parts[-1]) if len(parts) > 1 else "".join(parts)
     plan = "This %s floor plan home" % title if title and title.lower() != "single family" else "This single family home"
     status = {"Move in Ready": " It is move in ready, so you can settle in and start living here right away.",
+              "Under Construction": " It is under construction now.",
               "For Sale": " It is available now.",
               "Under Contract": " It is under contract. Our sales team can show you similar homes.",
               "Sold": " It has sold. Our sales team can show you similar homes."}.get(l.get("status"), "")
@@ -468,7 +470,7 @@ def listing_story(l):
         plan, comm, "{:,} sq ft".format(l.get("squareFootage") or 0), (" with " + spec) if spec else "", status, extra)
 
 
-STATUS_DOT = {"Move in Ready": "ready", "For Sale": "ready", "Coming Soon": "soon", "Under Contract": "contract", "Sold": "sold"}
+STATUS_DOT = {"Move in Ready": "ready", "Under Construction": "construction", "For Sale": "ready", "Coming Soon": "soon", "Under Contract": "contract", "Sold": "sold"}
 ICON_CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>'
 
 

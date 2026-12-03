@@ -82,7 +82,7 @@ def load():
     return json.loads((ROOT / "data" / "lots.json").read_text())
 
 
-FOR_SALE = ("For Sale", "Move in Ready", "Coming Soon")
+FOR_SALE = ("For Sale", "Move in Ready", "Under Construction", "Coming Soon")
 # only these lots react to the pointer: a homesite you can still buy. Sold lots, model homes, future models, the Sales
 # Center and future-release lots are part of the picture only (no hover, no card, not focusable).
 INTERACTIVE = ("available", "villa")  # villa lots link to the Discovery Villas page
