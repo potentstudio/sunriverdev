@@ -164,6 +164,7 @@
     "iQ63JtKmvkM"
    ],
    "photos": [
+    "19.webp",
     "01.webp",
     "02.webp",
     "03.webp",
@@ -182,8 +183,7 @@
     "16.webp",
     "17.webp",
     "18.webp"
-   ],
-   "exterior": false
+   ]
   },
   {
    "lot": 59,
@@ -236,6 +236,7 @@
     "kYJJEllc6Hg"
    ],
    "photos": [
+    "23.webp",
     "20.webp",
     "01.webp",
     "02.webp",
@@ -326,17 +327,7 @@
    "status": "Move in Ready",
    "videos": [
     "j8vw2PaTroI"
-   ]
-  },
-  {
-   "lot": 13,
-   "plan": "Elmwood",
-   "address": "960 W Mesa Ave",
-   "base": 629900,
-   "options": [],
-   "upgrades": 102446,
-   "price": 732346,
-   "status": "Move in Ready",
+   ],
    "photos": [
     "01.webp",
     "02.webp",
@@ -356,9 +347,41 @@
     "16.webp",
     "17.webp",
     "18.webp",
+    "19.webp",
+    "20.webp"
+   ]
+  },
+  {
+   "lot": 13,
+   "plan": "Elmwood",
+   "address": "960 W Mesa Ave",
+   "base": 629900,
+   "options": [],
+   "upgrades": 102446,
+   "price": 732346,
+   "status": "Move in Ready",
+   "photos": [
+    "20.webp",
+    "01.webp",
+    "02.webp",
+    "03.webp",
+    "04.webp",
+    "05.webp",
+    "06.webp",
+    "07.webp",
+    "08.webp",
+    "09.webp",
+    "10.webp",
+    "11.webp",
+    "12.webp",
+    "13.webp",
+    "14.webp",
+    "15.webp",
+    "16.webp",
+    "17.webp",
+    "18.webp",
     "19.webp"
-   ],
-   "exterior": false
+   ]
   },
   {
    "lot": 60,
