@@ -1012,9 +1012,9 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
 .home-badge.is-under-contract { background: #F5AF1C; color: var(--white); }
 .home-badge.is-sold { background: #D91E37; color: var(--white); }
 .home-badge.is-under-contract i, .home-badge.is-sold i { background: var(--white); }
-/* Under Construction: red with yellow lettering (Clark, Dec 2026) */
-.home-badge.is-under-construction { background: #B5112B; color: #FFD23F; }
-.home-badge.is-under-construction i { background: #FFD23F; }
+/* Under Construction: a Sun Yellow tag with Riverbed Sand lettering and a red dot (Clark's pick, Dec 3 2026) */
+.home-badge.is-under-construction { background: #F5AF1C; color: #FAF5F0; }
+.home-badge.is-under-construction i { background: #C4122E; }
 .home-body { display: block; padding: 8px 6px 6px; }
 .home-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: #143250; font-size: 15px; line-height: 22.5px; letter-spacing: -0.03em; }
 .home-title strong { font-weight: 900; text-transform: uppercase; }
@@ -2913,8 +2913,8 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 .hm-status.is-ready::before { background: #2E9E5B; }
 .hm-status.is-soon::before { background: #325A96; }
 .hm-status.is-contract::before { background: #E39C0A; }
-.hm-status.is-construction { background: #B5112B; color: #FFD23F; font-weight: 900; }
-.hm-status.is-construction::before { background: #FFD23F; }
+.hm-status.is-construction { background: #F5AF1C; color: #FAF5F0; font-weight: 900; }
+.hm-status.is-construction::before { background: #C4122E; }
 .hm-count { position: absolute; right: 18px; bottom: 18px; }
 .hm-btns { position: absolute; left: 18px; bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; max-width: calc(50% - 30px); }
 .hm-solo .hm-btns { max-width: calc(100% - 220px); }

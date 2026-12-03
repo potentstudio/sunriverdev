@@ -15,7 +15,7 @@ from .figma_assets import FG
 from .lib import (dv_book_form, full_hero, lp_chrome, HONEYPOT, PAGES, PHONE, PHONE_TEL, S, V, VP, FOUNDERS_BADGE, add, btn, chat_section, clean, esc, hs_attrs, img, money,
                   nice_date, sand_hero, simg, slugify, star_list)
 
-# "Under Construction" (Clark, Dec 3 2026): a home for sale that is still being built. It wears a red and yellow tag.
+# "Under Construction" (Clark, Dec 3 2026): a home for sale that is still being built. It wears a yellow tag with sand lettering and a red dot.
 STATUS_ORDER = {"Move in Ready": 0, "Under Construction": 1, "For Sale": 2, "Under Contract": 3, "Sold": 4}
 COMMUNITIES = ["SunRiver Firelight", "SunRiver Villas", "SunRiver St George"]  # add "Sand Ridge" back when a Sand Ridge home is listed
 COMMUNITY_LABEL = {"SunRiver St George": "SunRiver St. George", "Sand Ridge": "Sand Ridge, St. George"}
