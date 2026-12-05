@@ -141,6 +141,10 @@ Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings
    home's `"videos"` list of YouTube ids in `data/inventory.json`), so tell Clark which lots have a new video to post.
 4. Show Clark what changed (which homes, prices, statuses and photos) before or as it goes live.
 
+**Zooming the lot map** (`assets/site.js`, "Scroll to zoom"): the mouse wheel or a two-finger scroll over the map zooms
+it at the pointer, as does a pinch, the + and - buttons and a double click. A scroll that began elsewhere on the page
+carries on across the map without zooming it, and once the map is fully zoomed out, scrolling out again moves the page.
+
 **The lot map follows the sheet's community map (page 2).** Since the 12/1/26 sheet the site's map is drawn to match
 it: same colours, the Design Center and Sales Center as cream boxes with a blue outline, status icons at the sheet's
 size, position and angle, a white background, and the roads that run on past the neighbourhood faded out. With each

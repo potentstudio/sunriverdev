@@ -770,6 +770,12 @@
 
 // Lot map window: drag to pan, pinch, ctrl/trackpad-pinch wheel or the buttons to zoom
 (function () {
+  // when the page was last scrolled with the wheel anywhere outside a lot map (see "Scroll to zoom" below)
+  var lotmapPageWheel = -1e9;
+  window.addEventListener("wheel", function (e) {
+    // a wheel event that cannot be cancelled has already scrolled the page, wherever it ends up landing
+    if (!e.cancelable || !(e.target instanceof Element) || !e.target.closest(".lotmap-window")) lotmapPageWheel = e.timeStamp;
+  }, { passive: true, capture: true });
   document.querySelectorAll(".lotmap-window").forEach(function (win) {
     var stage = win.querySelector(".lotmap-stage");
     var map = win.closest(".lotmap");
@@ -821,13 +827,29 @@
       });
     });
 
-    // trackpad pinch and ctrl + wheel zoom; a plain wheel still scrolls the page
+    // Scroll to zoom (Clark, Dec 2026): the mouse wheel or a two-finger scroll over the map zooms it in and out at
+    // the pointer, like a street map; a trackpad pinch (which browsers send as ctrl + wheel) does too. Two things
+    // keep the page easy to scroll: a scroll that began elsewhere on the page carries on over the map without
+    // zooming it, and once the map is fully zoomed out, scrolling out again moves the page.
+    var lastZoom = -1e9, GAP = 350;   // times are event timestamps, so a busy page cannot split one scroll in two
     win.addEventListener("wheel", function (e) {
-      if (!e.ctrlKey && !e.metaKey) return;
+      if (!e.cancelable) return;   // the page is already scrolling with this one
+      var now = e.timeStamp, pinchZoom = e.ctrlKey || e.metaKey;
+      var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? win.clientHeight : 1);
+      if (!pinchZoom) {
+        if (e.target.closest(".lotmap-card")) { lotmapPageWheel = now; return; }   // over an open card the page scrolls as usual
+        if (now - lotmapPageWheel < GAP) { lotmapPageWheel = now; return; } // still part of a page scroll
+        if (Math.abs(e.deltaX) > Math.abs(d)) return;                       // a sideways swipe is not a zoom
+        var atFit = s <= fit * 1.01;
+        if (atFit && d > 0 && now - lastZoom >= GAP) { lotmapPageWheel = now; return; }  // zoomed right out: scroll the page
+      }
       e.preventDefault();
+      lastZoom = now;
       var r = win.getBoundingClientRect();
-      zoomAt(s * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top, false);
+      var k = pinchZoom ? Math.exp(-d * 0.01) : Math.exp(-Math.max(-150, Math.min(150, d)) * 0.0022);
+      zoomAt(s * k, e.clientX - r.left, e.clientY - r.top, false);
     }, { passive: false });
+    if (hint && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) hint.textContent = "Scroll to zoom. Drag to explore.";
 
     // drag to pan (mouse, pen, one finger once zoomed) and two-finger pinch
     var pts = {}, start = null, moved = false, pinch = null;
