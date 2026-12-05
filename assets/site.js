@@ -1845,7 +1845,7 @@ document.querySelectorAll("[data-htl]").forEach(function (tl) {
       if (box) { box.setAttribute('x', view.x); box.setAttribute('y', view.y); box.setAttribute('width', view.w); box.setAttribute('height', h); }
       var moved = Math.abs(view.w - home.w) > home.w * 0.01 || Math.abs(view.x - home.x) > home.w * 0.01 || Math.abs(view.y - home.y) > home.w * 0.01;
       card.classList.toggle('is-moved', moved);
-      card.classList.toggle('is-wide', view.w >= FW * 0.8);   // the whole community is on screen, so the corner map steps aside
+      card.classList.toggle('is-wide', view.w >= FW * 0.8 && h >= FH * 0.8);   // the whole community is on screen, so the corner map steps aside
       bIn.disabled = view.w <= minW * 1.01; bOut.disabled = view.w >= maxW * 0.99; bHome.disabled = !moved;
     }
     function queue() { if (!raf) raf = requestAnimationFrame(draw); }
