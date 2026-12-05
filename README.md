@@ -144,6 +144,9 @@ Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings
 **Zooming the lot map** (`assets/site.js`, "Scroll to zoom"): the mouse wheel or a two-finger scroll over the map zooms
 it at the pointer, as does a pinch, the + and - buttons and a double click. A scroll that began elsewhere on the page
 carries on across the map without zooming it, and once the map is fully zoomed out, scrolling out again moves the page.
+The small homesite map on each listing page (`assets/site.js`, "Homesite locator") zooms and drags the same way and
+has its own + and - buttons plus one that returns to the home. It opens on the home's lot; zoomed all the way out it
+shows the whole community, and the corner map steps aside.
 
 **The lot map follows the sheet's community map (page 2).** Since the 12/1/26 sheet the site's map is drawn to match
 it: same colours, the Design Center and Sales Center as cream boxes with a blue outline, status icons at the sheet's

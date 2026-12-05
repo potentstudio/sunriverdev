@@ -2966,6 +2966,16 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 .hm-map-card { position: relative; margin-top: 28px; border: 1.5px solid rgba(20, 50, 80, .1); border-radius: 26px; overflow: hidden; background: #FFFFFF; }
 .hm-map-svg { display: block; width: 100%; height: auto; }
 .hm-map-card .lm-lot { cursor: default; transition: none; }
+/* the homesite map can be zoomed and dragged (site.js "Homesite locator") */
+.hm-map-card.is-live, .hm-map-card.is-live .lm-lot { cursor: grab; }
+.hm-map-card.is-live { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.hm-map-card.is-live.is-moved { touch-action: none; }
+.hm-map-card.is-dragging, .hm-map-card.is-dragging .lm-lot { cursor: grabbing; }
+.hm-map-card .lotmap-zoom { right: 14px; bottom: 14px; }
+.hm-map-card .lotmap-zoom button { cursor: pointer; }
+.hm-map-card .lotmap-hint { bottom: 16px; }
+.hm-inset { transition: opacity .2s ease; }
+.hm-map-card.is-wide .hm-inset { opacity: 0; pointer-events: none; }
 .hm-here-shape { fill: none; stroke: var(--sun-yellow); stroke-width: 2.6px; stroke-linejoin: round; pointer-events: none; }
 .hm-ring { fill: none; stroke: var(--sun-yellow); stroke-width: 1.2px; opacity: .55; pointer-events: none; }
 .hm-here { position: absolute; left: 50%; top: 50%; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px; background: #143250; color: #FFFFFF; font: 500 14px/1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 6px 18px rgba(20, 50, 80, .3); transform: translate(-50%, calc(-100% - 14px)); pointer-events: none; }
@@ -3012,6 +3022,8 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
   .hm-map-card { border-radius: 20px; }
   .hm-inset { left: 10px; bottom: 10px; width: 84px; padding: 6px; border-radius: 12px; }
   .hm-inset p { display: none; }
+  .hm-map-card .lotmap-zoom { right: 10px; bottom: 10px; }
+  .hm-map-card .lotmap-zoom button { width: 38px; height: 38px; }
   .hm-here { height: 34px; padding: 0 13px; font-size: 13px; }
   .hm-loc { margin-top: 40px; }
   .hm-gmap { height: 280px; border-radius: 18px; }

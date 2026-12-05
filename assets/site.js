@@ -1791,6 +1791,7 @@ document.querySelectorAll("[data-htl]").forEach(function (tl) {
 
 // Homesite locator (listing pages): the community map zoomed in on this home's lot, with a ring around it, a label
 // above it and a small map of the whole community in the corner showing which part is on screen.
+// It can be zoomed and moved; the corner map follows along.
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
   document.querySelectorAll('[data-locator]').forEach(function (card) {
@@ -1811,16 +1812,157 @@ document.querySelectorAll("[data-htl]").forEach(function (tl) {
       dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('r', 16); dot.setAttribute('fill', '#143250');
       mini.appendChild(box); mini.appendChild(dot);
     }
+    // The view is a window onto the whole drawing (the svg's viewBox). It opens on this home's lot and can be zoomed
+    // and moved like the lot map (Clark, Dec 2026): scroll or pinch to zoom, drag to move, + and - and "back to the
+    // homesite" buttons. Zoomed all the way out it shows the whole community.
+    var R = 1, home = null, view = null, minW = 1, maxW = 1, phoneNow = null, raf = 0, tween = 0;
+    var zoomBox = document.createElement('div');
+    zoomBox.className = 'lotmap-zoom'; zoomBox.setAttribute('role', 'group'); zoomBox.setAttribute('aria-label', 'Map zoom');
+    zoomBox.innerHTML = '<button type="button" data-hm-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>' +
+      '<button type="button" data-hm-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>' +
+      '<button type="button" data-hm-zoom="home" aria-label="Back to this homesite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg></button>';
+    card.appendChild(zoomBox);
+    var bIn = zoomBox.querySelector('[data-hm-zoom="in"]'), bOut = zoomBox.querySelector('[data-hm-zoom="out"]'), bHome = zoomBox.querySelector('[data-hm-zoom="home"]');
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches, hint = null;
+    if (fine) { hint = document.createElement('p'); hint.className = 'lotmap-hint'; hint.textContent = 'Scroll to zoom. Drag to explore.'; card.appendChild(hint); }
+    function dismissHint() { if (hint) hint.classList.add('is-gone'); }
+    function clampView() {
+      view.w = Math.max(minW, Math.min(maxW, view.w));
+      var h = view.w / R;
+      view.x = view.w >= FW ? (FW - view.w) / 2 : Math.max(0, Math.min(FW - view.w, view.x));
+      view.y = h >= FH ? (FH - h) / 2 : Math.max(0, Math.min(FH - h, view.y));
+    }
+    function draw() {
+      raf = 0;
+      clampView();
+      var h = view.w / R;
+      svg.setAttribute('viewBox', view.x + ' ' + view.y + ' ' + view.w + ' ' + h);
+      if (here) {
+        var lx = (cx - view.x) / view.w * 100, ly = (b.y - view.y) / h * 100;
+        here.style.left = lx + '%'; here.style.top = ly + '%';
+        here.style.visibility = lx < 2 || lx > 98 || ly < 6 || ly > 100 ? 'hidden' : '';
+      }
+      if (box) { box.setAttribute('x', view.x); box.setAttribute('y', view.y); box.setAttribute('width', view.w); box.setAttribute('height', h); }
+      var moved = Math.abs(view.w - home.w) > home.w * 0.01 || Math.abs(view.x - home.x) > home.w * 0.01 || Math.abs(view.y - home.y) > home.w * 0.01;
+      card.classList.toggle('is-moved', moved);
+      card.classList.toggle('is-wide', view.w >= FW * 0.8);   // the whole community is on screen, so the corner map steps aside
+      bIn.disabled = view.w <= minW * 1.01; bOut.disabled = view.w >= maxW * 0.99; bHome.disabled = !moved;
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(draw); }
+    function stopTween() { if (tween) { cancelAnimationFrame(tween); tween = 0; } }
+    // zoom to a new width keeping the map point under (fx, fy), fractions of the card, where it is
+    function zoomTo(nw, fx, fy) {
+      nw = Math.max(minW, Math.min(maxW, nw));
+      var h = view.w / R, mx = view.x + fx * view.w, my = view.y + fy * h;
+      view.w = nw; view.x = mx - fx * nw; view.y = my - fy * (nw / R);
+    }
+    function glide(to) {
+      stopTween();
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { view = to; draw(); return; }
+      var from = { x: view.x, y: view.y, w: view.w }, t0 = performance.now();
+      (function step(now) {
+        var t = Math.min(1, (now - t0) / 260), e = 1 - Math.pow(1 - t, 3);
+        view = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e };
+        draw();
+        tween = t < 1 ? requestAnimationFrame(step) : 0;
+      })(t0);
+    }
     function lay() {
-      var phone = window.innerWidth <= 860, W = phone ? 190 : 330, H = phone ? 200 : 178;
-      var x = Math.max(0, Math.min(FW - W, cx - W / 2)), y = Math.max(0, Math.min(FH - H, cy - H / 2));
-      svg.setAttribute('viewBox', x + ' ' + y + ' ' + W + ' ' + H);
-      if (here) { here.style.left = ((cx - x) / W * 100) + '%'; here.style.top = ((b.y - y) / H * 100) + '%'; }
-      if (box) { box.setAttribute('x', x); box.setAttribute('y', y); box.setAttribute('width', W); box.setAttribute('height', H); }
-      card.classList.add('is-ready');
+      var phone = window.innerWidth <= 860;
+      if (phone === phoneNow) return;
+      phoneNow = phone;
+      var W = phone ? 190 : 330, H = phone ? 200 : 178;
+      R = W / H; minW = W / 3; maxW = Math.max(FW, FH * R);
+      home = { x: Math.max(0, Math.min(FW - W, cx - W / 2)), y: Math.max(0, Math.min(FH - H, cy - H / 2)), w: W };
+      view = { x: home.x, y: home.y, w: home.w };
+      stopTween(); draw();
+      card.classList.add('is-ready', 'is-live');
     }
     lay();
     window.addEventListener('resize', lay);
+
+    zoomBox.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-hm-zoom]'); if (!k) return;
+      k = k.getAttribute('data-hm-zoom'); dismissHint();
+      if (k === 'home') { glide({ x: home.x, y: home.y, w: home.w }); return; }
+      var keep = { x: view.x, y: view.y, w: view.w };
+      zoomTo(view.w * (k === 'in' ? 1 / 1.6 : 1.6), 0.5, 0.5); clampView();
+      var to = { x: view.x, y: view.y, w: view.w }; view = keep; glide(to);
+    });
+
+    // scroll to zoom, with the same care for page scrolling as the lot map: a scroll that began elsewhere on the page
+    // carries on across the map, and once the whole community is showing, scrolling out again moves the page
+    var pageWheel = -1e9, lastZoom = -1e9, GAP = 350;
+    window.addEventListener('wheel', function (e) {
+      if (!e.cancelable || !(e.target instanceof Element) || !card.contains(e.target)) pageWheel = e.timeStamp;
+    }, { passive: true, capture: true });
+    card.addEventListener('wheel', function (e) {
+      if (!e.cancelable) return;
+      var now = e.timeStamp, pinchZoom = e.ctrlKey || e.metaKey;
+      var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? card.clientHeight : 1);
+      if (!pinchZoom) {
+        if (now - pageWheel < GAP) { pageWheel = now; return; }
+        if (Math.abs(e.deltaX) > Math.abs(d)) return;
+        if (view.w >= maxW * 0.99 && d > 0 && now - lastZoom >= GAP) { pageWheel = now; return; }
+      }
+      e.preventDefault();
+      lastZoom = now; stopTween(); dismissHint();
+      var r = card.getBoundingClientRect();
+      var k = pinchZoom ? Math.exp(d * 0.01) : Math.exp(Math.max(-150, Math.min(150, d)) * 0.0022);
+      zoomTo(view.w * k, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+      queue();
+    }, { passive: false });
+
+    // drag to move (mouse, pen, or one finger once the view has been changed) and two-finger pinch
+    var pts = {}, start = null, dragged = false, pinch = null;
+    function count() { return Object.keys(pts).length; }
+    card.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.lotmap-zoom')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      dragged = false; stopTween();
+      if (count() === 1) start = { px: e.clientX, py: e.clientY, x: view.x, y: view.y };
+      if (count() === 2) {
+        var p = Object.values(pts), r = card.getBoundingClientRect();
+        pinch = { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), w: view.w, x: view.x, y: view.y,
+                  fx: ((p[0].x + p[1].x) / 2 - r.left) / r.width, fy: ((p[0].y + p[1].y) / 2 - r.top) / r.height };
+      }
+    });
+    card.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (pinch && count() >= 2) {
+        var p = Object.values(pts), d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        view = { x: pinch.x, y: pinch.y, w: pinch.w };
+        zoomTo(pinch.w * pinch.d / Math.max(1, d), pinch.fx, pinch.fy);
+        dragged = true; dismissHint(); queue();
+        return;
+      }
+      if (!start) return;
+      // a finger on the map as it first opens scrolls the page; once the view has been changed it moves the map
+      if (e.pointerType === 'touch' && !card.classList.contains('is-moved')) return;
+      var dx = e.clientX - start.px, dy = e.clientY - start.py;
+      if (!dragged && Math.hypot(dx, dy) < 5) return;
+      if (!dragged) { dragged = true; card.classList.add('is-dragging'); dismissHint(); try { card.setPointerCapture(e.pointerId); } catch (err) {} }
+      var r = card.getBoundingClientRect();
+      view.x = start.x - dx / r.width * view.w; view.y = start.y - dy / r.height * (view.w / R);
+      queue();
+    });
+    function up(e) {
+      delete pts[e.pointerId];
+      if (count() < 2) pinch = null;
+      if (count() === 0) { start = null; card.classList.remove('is-dragging'); }
+      else if (count() === 1) { var p = Object.values(pts)[0]; start = { px: p.x, py: p.y, x: view.x, y: view.y }; }
+    }
+    card.addEventListener('pointerup', up);
+    card.addEventListener('pointercancel', up);
+    card.addEventListener('dblclick', function (e) {
+      if (e.target.closest('.lotmap-zoom')) return;
+      var r = card.getBoundingClientRect(), keep = { x: view.x, y: view.y, w: view.w };
+      zoomTo(view.w / 1.8, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); clampView();
+      var to = { x: view.x, y: view.y, w: view.w }; view = keep; dismissHint(); glide(to);
+    });
+    card.addEventListener('mousedown', function (e) { if (e.detail > 1) e.preventDefault(); });
   });
 })();
 
