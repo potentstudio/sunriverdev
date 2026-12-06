@@ -130,7 +130,9 @@ Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings
 2. **Photos** of a home live in this repo, in `assets/img/homes/<lot>/`: `01.webp`, `02.webp` and so on (1600 px
    on the long side) each with a small `01-t.webp` (640 px), listed in order under that home's `"photos"` in
    `data/inventory.json`. The first one leads, so add `"exterior": false` when there is no photo of the front yet and
-   the plan's rendering will lead instead. The sales team puts new photos in the shared Google Drive folder named
+   the plan's rendering will lead instead. The leading photo of the front of each home is straightened first (Clark,
+   Dec 2026): `python3 tools/upright_photo.py ORIGINAL.jpg assets/img/homes/<lot>/01.webp` levels it and stands the
+   walls upright, then make the 640 px copy from the result. The sales team puts new photos in the shared Google Drive folder named
    "Homesites" (Adam's, shared with Clark), one subfolder per home named by lot, for example
    "Lot #60 - ElmWood - 1991". For each lot folder, compare its photos with the home's set here and bring in what
    is new: drop exact and near duplicates, anything with a person in it, and photos of a different home (the
