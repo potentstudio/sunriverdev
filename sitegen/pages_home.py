@@ -4,7 +4,7 @@ Section order and measurements follow the 1440px design. Brand rules applied to 
 Zion is 31 minutes from SunRiver Firelight, and "members" instead of "residents".
 """
 from .figma_assets import FG
-from .lib import V, VP, add, chat_section, esc, image_info, image_srcset, img, simg
+from .lib import V, VP, add, chat_section, dv_special, esc, image_info, image_srcset, img, simg
 from .pages_cms import plan_image
 
 WAVE_BLUE = ('<svg class="story-wave" viewBox="0 0 1713 421" preserveAspectRatio="none" aria-hidden="true">'
@@ -34,7 +34,24 @@ def build_home(plans):
              ("Become a Member", "Keys, a tour, and an invitation to your first event.")]
     steps_html = "".join('<li><span class="st-num">%d</span><div><h3>%s</h3><p>%s</p></div></li>' % (i + 1, t, d) for i, (t, d) in enumerate(steps))
 
-    body = '''
+    # Discovery Villas special (Clark, Dec 2026): a slim bar above the header. It carries data-dv-sp and is taken
+    # off the page at midnight on January 1st, Utah time, by the short script at the foot, so the homepage is right
+    # even if the site has not been rebuilt. Builds from that day on leave it out.
+    sp = dv_special()
+    promo_bar = ("""<a class="h4-promo-bar" href="/discovery-villas" data-dv-sp>
+  <b>%(name)s</b>
+  <span class="pb-long">Stay in a Discovery Villa for <s>%(was)s</s> <strong>%(price)s</strong>. Book before December 31st 2026.</span>
+  <span class="pb-short">Discovery Villa stay <s>%(was)s</s> <strong>%(price)s</strong></span>
+  <i>See the special</i>
+</a>
+""" % sp) if sp else ""
+    promo_off = ("""<script>(function () {
+  if (Date.now() < %s) return;
+  document.querySelectorAll("[data-dv-sp]").forEach(function (el) { el.remove(); });
+  document.body.classList.remove("has-promo");
+})();</script>""" % sp["ends_utc"]) if sp else ""
+
+    body = '''%(promo_bar)s
 <section class="h4-hero">
   <picture>
     <source media="(max-width: 760px)" srcset="%(hero_tall)s" sizes="100vw"%(hero_tall_dims)s>
@@ -105,7 +122,8 @@ def build_home(plans):
   </div>
 </section>
 
-%(chat)s''' % dict(
+%(chat)s%(promo_off)s''' % dict(
+        promo_bar=promo_bar, promo_off=promo_off,
         hero_tall=image_srcset(FG("hero-tall")) or FG("hero-tall"),
         hero_tall_dims=' width="%d" height="%d"' % image_info(FG("hero-tall"))[:2] if image_info(FG("hero-tall")) else "",
         hero_wide=img(FG("hero-wide"), "A SunRiver couple riding bikes in Southern Utah", "h4-hero-img", priority=True), wave_blue=WAVE_BLUE, wave_sand=WAVE_SAND,
@@ -117,4 +135,4 @@ def build_home(plans):
 
     add("/", "SunRiver Firelight | 55+ Community in Southern Utah",
         "SunRiver Firelight is a 55+ community in Toquerville, Utah, for people who refuse to slow down. Zion is 31 minutes away and five model homes are open now.",
-        "home-overlay", body, body_class="home")
+        "home-overlay", body, body_class="home has-promo" if sp else "home")

@@ -103,6 +103,21 @@ TRACKING = '''<script>
 </script>'''
 
 MIRROR = {}   # local path -> remote url
+
+# Discovery Villas special offer (Clark, Dec 2026). One definition, used by the Discovery Villas page and by the
+# homepage banner. Set it to None to end the offer early; dv_special() also stops returning it after last_day.
+DV_SPECIAL = {"name": "End of Year Special", "price": "$149", "was": "$399", "deadline": "Must book before December 31st 2026",
+              "last_day": (2026, 12, 31), "ends_utc": "Date.UTC(2027, 0, 1, 7)",   # midnight Jan 1 in Utah (UTC-7)
+              "flag": "END OF YEAR SPECIAL: $149 rate (regular price $399)"}
+
+
+def dv_special():
+    """The special while it is running (Utah time), otherwise None."""
+    from datetime import date
+    from zoneinfo import ZoneInfo
+    if not DV_SPECIAL:
+        return None
+    return DV_SPECIAL if datetime.now(ZoneInfo("America/Denver")).date() <= date(*DV_SPECIAL["last_day"]) else None
 _ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 

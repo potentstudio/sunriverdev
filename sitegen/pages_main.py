@@ -4,7 +4,7 @@ from pathlib import Path
 """Hand-built pages, matched to the developers' Vercel build (section order, imagery, URLs)
 with SunRiver brand rules applied to the copy (SunRiver members, Zion 31 minutes from
 SunRiver Firelight, no golf at Firelight, no rates or percentages, no em dashes)."""
-from .lib import (about_tabs, dv_book_form, FOUNDERS_BADGE, HONEYPOT, PHONE, PHONE_TEL, S, SQ, V, VP, add, banner, band, btn, chat_section, esc, faq, hs_attrs, img, lp_chrome,
+from .lib import (about_tabs, dv_book_form, dv_special, FOUNDERS_BADGE, HONEYPOT, PHONE, PHONE_TEL, S, SQ, V, VP, add, banner, band, btn, chat_section, esc, faq, hs_attrs, img, lp_chrome,
                   full_hero, photo, photo_hero, sand_hero, simg, star_list, ul, yellow_hero)
 from .figma_assets import FG
 from .pages_cms import fp_card, min_price, plan_card
@@ -753,10 +753,7 @@ def build_main(plans, listings):
     # January 1st, Utah time, so the page is right even if the site has not been rebuilt. Any build from that day on
     # leaves the special out altogether. To end it early, set DV_SPECIAL to None. Requests sent while it runs are
     # tagged for the sales agents (the hidden data-hs-flag field in the form; see the Forms block in site.js).
-    DV_SPECIAL = {"name": "End of Year Special", "price": "$149", "was": "$399", "deadline": "Must book before December 31st 2026",
-                  "last_day": date(2026, 12, 31), "ends_utc": "Date.UTC(2027, 0, 1, 7)",   # midnight Jan 1 in Utah (UTC-7)
-                  "flag": "END OF YEAR SPECIAL: $149 rate (regular price $399)"}
-    sp = DV_SPECIAL if DV_SPECIAL and datetime.now(ZoneInfo("America/Denver")).date() <= DV_SPECIAL["last_day"] else None
+    sp = dv_special()   # defined in lib.py, shared with the homepage banner
 
     def either(special, regular, tag="p", cls=""):
         """A piece of the page in both versions: the special shows now, the regular one takes over on January 1st."""

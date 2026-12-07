@@ -87,7 +87,7 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
 
 ## Discovery Villas special offer
 
-`DV_SPECIAL` in `sitegen/pages_main.py` holds the End of Year Special (Dec 2026): $149 instead of $399 for stays
+`DV_SPECIAL` in `sitegen/lib.py` holds the End of Year Special (Dec 2026): $149 instead of $399 for stays
 requested by December 31st 2026, shown on `/discovery-villas` only (banner under the title, offer card, booking
 section, popup, two FAQ answers, fine print, page description). The Meta ad landing page keeps the regular price.
 
@@ -96,6 +96,9 @@ section, popup, two FAQ answers, fine print, page description). The Meta ad land
   without a rebuild. A build on or after January 1st leaves the special out. To end it early set `DV_SPECIAL = None`.
 - **Tag for the sales agents**: while it runs, both request forms carry a hidden `data-hs-flag` field. `site.js` puts
   its text at the top of the message HubSpot receives and adds it to the page name on the submission.
+- **Homepage bar** (Dec 2026): while the special runs, the homepage shows a slim dark blue bar above the header
+  (`promo_bar` in `sitegen/pages_home.py`, `.h4-promo-bar` in the stylesheet) linking to the Discovery Villas page. It
+  switches off at the same moment, the same way. On phones it shows a shorter line.
 - **Another special later**: change the name, prices, deadline, `last_day`, `ends_utc` and `flag` in `DV_SPECIAL`.
 
 ## Warranty page (`/warranty`)
