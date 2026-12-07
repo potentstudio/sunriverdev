@@ -765,7 +765,6 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
 .h4-promo-bar span::after { content: "\2192"; display: inline-block; margin-left: 5px; color: var(--sun-yellow); font: 900 .88em/1 var(--font-display); transition: transform .15s ease; }   /* shows the bar can be clicked */
 .h4-promo-bar:hover span::after { transform: translateX(3px); }
 body.has-promo .site-header.overlay:not(.is-fixed) { top: 50px; }
-body.m-nav-lock .h4-promo-bar > * { visibility: hidden; }   /* phone menu open: its logo sits over the bar, so the bar goes plain */
 
 @media (max-width: 860px) {
   .h4-promo-bar { flex-direction: column; height: 66px; gap: 6px; padding-top: 4px; font-size: 16px; }
@@ -1810,13 +1809,14 @@ body.m-nav-lock .h4-promo-bar > * { visibility: hidden; }   /* phone menu open: 
 /* Phone and tablet menu, matched to the prototype site (Clark, Nov 2026): the page dims under a Deep River wash, the
    logo, Visit and a round close button stay on top, and a white rounded card holds the links at 24px on tall rows.
    Life at SunRiver and Homes slide to a second level inside the card; a small "More" group sits at the bottom. */
-.m-nav { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; background: rgba(20, 50, 80, .5); overflow-y: auto; -webkit-overflow-scrolling: touch;
+.m-nav { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; background: #B5CAEA;   /* solid sky blue behind the open menu (Clark, Dec 2026), not a see-through wash */
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
   opacity: 0; transition: opacity .3s ease; }
 .m-nav[hidden] { display: none; }
 .m-nav.is-open { opacity: 1; }
 .m-nav-bar { display: flex; align-items: center; gap: 8px; flex: none; padding: 24px var(--gutter) 12px; }
 .m-nav-logo { margin-right: auto; }
-.m-nav-logo .logo-svg { width: 150px; --logo-word: #fff; --logo-accent: #fff; }  /* same size as the header logo on mobile, white over the wash */
+.m-nav-logo .logo-svg { width: 150px; --logo-word: var(--sunriver-blue); --logo-accent: #fff; }  /* same size and colours as the header logo over the homepage sky */
 .m-nav-close { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--white); color: var(--sunriver-blue); cursor: pointer; }
 .m-nav-close svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .m-nav-body { flex: 1 0 auto; display: flex; overflow: hidden; margin: 0 18px 18px; background: var(--white); border-radius: 20px; box-shadow: 0 18px 40px -12px rgba(20, 50, 80, .3);
