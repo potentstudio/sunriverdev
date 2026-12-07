@@ -40,9 +40,8 @@ def build_home(plans):
     sp = dv_special()
     promo_bar = ("""<a class="h4-promo-bar" href="/discovery-villas" data-dv-sp>
   <b>%(name)s</b>
-  <span class="pb-long">Stay in a Discovery Villa for <s>%(was)s</s> <strong>%(price)s</strong>. Book before December 31st 2026.</span>
+  <span class="pb-long">Stay in a Discovery Villa for <s>%(was)s</s> <strong>%(price)s</strong>.</span>
   <span class="pb-short">Discovery Villa stay <s>%(was)s</s> <strong>%(price)s</strong></span>
-  <i>See the special</i>
 </a>
 """ % sp) if sp else ""
     promo_off = ("""<script>(function () {
