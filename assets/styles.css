@@ -762,6 +762,8 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
 .h4-promo-bar strong { color: var(--sun-yellow); font-weight: 500; font-size: 1.2em; }
 .h4-promo-bar .pb-short { display: none; }
 .h4-promo-bar span { position: relative; top: -1px; }   /* measured: puts the capitals of the sentence level with the pill's label */
+.h4-promo-bar span::after { content: "\2192"; display: inline-block; margin-left: 5px; color: var(--sun-yellow); font: 900 .88em/1 var(--font-display); transition: transform .15s ease; }   /* shows the bar can be clicked */
+.h4-promo-bar:hover span::after { transform: translateX(3px); }
 body.has-promo .site-header.overlay:not(.is-fixed) { top: 50px; }
 body.m-nav-lock .h4-promo-bar > * { visibility: hidden; }   /* phone menu open: its logo sits over the bar, so the bar goes plain */
 
