@@ -32,6 +32,11 @@
   },
   "redirects": [
     {
+      "source": "/warranty",
+      "destination": "/customer-care",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

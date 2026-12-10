@@ -581,7 +581,7 @@ FOOTER_COLS = [
                           ("Founders Club", "/founders-club"), ("Bucketlist Living", "/bucketlistliving")]),
     ("Homes", [("Floor Plans", "/floor-plans"), ("Homes for Sale", "/homes-for-sale"), ("Design Center", "/design"), ("Energy Efficient <br class=\"f-br\">Homes", "/energy")]),
     # Title & Escrow joins this column when its page exists. Warranty shows as plain text (no address) while Clark
-    # reviews the page (Dec 2026). To launch it: change None to "/warranty" here and take it out of seo.NOINDEX.
+    # reviews the page (Dec 2026). To launch it: change None to "/customer-care" here and take it out of seo.NOINDEX.
     ("Solutions", [("Mortgage", "/mortgage"), ("Warranty", None)]),
     ("Visit", [("Discovery Villas", "/discovery-villas"), ("Contact Us", "/contact-us")]),
     # Southern Utah, FAQ and History are tabs on the About page, so the footer links to About only (Clark, Nov 2026)

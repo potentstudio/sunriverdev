@@ -31,6 +31,8 @@ from sitegen.pages_main import build_main  # noqa: E402
 DIST = ROOT / "dist"
 
 REDIRECTS = """
+# The Warranty and Customer Care page moved (Dec 2026); a QR code was made for the old address
+/warranty                                /customer-care                 302
 # Earlier builds of this site used flat .html files
 /index.html                              /                              301
 /sunriver-firelight.html                 /sunriver-firelight            301

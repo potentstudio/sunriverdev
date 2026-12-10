@@ -103,7 +103,7 @@ section, popup, two FAQ answers, fine print, page description). The Meta ad land
   switches off at the same moment, the same way. On phones it shows a shorter line.
 - **Another special later**: change the name, prices, deadline, `last_day`, `ends_utc` and `flag` in `DV_SPECIAL`.
 
-## Warranty page (`/warranty`)
+## Warranty and Customer Care page (`/customer-care`)
 
 The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (styles: `.wr-*` in `assets/styles.css`).
 
@@ -117,8 +117,10 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
   untouched; the sky was extended up and to the left and the neighbouring roof at the far left replaced with sky.
 - **Status (Dec 2026)**: built but hidden. It is in `NOINDEX` and nothing links to it. Open items are marked
   `[PENDING]` on the page. The footer's Solutions column lists "Warranty" as plain text, not a link. To launch: fill
-  the pending items in, change `("Warranty", None)` to `("Warranty", "/warranty")` in `FOOTER_COLS`
-  (`sitegen/lib.py`), and remove `/warranty` from `NOINDEX` in `sitegen/seo.py`.
+  the pending items in, change `("Warranty", None)` to `("Warranty", "/customer-care")` in `FOOTER_COLS`
+  (`sitegen/lib.py`), and remove `/customer-care` from `NOINDEX` in `sitegen/seo.py`.
+- **Address**: the page was first built at `/warranty` and moved to `/customer-care` on Dec 10 2026 (Clark). The old
+  address redirects (in `vercel.json`), because a QR code was made for it.
 
 ## Keeping the homes for sale current (each new sales sheet)
 
@@ -186,7 +188,7 @@ About and Contact; breadcrumbs on inner pages; `BlogPosting` on posts; `FAQPage`
 
 - **Share photo**: floor plans, listings and posts use their own first photo. Every other page uses
   `assets/img/share.jpg`.
-- **Hidden pages**: paths in `NOINDEX` (the two `-v2` drafts, the two ad landing pages, `/warranty` while the owner
+- **Hidden pages**: paths in `NOINDEX` (the two `-v2` drafts, the two ad landing pages, `/customer-care` while the owner
   reviews it, and the 404 page) get a
   `noindex` tag and are left out of the sitemap. They still open for anyone with the link. Remove a path from the set
   when the page should be found on Google.

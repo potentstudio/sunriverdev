@@ -1200,7 +1200,7 @@ def build_main(plans, listings):
         ("How do I register my heating and cooling equipment?",
          '<p>Registering it online extends the manufacturer warranty from 5 years to 10, and it is the one item with a deadline.</p>' + pending("The steps, the website and the deadline for registering the equipment.")),
     ]
-    add("/warranty", "Warranty", "Warranty and Customer Care for SunRiver Firelight homeowners: set up your 2-10 account, find who to contact for what, and open your warranty booklet and maintenance manual.", "page-overlay", '''
+    add("/customer-care", "Warranty", "Warranty and Customer Care for SunRiver Firelight homeowners: set up your 2-10 account, find who to contact for what, and open your warranty booklet and maintenance manual.", "page-overlay", '''
 <section class="mg-hero wr-hero">
   ''' + img("/assets/img/warranty/hero.webp", "The roofline of a SunRiver Firelight home against a clear blue sky", "mg-hero-img", "eager", priority=True) + '''
   <div class="wrap mg-hero-inner">
