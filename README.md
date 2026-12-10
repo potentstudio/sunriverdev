@@ -37,7 +37,9 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   `assets/img/pop`) that slides into the bottom right corner 15 seconds after a page
   loads (700px and wider; closing it or signing up keeps it away for 30 days). The markup is `signup_card()` in
   `sitegen/lib.py`, the timing is the "Email signup card" block at the end of `assets/site.js`, the styles are at the end
-  of `assets/styles.css`. It posts to the HubSpot form `HS_FORMS["popup"]`. It replaces the large centred popup that
+  of `assets/styles.css`. It asks for first name, last name and email, all required (Dec 2026), and posts to the HubSpot form
+  `HS_FORMS["popup"]` ("Email Newsletter - 2026"). HubSpot drops any field that is not on its form, so that form needs
+  First name and Last name on it for the names to be saved (tested Dec 9 2026: without them only the email is kept). It replaces the large centred popup that
   was a HubSpot CTA; while that CTA is still published in HubSpot the card stays hidden so visitors never get both.
 - **Home listing pages** (`build_listing()` and `listing_media()` in `sitegen/pages_cms.py`): the photos sit at the top.
   Five or more photos and videos make a mosaic; fewer show one wide photo, with any video tours in a column beside it.

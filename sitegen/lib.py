@@ -31,7 +31,7 @@ HS_FORMS = {
     "villas": "e131ea33-9c06-4fc3-982a-3691be90369f",         # Discovery Villas stay request
     "villas-meta": "c7814775-6e25-4a6b-bc6d-6c66654fbcb1",    # Discovery Villas landing page for Meta ads
     "firelight-bing": "1392ee00-fac4-421e-bde8-f6e44b4497b7", # SunRiver Firelight landing page for Microsoft ads
-    "popup": "f5888022-a15e-429d-a670-aa6f54329cd6",          # email-only form behind the "Stay Connected" popup
+    "popup": "f5888022-a15e-429d-a670-aa6f54329cd6",          # "Email Newsletter - 2026", behind the signup card. The card also sends firstname and lastname (Dec 2026); HubSpot keeps them only once those two fields are on this form
 }
 # Thank-you lines, copied from each HubSpot form's own confirmation message
 HS_THANKS = {
@@ -619,7 +619,7 @@ POP_TILES = ["pickleball", "clubhouse", "cycling", "homes", "at-home", "pool", "
 
 def signup_card():
     """The small email card that slides into the bottom right corner (Clark, Nov 2026): a row of small photos drifting
-    past, a headline, one line about what you get and the email field. It replaces the large centred popup that HubSpot
+    past, a headline, one line about what you get, and first name, last name and email (all required since Dec 2026). It replaces the large centred popup that HubSpot
     used to show, and posts to the same HubSpot form. It is on every page, hidden; the "Email signup card" block in
     site.js decides when to show it. The photos are 208px squares in assets/img/pop (cropped from photos already on
     the site); they are decoration, so they have no alt text, and the row is written twice so it can loop."""
@@ -631,9 +631,15 @@ def signup_card():
     <p class="sr-pop-h">Slowing down is overrated.</p>
     <p class="sr-pop-p">Get new homes, stories and news from SunRiver Communities in your inbox.</p>
     <form class="sr-pop-form" %s novalidate aria-label="Email signup">
+      <div class="sr-pop-names">
+        <label class="sr-only" for="sr-pop-first">First name</label>
+        <input id="sr-pop-first" name="firstname" type="text" autocomplete="given-name" placeholder="First name" required>
+        <label class="sr-only" for="sr-pop-last">Last name</label>
+        <input id="sr-pop-last" name="lastname" type="text" autocomplete="family-name" placeholder="Last name" required>
+      </div>
       <div class="sr-pop-row">
         <label class="sr-only" for="sr-pop-email">Email</label>
-        <input id="sr-pop-email" name="email" type="email" autocomplete="email" placeholder="name@email.com" required>
+        <input id="sr-pop-email" name="email" type="email" autocomplete="email" placeholder="Email address" required>
         <button type="submit">Sign me up</button>
       </div>
       %s

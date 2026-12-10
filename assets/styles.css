@@ -2885,6 +2885,13 @@ body.landing main > section:first-child { padding-top: clamp(36px, 5vw, 76px); }
 .sr-pop-h { max-width: none; margin: 0; color: #143250; font: 900 24px/1.1 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
 .sr-pop-p { max-width: none; margin: 8px 0 0; color: var(--sunriver-blue); font: 500 15px/1.45 var(--font-display); letter-spacing: -0.01em; }
 /* the email field and its button share one pill */
+.sr-pop-names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.sr-pop-names input { box-sizing: border-box; min-width: 0; width: 100%; height: 46px; padding: 0 18px; border: 1.5px solid transparent; border-radius: 999px; background: #F4EFE9; color: #143250; font: 500 15px/1 var(--font-display); transition: border-color .2s, background-color .2s; }
+.sr-pop-names input::placeholder { color: rgba(50, 90, 150, .6); }
+.sr-pop-names input:focus { outline: none; border-color: var(--sunriver-blue); background: #FFFFFF; }
+.sr-pop-names input.is-invalid { border-color: #C0392B; }
+.sr-pop-names + .sr-pop-row { margin-top: 8px; }
+.sr-pop-form.is-sent .sr-pop-names { display: none; }
 .sr-pop-row { display: flex; align-items: center; gap: 6px; height: 50px; margin-top: 16px; padding: 0 6px 0 18px; border: 1.5px solid transparent; border-radius: 999px; background: #F4EFE9; transition: border-color .2s, background-color .2s; }
 .sr-pop-row:focus-within { border-color: var(--sunriver-blue); background: #FFFFFF; }
 .sr-pop-row:has(input.is-invalid) { border-color: #C0392B; }
