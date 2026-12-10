@@ -116,8 +116,8 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
 - **Header photo** (`assets/img/warranty/hero.webp`): the Lot 58 exterior from the Homesites Drive folder. The home is
   untouched; the sky was extended up and to the left and the neighbouring roof at the far left replaced with sky.
 - **Status (Dec 2026)**: built but hidden. It is in `NOINDEX` and nothing links to it. Open items are marked
-  `[PENDING]` on the page. The footer's Solutions column lists "Warranty" as plain text, not a link. To launch: fill
-  the pending items in, change `("Warranty", None)` to `("Warranty", "/customer-care")` in `FOOTER_COLS`
+  `[PENDING]` on the page. The footer's Solutions column lists "Customer Care" as plain text, not a link. To launch: fill
+  the pending items in, change `("Customer Care", None)` to `("Customer Care", "/customer-care")` in `FOOTER_COLS`
   (`sitegen/lib.py`), and remove `/customer-care` from `NOINDEX` in `sitegen/seo.py`.
 - **Address**: the page was first built at `/warranty` and moved to `/customer-care` on Dec 10 2026 (Clark). The old
   address redirects (in `vercel.json`), because a QR code was made for it.
