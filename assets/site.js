@@ -1608,6 +1608,24 @@ document.querySelectorAll("[data-htl]").forEach(function (tl) {
   forms.forEach(function (f) { io.observe(f); });
 })();
 
+// Post videos (Bucketlist posts): a video shows as its picture with a play button. Pressing play swaps in the YouTube
+// player and starts it, and tells Google Analytics that the video was played.
+document.querySelectorAll('.post-video[data-yt]').forEach(function (box) {
+  var btn = box.querySelector('button');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var id = box.getAttribute('data-yt'), title = box.getAttribute('data-title') || 'Video';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+    f.title = title;
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.setAttribute('allowfullscreen', '');
+    box.textContent = '';
+    box.appendChild(f);
+    try { if (window.gtag) gtag('event', 'video_start', { video_provider: 'youtube', video_title: title, video_url: 'https://www.youtube.com/watch?v=' + id }); } catch (e) {}
+  });
+});
+
 // Email signup card (#sr-pop): the small card with the drifting photos in the bottom right corner. It slides in 15 seconds
 // after a page loads, on screens 700px and wider. Closing it or signing up keeps it away for 30 days (this browser).
 // Its form is an ordinary data-hs-form, so the Forms block above sends it to HubSpot.

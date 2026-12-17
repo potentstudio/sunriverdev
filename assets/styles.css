@@ -582,6 +582,18 @@ details.faq .answer { padding-bottom: 24px; display: grid; gap: 12px; font-famil
 .post-wrap { max-width: calc(1040px + 2 * var(--gutter)); display: grid; gap: 28px; }
 .post-cover { border-radius: var(--radius-img); overflow: hidden; }
 .post-cover img { width: 100%; max-height: 640px; object-fit: cover; }
+/* A video in a post: its picture with a play button; the player loads on play ("Post videos" in site.js) */
+.post-video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-img); overflow: hidden; background: #0C1F33; box-shadow: 0 14px 40px rgba(20, 50, 80, .18); }
+.post-video button { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.post-video img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; transition: transform .5s ease; }
+.post-video button:hover img { transform: scale(1.02); }
+.post-video-play { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--white); box-shadow: 0 8px 28px rgba(12, 31, 51, .35); transition: transform .2s ease, background-color .2s ease; }
+.post-video-play::after { content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: 17px 0 17px 28px; border-color: transparent transparent transparent var(--sunriver-blue); }
+.post-video button:hover .post-video-play, .post-video button:focus-visible .post-video-play { transform: scale(1.08); background: var(--sun-yellow); }
+.post-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.post-body .post-video { border-radius: 20px; margin: .4em 0; }
+.post-cta { max-width: 760px; width: 100%; margin: 4px auto 0; }
+@media (max-width: 700px) { .post-video-play { width: 68px; height: 68px; margin: -34px 0 0 -34px; } .post-video-play::after { border-width: 12px 0 12px 20px; } }
 .post-head { display: grid; gap: 10px; max-width: 760px; width: 100%; margin-inline: auto; }
 .post-head h1 { font-weight: 900; font-size: clamp(34px, 4.4vw, 58px); line-height: 1; letter-spacing: -0.025em; }
 .post-head time { font-family: var(--font-serif); font-size: 17px; opacity: .8; }

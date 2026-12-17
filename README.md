@@ -41,6 +41,12 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   `HS_FORMS["popup"]` ("Email Newsletter - 2026"). HubSpot drops any field that is not on its form, so that form needs
   First name and Last name on it for the names to be saved (tested Dec 9 2026: without them only the email is kept). It replaces the large centred popup that
   was a HubSpot CTA; while that CTA is still published in HubSpot the card stays hidden so visitors never get both.
+- **Videos in Bucketlist posts** (Dec 2026): in Sanity, paste a YouTube address on a line of its own in the post's
+  body and it becomes a video with a play button (`yt_block_id()` and `yt_player()` in `sitegen/pages_cms.py`, "Post
+  videos" in `assets/site.js`, `.post-video` in the stylesheet). The player loads only when someone presses play, and
+  each play is sent to Google Analytics as `video_start`. When the address is the very first line, the video takes the
+  place of the cover photo at the top of the post (the cover is its picture and still fronts the story's cards), and
+  the post ends with a SCHEDULE A VISIT button. First used for the theater spot, `/bucketlistliving/back-on-the-big-screen`.
 - **Home listing pages** (`build_listing()` and `listing_media()` in `sitegen/pages_cms.py`): the photos sit at the top.
   Five or more photos and videos make a mosaic; fewer show one wide photo, with any video tours in a column beside it.
   A listing's YouTube video tours come right after its first photo as tiles with a play button (there is no separate

@@ -679,7 +679,27 @@ def render_spans(children, mark_defs):
     return "".join(out)
 
 
-def portable_text(body):
+YT_LINE = re.compile(r"^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:\S*&)?v=|shorts/|embed/)|youtu\.be/)([\w-]{11})\S*$")
+
+
+def yt_block_id(b):
+    """The YouTube id when a paragraph of a post is nothing but a YouTube address, otherwise None. That is how a video
+    goes into a Bucketlist post (Dec 2026): paste the video's address on a line of its own in Sanity."""
+    if not isinstance(b, dict) or b.get("_type") != "block" or b.get("listItem"):
+        return None
+    m = YT_LINE.match("".join(c.get("text", "") for c in b.get("children") or []).strip())
+    return m.group(1) if m else None
+
+
+def yt_player(vid, title, poster=""):
+    """A video in a post: its picture with a play button. The player itself loads only when someone presses play
+    ("Post videos" in site.js), so the page stays fast and nothing is sent to YouTube before then."""
+    poster = poster or '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">' % esc(vid)
+    return ('<div class="post-video" data-yt="%s" data-title="%s"><button type="button" aria-label="Play the video: %s">%s'
+            '<span class="post-video-play" aria-hidden="true"></span></button></div>') % (esc(vid), esc(title), esc(title), poster)
+
+
+def portable_text(body, video_title="Video"):
     out, list_type, items = [], None, []
 
     def flush():
@@ -698,6 +718,9 @@ def portable_text(body):
             items.append(render_spans(b.get("children"), b.get("markDefs")))
             continue
         flush()
+        if yt_block_id(b):
+            out.append(yt_player(yt_block_id(b), video_title))
+            continue
         if t == "block":
             inner = render_spans(b.get("children"), b.get("markDefs"))
             if not inner.strip():
@@ -803,9 +826,19 @@ def build_blog(posts):
         more = [q for q in posts[max(0, i - 2): i + 6] if q is not p][:4]
         chips = '<div class="post-chips"><a href="/bucketlistliving">#bucketlistliving</a>%s</div>' % "".join(
             '<a href="/bucketlistliving/category/%s">%s</a>' % (slugify(c), esc(c)) for c in (p.get("categories") or []) if c)
-        cover = '<div class="post-cover">%s</div>' % simg(p["cover"], p["title"], 1400, loading="eager", sizes="(max-width: 1100px) 100vw, 1040px", priority=True) if p.get("cover") else ""
+        # A post that opens with a video shows the video where the cover photo would be (the photo is its picture and
+        # still fronts the story's cards), and ends with a button to schedule a visit.
+        blocks = p.get("body") or []
+        lead = yt_block_id(blocks[0]) if blocks else None
+        cover_img = simg(p["cover"], p["title"], 1400, loading="eager", sizes="(max-width: 1100px) 100vw, 1040px", priority=True) if p.get("cover") else ""
+        if lead:
+            blocks = blocks[1:]
+            cover = yt_player(lead, clean(p["title"]), cover_img)
+        else:
+            cover = '<div class="post-cover">%s</div>' % cover_img if cover_img else ""
+        cta = '<p class="post-cta"><a class="btn blue-btn" href="/contact-us">Schedule a visit</a></p>' if lead else ""
         desc = meta_desc(clean(p.get("excerpt")) or clean(" ".join(
-            "".join(c.get("text", "") for c in b.get("children", [])) for b in p["body"] if b.get("_type") == "block")))
+            "".join(c.get("text", "") for c in b.get("children", [])) for b in p["body"] if b.get("_type") == "block" and not yt_block_id(b))))
         add("/bucketlistliving/%s" % p["slug"], clean(p["title"]), desc, "life", '''
 <article class="section post">
   <div class="wrap post-wrap">
@@ -813,6 +846,7 @@ def build_blog(posts):
     %s
     <header class="post-head"><h1>%s</h1><time datetime="%s">%s</time></header>
     <div class="post-body">%s</div>
+    %s
   </div>
 </article>
 <section class="li-plans bl-list">
@@ -823,7 +857,7 @@ def build_blog(posts):
     <div class="li-btns bl-pager">%s</div>
   </div>
 </section>''' % (chips, cover, esc(clean(p["title"])), esc((p.get("publishDate") or "")[:10]), nice_date(p.get("publishDate")),
-                 portable_text(p.get("body")), "".join(story_card(q) for q in more[:3]), '<a class="li-btn blue" href="/bucketlistliving">See all stories</a>'))
+                 portable_text(blocks, clean(p["title"])), cta, "".join(story_card(q) for q in more[:3]), '<a class="li-btn blue" href="/bucketlistliving">See all stories</a>'))
 
 
 # ================================================================== LIVE IN (OFFICIAL Figma "Live In", work in progress)
