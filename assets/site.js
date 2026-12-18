@@ -1200,17 +1200,59 @@ document.querySelectorAll(".dz-style").forEach(function (sec) {
   });
 });
 
-// Video dialog: a YouTube video over the page, in a tall frame (a Short) or, with wide, a 16:9 one. Escape, the close
-// button or a click outside closes it and hands the focus back to whatever opened it.
+// YouTube's own player script, loaded once and only when a video is about to be played (or its button is hovered,
+// touched or focused, to save a moment). The dialog below uses it to press play itself: several browsers, Safari and
+// phones among them, ignore the "start playing" request in a plain YouTube frame and make the visitor press play twice.
+var srYTReady = null;
+function srLoadYT() {
+  if (srYTReady) return srYTReady;
+  srYTReady = new Promise(function (resolve, reject) {
+    if (window.YT && window.YT.Player) { resolve(window.YT); return; }
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { if (typeof prev === "function") { try { prev(); } catch (e) {} } resolve(window.YT); };
+    var sc = document.createElement("script");
+    sc.src = "https://www.youtube.com/iframe_api"; sc.async = true;
+    sc.onerror = function () { srYTReady = null; reject(new Error("YouTube player script did not load")); };
+    document.head.appendChild(sc);
+  });
+  return srYTReady;
+}
+function srWarmYT(el) {
+  var go = function () { srLoadYT().catch(function () {}); };
+  ["pointerenter", "touchstart", "focus"].forEach(function (ev) { el.addEventListener(ev, go, { once: true, passive: true }); });
+}
+// Video dialog: a YouTube video over the page, in a tall frame (a Short) or, with wide, a 16:9 one. It starts playing
+// as it opens. Escape, the close button or a click outside closes it and hands the focus back to whatever opened it.
 function srVideoDialog(id, label, opener, wide) {
   var m = document.createElement("div");
   m.className = "vid-modal" + (wide ? " is-wide" : ""); m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", label || "Video");
-  m.innerHTML = '<div class="vid-modal-box"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
-    '?autoplay=1&rel=0&playsinline=1" title="SunRiver video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+  m.innerHTML = '<div class="vid-modal-box"><div class="vid-modal-slot"></div></div>' +
     '<button type="button" class="vid-modal-close" aria-label="Close video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>';
   document.body.appendChild(m); document.body.classList.add("m-nav-lock");
   requestAnimationFrame(function () { m.classList.add("is-open"); });
-  var close = function () { document.removeEventListener("keydown", onKey); m.remove(); document.body.classList.remove("m-nav-lock"); if (opener) opener.focus(); };
+  var box = m.querySelector(".vid-modal-box"), placed = false, player = null;
+  // the plain frame: used if YouTube's script does not arrive within three seconds
+  var plain = function () {
+    if (placed || !m.isConnected) return;
+    placed = true;
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+      '?autoplay=1&rel=0&playsinline=1" title="SunRiver video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  };
+  var timer = setTimeout(plain, 3000);
+  srLoadYT().then(function (YT) {
+    if (placed || !m.isConnected) return;
+    placed = true; clearTimeout(timer);
+    player = new YT.Player(box.querySelector(".vid-modal-slot"), {
+      width: "100%", height: "100%", videoId: id, host: "https://www.youtube-nocookie.com",
+      playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+      events: { onReady: function (e) { try { e.target.playVideo(); } catch (x) {} } }
+    });
+  }, plain);
+  var close = function () {
+    clearTimeout(timer); document.removeEventListener("keydown", onKey);
+    try { if (player && player.destroy) player.destroy(); } catch (e) {}
+    m.remove(); document.body.classList.remove("m-nav-lock"); if (opener) opener.focus();
+  };
   var onKey = function (e) { if (e.key === "Escape") close(); };
   m.addEventListener("click", function (e) { if (e.target === m) close(); });
   m.querySelector(".vid-modal-close").addEventListener("click", close);
@@ -1219,6 +1261,7 @@ function srVideoDialog(id, label, opener, wide) {
 }
 // Video buttons (data-yt): open the YouTube video in the dialog
 document.querySelectorAll("[data-yt]").forEach(function (b) {
+  srWarmYT(b);
   b.addEventListener("click", function () { srVideoDialog(b.getAttribute("data-yt"), b.getAttribute("aria-label"), b, false); });
 });
 
@@ -1617,6 +1660,7 @@ document.querySelectorAll("[data-htl]").forEach(function (tl) {
 document.querySelectorAll('.post-video[data-post-yt]').forEach(function (box) {
   var btn = box.querySelector('button');
   if (!btn) return;
+  srWarmYT(btn);
   btn.addEventListener('click', function () {
     var title = box.getAttribute('data-title') || 'Video', tall = box.getAttribute('data-post-yt-tall');
     var phone = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
