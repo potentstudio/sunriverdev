@@ -691,12 +691,21 @@ def yt_block_id(b):
     return m.group(1) if m else None
 
 
-def yt_player(vid, title, poster=""):
+def yt_tall_id(b):
+    """The id when the paragraph is the address of a YouTube Short (youtube.com/shorts/...). Put straight after a video's
+    address, it is that video's tall version, which phones play instead of the wide one."""
+    vid = yt_block_id(b)
+    return vid if vid and "/shorts/" in "".join(c.get("text", "") for c in b.get("children") or []) else None
+
+
+def yt_player(vid, title, poster="", tall=None):
     """A video in a post: its picture with a play button. The player itself loads only when someone presses play
-    ("Post videos" in site.js), so the page stays fast and nothing is sent to YouTube before then."""
+    ("Post videos" in site.js), so the page stays fast and nothing is sent to YouTube before then. tall: the id of
+    the same video as a Short, for phones."""
     poster = poster or '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">' % esc(vid)
-    return ('<div class="post-video" data-yt="%s" data-title="%s"><button type="button" aria-label="Play the video: %s">%s'
-            '<span class="post-video-play" aria-hidden="true"></span></button></div>') % (esc(vid), esc(title), esc(title), poster)
+    return ('<div class="post-video" data-post-yt="%s"%s data-title="%s"><button type="button" aria-label="Play the video: %s">%s'
+            '<span class="post-video-play" aria-hidden="true"></span></button></div>') % (
+                esc(vid), ' data-post-yt-tall="%s"' % esc(tall) if tall else "", esc(title), esc(title), poster)
 
 
 def portable_text(body, video_title="Video"):
@@ -709,7 +718,12 @@ def portable_text(body, video_title="Video"):
             out.append("<%s>%s</%s>" % (tag, "".join("<li>%s</li>" % i for i in items), tag))
         list_type, items = None, []
 
-    for b in body or []:
+    body = list(body or [])
+    skip = False
+    for n, b in enumerate(body):
+        if skip:            # the tall version of the video before it
+            skip = False
+            continue
         t = b.get("_type")
         if t == "block" and b.get("listItem"):
             if list_type != b["listItem"]:
@@ -719,7 +733,9 @@ def portable_text(body, video_title="Video"):
             continue
         flush()
         if yt_block_id(b):
-            out.append(yt_player(yt_block_id(b), video_title))
+            tall = yt_tall_id(body[n + 1]) if n + 1 < len(body) and not yt_tall_id(b) else None
+            skip = bool(tall)
+            out.append(yt_player(yt_block_id(b), video_title, tall=tall))
             continue
         if t == "block":
             inner = render_spans(b.get("children"), b.get("markDefs"))
@@ -832,8 +848,9 @@ def build_blog(posts):
         lead = yt_block_id(blocks[0]) if blocks else None
         cover_img = simg(p["cover"], p["title"], 1400, loading="eager", sizes="(max-width: 1100px) 100vw, 1040px", priority=True) if p.get("cover") else ""
         if lead:
-            blocks = blocks[1:]
-            cover = yt_player(lead, clean(p["title"]), cover_img)
+            tall = yt_tall_id(blocks[1]) if len(blocks) > 1 and not yt_tall_id(blocks[0]) else None
+            blocks = blocks[2:] if tall else blocks[1:]
+            cover = yt_player(lead, clean(p["title"]), cover_img, tall=tall)
         else:
             cover = '<div class="post-cover">%s</div>' % cover_img if cover_img else ""
         cta = '<p class="post-cta"><a class="btn blue-btn" href="/contact-us">Schedule a visit</a></p>' if lead else ""

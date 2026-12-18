@@ -43,8 +43,9 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   was a HubSpot CTA; while that CTA is still published in HubSpot the card stays hidden so visitors never get both.
 - **Videos in Bucketlist posts** (Dec 2026): in Sanity, paste a YouTube address on a line of its own in the post's
   body and it becomes a video with a play button (`yt_block_id()` and `yt_player()` in `sitegen/pages_cms.py`, "Post
-  videos" in `assets/site.js`, `.post-video` in the stylesheet). The player loads only when someone presses play, and
-  each play is sent to Google Analytics as `video_start`. When the address is the very first line, the video takes the
+  videos" in `assets/site.js`, `.post-video` in the stylesheet). Pressing play opens the video in a dialog over the page, and
+  each play is sent to Google Analytics as `video_start`. For a phone version, put the address of the same video as a
+  Short (`youtube.com/shorts/...`) on the very next line: phones then open the tall Short and computers the wide video. When the address is the very first line, the video takes the
   place of the cover photo at the top of the post (the cover is its picture and still fronts the story's cards), and
   the post ends with a SCHEDULE A VISIT button. First used for the theater spot, `/bucketlistliving/back-on-the-big-screen`.
 - **Home listing pages** (`build_listing()` and `listing_media()` in `sitegen/pages_cms.py`): the photos sit at the top.

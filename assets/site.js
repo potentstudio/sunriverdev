@@ -1200,23 +1200,26 @@ document.querySelectorAll(".dz-style").forEach(function (sec) {
   });
 });
 
-// Video buttons (data-yt): open the YouTube video in a dialog at its own shape; Escape, the close button or a click outside closes it
+// Video dialog: a YouTube video over the page, in a tall frame (a Short) or, with wide, a 16:9 one. Escape, the close
+// button or a click outside closes it and hands the focus back to whatever opened it.
+function srVideoDialog(id, label, opener, wide) {
+  var m = document.createElement("div");
+  m.className = "vid-modal" + (wide ? " is-wide" : ""); m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", label || "Video");
+  m.innerHTML = '<div class="vid-modal-box"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+    '?autoplay=1&rel=0&playsinline=1" title="SunRiver video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+    '<button type="button" class="vid-modal-close" aria-label="Close video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>';
+  document.body.appendChild(m); document.body.classList.add("m-nav-lock");
+  requestAnimationFrame(function () { m.classList.add("is-open"); });
+  var close = function () { document.removeEventListener("keydown", onKey); m.remove(); document.body.classList.remove("m-nav-lock"); if (opener) opener.focus(); };
+  var onKey = function (e) { if (e.key === "Escape") close(); };
+  m.addEventListener("click", function (e) { if (e.target === m) close(); });
+  m.querySelector(".vid-modal-close").addEventListener("click", close);
+  document.addEventListener("keydown", onKey);
+  m.querySelector(".vid-modal-close").focus();
+}
+// Video buttons (data-yt): open the YouTube video in the dialog
 document.querySelectorAll("[data-yt]").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var m = document.createElement("div");
-    m.className = "vid-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", b.getAttribute("aria-label") || "Video");
-    m.innerHTML = '<div class="vid-modal-box"><iframe src="https://www.youtube-nocookie.com/embed/' + b.getAttribute("data-yt") +
-      '?autoplay=1&rel=0&playsinline=1" title="SunRiver video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
-      '<button type="button" class="vid-modal-close" aria-label="Close video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>';
-    document.body.appendChild(m); document.body.classList.add("m-nav-lock");
-    requestAnimationFrame(function () { m.classList.add("is-open"); });
-    var close = function () { document.removeEventListener("keydown", onKey); m.remove(); document.body.classList.remove("m-nav-lock"); b.focus(); };
-    var onKey = function (e) { if (e.key === "Escape") close(); };
-    m.addEventListener("click", function (e) { if (e.target === m) close(); });
-    m.querySelector(".vid-modal-close").addEventListener("click", close);
-    document.addEventListener("keydown", onKey);
-    m.querySelector(".vid-modal-close").focus();
-  });
+  b.addEventListener("click", function () { srVideoDialog(b.getAttribute("data-yt"), b.getAttribute("aria-label"), b, false); });
 });
 
 // Looping video in a photo frame (data-yt-loop): starts muted when it scrolls into view, loops, no controls.
@@ -1608,21 +1611,18 @@ document.querySelectorAll("[data-htl]").forEach(function (tl) {
   forms.forEach(function (f) { io.observe(f); });
 })();
 
-// Post videos (Bucketlist posts): a video shows as its picture with a play button. Pressing play swaps in the YouTube
-// player and starts it, and tells Google Analytics that the video was played.
-document.querySelectorAll('.post-video[data-yt]').forEach(function (box) {
+// Post videos (Bucketlist posts): a video shows as its picture with a play button. Pressing play opens it in the video
+// dialog and tells Google Analytics. A post can carry two versions: on a phone the tall one (a Short) opens when there
+// is one, everywhere else the wide one. (The attribute is data-post-yt, not data-yt, so the handler above stays out.)
+document.querySelectorAll('.post-video[data-post-yt]').forEach(function (box) {
   var btn = box.querySelector('button');
   if (!btn) return;
   btn.addEventListener('click', function () {
-    var id = box.getAttribute('data-yt'), title = box.getAttribute('data-title') || 'Video';
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
-    f.title = title;
-    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
-    f.setAttribute('allowfullscreen', '');
-    box.textContent = '';
-    box.appendChild(f);
-    try { if (window.gtag) gtag('event', 'video_start', { video_provider: 'youtube', video_title: title, video_url: 'https://www.youtube.com/watch?v=' + id }); } catch (e) {}
+    var title = box.getAttribute('data-title') || 'Video', tall = box.getAttribute('data-post-yt-tall');
+    var phone = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+    var useTall = !!(phone && tall), id = useTall ? tall : box.getAttribute('data-post-yt');
+    srVideoDialog(id, 'Video: ' + title, btn, !useTall);
+    try { if (window.gtag) gtag('event', 'video_start', { video_provider: 'youtube', video_title: title, video_url: 'https://www.youtube.com/watch?v=' + id, video_shape: useTall ? 'tall' : 'wide' }); } catch (e) {}
   });
 });
 
