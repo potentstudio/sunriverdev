@@ -576,6 +576,9 @@ def build_listing(l, path=None, plans=(), listings=()):
              (num(l["garageSpaces"]), "Car garage") if l.get("garageSpaces") else None,
              ("{:,}".format(l["squareFootage"]), "Sq. ft.") if l.get("squareFootage") else None]
     stats_html = "".join("<div><b>%s</b><span>%s</span></div>" % x for x in stats if x)
+    # the homesite number with the house icon sits beside the city; the line of crumbs under the stats is gone (Clark, Dec 20 2026)
+    city_no = ('<span class="home-no hm-no" title="Homesite %s">%s<span class="sr-only">Homesite </span>%s</span>' % (home_no, home_icon(), home_no)
+               if home_no and not l.get("noStreet") else "")
     crumbs = []
     if home_no:
         crumbs.append("Homesite %s" % home_no)
@@ -625,10 +628,9 @@ def build_listing(l, path=None, plans=(), listings=()):
     <div class="hm-info">
       <div class="hm-main">
         <div class="hm-head">
-          <div class="hm-addr"><h1>%s</h1><p class="hm-city">%s</p><p class="hm-price">%s</p></div>
+          <div class="hm-addr"><h1>%s</h1><p class="hm-city">%s%s</p><p class="hm-price">%s</p></div>
           <div class="hm-stats">%s</div>
         </div>
-        <p class="hm-eyebrow">%s</p>
         <p class="hm-desc">%s</p>
       </div>
       <aside class="hm-side" aria-label="Contact and price">
@@ -646,7 +648,7 @@ def build_listing(l, path=None, plans=(), listings=()):
     </div>
     %s
   </div>
-</section>""" % (media, esc(street.strip()), esc(city.strip()), listing_price(l), stats_html, " &bull; ".join(crumbs), esc(story),
+</section>""" % (media, esc(street.strip()), esc(city.strip()), city_no, listing_price(l), stats_html, esc(story),
          feat, breakdown, more_html, site_map, esc(addr).replace(" ", "+"), esc(addr),
          contact_row(founders)), body_class="sand-page")
 
