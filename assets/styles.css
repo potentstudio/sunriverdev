@@ -2975,9 +2975,11 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 .hm-stats > div:last-child { padding-right: 0; }
 .hm-stats.has-site > div { padding: 2px 18px 2px 16px; }
 .hm-stats.has-site > div:last-child { padding-right: 0; }
-.hm-stats .hm-site b { color: rgba(20, 50, 80, .42); }
+.hm-site { --site-ink: rgba(20, 50, 80, .42); }   /* number and icon share one faded color (Clark, Dec 20 2026) */
+.hm-stats .hm-site b { color: var(--site-ink); }
 .hm-site span { display: flex; align-items: center; height: 12px; }
-.hm-site .home-ico { width: 17px; height: 15px; opacity: .5; }
+.hm-site .home-ico { width: 17px; height: 15px; }
+.hm-site .home-ico path { fill: var(--site-ink); }
 .hm-stats b { display: block; color: #143250; font: 900 34px/1.05 var(--font-display); letter-spacing: -0.02em; }
 .hm-stats span { display: block; margin-top: 8px; color: #325A96; font: 500 12px/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .hm-eyebrow { max-width: none; margin: 34px 0 0; color: #325A96; font: 900 12px/1.5 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
