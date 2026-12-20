@@ -80,6 +80,11 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
 - **Tracking** (`TRACKING` in `sitegen/lib.py`): Google Tag Manager, Google Ads, Google Analytics, HubSpot, Microsoft Ads and
   the Meta pixel, the same ids as the old site. They load only on sunriver.com. To test elsewhere, run
   `localStorage.setItem("sr_track", "1")` in the browser console and reload.
+- **Google Ads page for the Discovery Villas** (Dec 20 2026): `/discovery-villas-google` is the Meta page again at
+  its own address (`dv_landing()` in `sitegen/pages_main.py` builds both). It feeds its own HubSpot form, "Google
+  Discovery Villas" (Clark's clone of the Meta form), so the form name says where a lead came from, and it reports
+  the Google Ads conversion the Contact form uses (`HS_ADS` in `sitegen/lib.py`; to confirm with whoever runs the
+  Google Ads account). Hidden from search like the other ad pages.
 - **Ad landing pages**: `/firelight-bing` (Microsoft Ads) and `/discovery-villas-meta` (Meta ads) are built in
   `sitegen/pages_main.py`, each with its own HubSpot form.
   `/discovery-villas-meta` has the Discovery Villas look but is built for one thing, the stay request: no site menu
@@ -98,8 +103,9 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
 ## Discovery Villas special offer
 
 `DV_SPECIAL` in `sitegen/lib.py` holds the End of Year Special (Dec 2026): $149 instead of $399 for stays
-requested by December 31st 2026, shown on `/discovery-villas` only (banner under the title, offer card, booking
-section, popup, two FAQ answers, fine print, page description). The Meta ad landing page keeps the regular price.
+requested by December 31st 2026, shown on `/discovery-villas` (banner under the title, offer card, booking
+section, popup, two FAQ answers, fine print, page description) and, since Dec 20, on both Discovery Villas ad landing
+pages (photo card, the line above the form, two FAQ answers, fine print, the booking section, page description).
 
 - **Switching back**: each piece of the special (`data-dv-sp`) sits beside its regular twin (`data-dv-reg`, hidden).
   A short script at the foot of the page swaps them from midnight on January 1st, Utah time, so the price is right

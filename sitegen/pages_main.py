@@ -886,10 +886,27 @@ def build_main(plans, listings):
     # the villa photos, the guest quote, the drive times and four of the questions. It feeds its own HubSpot form
     # ("villas-meta") and stays out of search (seo.NOINDEX). The form is the short one, without the notes box.
     lpv_keep = ("What does a stay cost?", "How many guests can stay?", "Will I have to sit through a sales pitch?", "What if I need to cancel?")
-    lpv_faq = "".join(faq(q, "<p>%s</p>" % a) for q, a in dvn_faqs if q in lpv_keep)
-    lpv_sub = "Three days, two nights, $399. Tell us when you would like to come and we will be in touch to confirm."
-    lpv_fine = '<p class="dvn-fine">Introductory rate of $399 includes state and local taxes for dual occupancy. No pets allowed.</p>'
-    add("/discovery-villas-meta", "Discovery Villas | Stay at SunRiver Firelight 55+", "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight, a 55+ community near St. George, UT. Tour the homes for $399.", "visit", '''
+    # While the special runs both ad pages carry it (Clark, Dec 20 2026), the same way the Discovery Villas page does:
+    # each piece sits beside its regular twin and the script at the foot swaps them at midnight on January 1st.
+    lpv_faq = "".join(faq(q, either(dvn_special_answers[q], a) if q in dvn_special_answers else "<p>%s</p>" % a) for q, a in dvn_faqs if q in lpv_keep)
+    lpv_tail = "Tell us when you would like to come and we will be in touch to confirm."
+    lpv_sub = either(("%(name)s: three days, two nights, %(price)s (regularly %(was)s). " % sp if sp else "") + lpv_tail,
+                     "Three days, two nights, $399. " + lpv_tail, cls="lpv-card-sub")
+    lpv_swap = ("""
+<script>(function () {
+  if (Date.now() < %s) return;
+  document.querySelectorAll("[data-dv-sp]").forEach(function (el) { el.remove(); });
+  document.querySelectorAll("[data-dv-reg]").forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll(".lpv-offer.has-deal").forEach(function (el) { el.classList.remove("has-deal"); });
+})();</script>""" % sp["ends_utc"]) if sp else ""
+
+    def dv_landing(path, key, uid):
+        """A Discovery Villas ad landing page: no site menu, the request form on the first screen and again at the
+        foot. key is its entry in HS_FORMS (which HubSpot form it feeds and which ad conversion it reports)."""
+        flag = sp["flag"] if sp else ""
+        add(path, "Discovery Villas | Stay at SunRiver Firelight 55+",
+            ("Spend three days and two nights in a designer-furnished villa at SunRiver Firelight, a 55+ community near St. George, UT. End of Year Special: $149 when you book before December 31st 2026." if sp
+             else "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight, a 55+ community near St. George, UT. Tour the homes for $399."), "visit", '''
 <section class="lpv-hero">
   <div class="wrap lpv-hero-grid">
     <div class="lpv-pitch">
@@ -897,14 +914,14 @@ def build_main(plans, listings):
       <h1>Consider it <span>Undercover</span> Research</h1>
       <div class="lpv-photo">
         %s
-        <div class="lpv-offer"><p class="dvn-nights">3 Days<br>2 Nights</p><p class="dvn-price">$399</p></div>
+        <div class="lpv-offer%s">%s<p class="dvn-nights">3 Days<br>2 Nights</p>%s%s</div>
       </div>
       <p class="lpv-blurb">%s</p>
       <p class="dvn-call">Rather talk it through? Call <a href="%s">%s</a></p>
     </div>
     <div class="lpv-card" id="stay">
       <h2>Request your stay</h2>
-      <p class="lpv-card-sub">%s</p>
+      %s
       %s
       %s
     </div>
@@ -948,12 +965,20 @@ def build_main(plans, listings):
     <div class="dvn-summary">%s</div>
     %s
   </div>
-</section>''' % (img("/assets/img/dv/hero.webp", "A couple relaxing on the sofa with their dog in a designer-furnished living room", loading="eager", sizes="(max-width: 860px) 100vw, 58vw", priority=True),
-        dvn_offer, PHONE_TEL, PHONE, lpv_sub, dv_book_form("villas-meta", uid="lpv", short=True), lpv_fine,
-        dvn_grid, img("/assets/img/dv/pickleball.webp", "Four SunRiver members talking and laughing beside the pickleball courts", sizes="(max-width: 860px) 100vw, 480px"),
-        dvn_near, lpv_faq,
-        img(FG("fl-trails"), "", sizes="100vw"), dv_summary(None), dv_book_form("villas-meta", uid="lpvb", short=True)),
-        body_class="dv-yellow dvn-page overlay-page lpv-page", chrome=lp_chrome("Request your stay", "#stay"))
+</section>%s''' % (img("/assets/img/dv/hero.webp", "A couple relaxing on the sofa with their dog in a designer-furnished living room", loading="eager", sizes="(max-width: 860px) 100vw, 58vw", priority=True),
+            " has-deal" if sp else "", '<p class="dvn-tag" data-dv-sp>%s</p>' % sp["name"] if sp else "",
+            either('<s>%(was)s</s> <b>%(price)s</b>' % sp if sp else "", "$399", cls="dvn-price"),
+            '<p class="dvn-deadline" data-dv-sp>%s</p>' % sp["deadline"] if sp else "",
+            dvn_offer, PHONE_TEL, PHONE, lpv_sub, dv_book_form(key, uid=uid, short=True, flag=flag), dvn_fine,
+            dvn_grid, img("/assets/img/dv/pickleball.webp", "Four SunRiver members talking and laughing beside the pickleball courts", sizes="(max-width: 860px) 100vw, 480px"),
+            dvn_near, lpv_faq,
+            img(FG("fl-trails"), "", sizes="100vw"), dv_summary(sp), dv_book_form(key, uid=uid + "b", short=True, flag=flag), lpv_swap),
+            body_class="dv-yellow dvn-page overlay-page lpv-page", chrome=lp_chrome("Request your stay", "#stay"))
+
+    dv_landing("/discovery-villas-meta", "villas-meta", "lpv")
+    # The same page for Google Ads (Dec 2026). It feeds its own HubSpot form ("Google Discovery Villas") and reports
+    # a Google Ads conversion; see "villas-google" in lib.HS_FORMS and lib.HS_ADS.
+    dv_landing("/discovery-villas-google", "villas-google", "lpg")
 
     # ============================================================== MORTGAGE
     loans = [("The HECM for Purchase", "The Home Equity Conversion Mortgage for Purchase uses a one-time down payment to buy a home, with no required monthly mortgage payments for as long as you live in the home. HUD insured."),

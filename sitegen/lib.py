@@ -30,6 +30,7 @@ HS_FORMS = {
     "contact": "f997128f-2c56-417b-932d-cc803fc781a8",        # Contact page (phone required, text consent, lead source)
     "villas": "e131ea33-9c06-4fc3-982a-3691be90369f",         # Discovery Villas stay request
     "villas-meta": "c7814775-6e25-4a6b-bc6d-6c66654fbcb1",    # Discovery Villas landing page for Meta ads
+    "villas-google": "be3db3de-3116-4853-bc0f-0e3b53a59c84",  # Discovery Villas landing page for Google Ads ("Google Discovery Villas", Clark's clone of the Meta form, Dec 20 2026)
     "firelight-bing": "1392ee00-fac4-421e-bde8-f6e44b4497b7", # SunRiver Firelight landing page for Microsoft ads
     "popup": "f5888022-a15e-429d-a670-aa6f54329cd6",          # "Email Newsletter - 2026", behind the signup card. The card also sends firstname and lastname (Dec 2026); HubSpot keeps them only once those two fields are on this form
 }
@@ -40,6 +41,7 @@ HS_THANKS = {
     "contact": "Thank you, we'll be in touch soon.",
     "villas": "A member of the SunRiver team will be in touch shortly to finalize details and confirm availability of your requested date!",
     "villas-meta": "A member of the SunRiver team will be in touch shortly to finalize details and confirm availability of your requested date!",
+    "villas-google": "A member of the SunRiver team will be in touch shortly to finalize details and confirm availability of your requested date!",
     "firelight-bing": "Thank you! A SunRiver agent will send current availability and pricing within one business day.",
     "popup": "Thank you for your interest! Check your inbox for a message from the SunRiver team.",
 }
@@ -48,6 +50,9 @@ HS_THANKS = {
 HS_ADS = {
     "contact": ' data-ads-conv="AW-988674249/0ZvlCPfP--wcEMnxt9cD" data-fb-lead',
     "villas-meta": " data-fb-lead",
+    # Google Ads page: the same Google Ads lead conversion the Contact form reports. [To confirm with whoever runs
+    # the Google Ads account before ads point at the page: it may want a conversion of its own.]
+    "villas-google": ' data-ads-conv="AW-988674249/0ZvlCPfP--wcEMnxt9cD"',
 }
 # Interest options: the label shown, and the exact option value stored on the HubSpot contact property
 HS_INTERESTS = [

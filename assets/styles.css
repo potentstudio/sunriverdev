@@ -3362,6 +3362,21 @@ a.hm-pill:hover, button.hm-pill:hover, a.hm-pill:focus-visible, button.hm-pill:f
 .lpv-offer { position: absolute; right: -20px; bottom: -24px; padding: 22px 30px 20px 26px; border-radius: 22px; background: #FAF5F0; box-shadow: 0 14px 40px rgba(10, 25, 45, .35); }
 .lpv-offer .dvn-nights { margin: 0; font-size: 28px; }
 .lpv-offer .dvn-price { margin: 4px 0 0; font-size: 36px; }
+/* the special offer on the ad landing pages' photo card */
+.lpv-offer.has-deal { display: flex; flex-direction: column; padding: 20px 28px 20px 24px; }
+.lpv-offer .dvn-tag { margin: 0 0 12px; }
+.lpv-offer.has-deal .dvn-price { margin-top: 6px; }
+.lpv-offer .dvn-deadline { max-width: 190px; margin: 8px 0 0; color: var(--sunriver-blue); font: 900 13px/1.3 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+@media (max-width: 700px) {   /* phones: the taller special card sits under the photo, not over the people in it */
+  .lpv-offer.has-deal { position: relative; right: auto; bottom: auto; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; margin: -44px 12px 0; padding: 16px 20px; }
+  .lpv-offer.has-deal .dvn-tag { grid-column: 1 / -1; justify-self: start; margin-bottom: 10px; }
+  .lpv-offer.has-deal .dvn-nights { font-size: 23px; white-space: nowrap; }
+  .lpv-offer.has-deal .dvn-price { justify-self: end; margin: 0; white-space: nowrap; }
+  .lpv-offer.has-deal .dvn-price s { margin-right: 8px; font-size: 22px; }
+  .lpv-offer.has-deal .dvn-price b { font-size: 40px; }
+  .lpv-offer.has-deal .dvn-deadline { grid-column: 1 / -1; max-width: none; margin-top: 8px; }
+}
+@media (max-width: 359px) { .lpv-offer.has-deal { column-gap: 10px; margin-inline: 4px; padding: 14px 16px; } .lpv-offer.has-deal .dvn-nights { font-size: 20px; } .lpv-offer.has-deal .dvn-price s { margin-right: 6px; font-size: 18px; } .lpv-offer.has-deal .dvn-price b { font-size: 34px; } }
 .lpv-blurb { max-width: 560px; margin: 52px 0 0; font-size: 17px; line-height: 1.6; }
 .lpv-hero .dvn-call { margin-top: 20px; }
 .lpv-card { padding: 32px 36px 30px; border-radius: 26px; background: var(--riverbed-sand); color: var(--sunriver-blue); box-shadow: 0 24px 70px rgba(8, 20, 38, .45); scroll-margin-top: 24px; }

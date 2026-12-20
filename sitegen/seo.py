@@ -27,6 +27,7 @@ NOINDEX = {
     "/sunriver-firelight-v2",  # draft
     "/firelight-bing",         # Microsoft Ads landing page
     "/discovery-villas-meta",  # Meta ads landing page
+    "/discovery-villas-google",  # Google Ads landing page
     "/customer-care",          # the Warranty and Customer Care page: built for the owner to review; not linked anywhere yet
 }
 
