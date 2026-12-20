@@ -90,8 +90,9 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
   `/discovery-villas-meta` has the Discovery Villas look but is built for one thing, the stay request: no site menu
   or footer (`add(..., chrome=(header, footer))` in `sitegen/lib.py`), no email signup card, the request form on the
   first screen and again at the bottom, and on phones a "Request your stay" bar along the bottom whenever no form is
-  on screen ("Ad landing page" in `assets/site.js`). Its form is the short one (`dv_book_form(short=True)`, no notes
-  box). Styles: "Discovery Villas ad landing page" (`.lpv-*`) in `assets/styles.css`.
+  on screen ("Ad landing page" in `assets/site.js`). Its form is the full one, with the "Questions or notes" box (since Dec 20 2026). HubSpot only keeps
+  what its own form lists: each Discovery Villas form needs City and Message on it for "Traveling from", the notes,
+  the checkout date and the guest count to be saved. Styles: "Discovery Villas ad landing page" (`.lpv-*`) in `assets/styles.css`.
   `/firelight-bing` is the same idea for SunRiver Firelight: "Get Pricing & Floor Plans" on the first screen and at
   the bottom, with three sections of the live SunRiver Firelight page between them. It is built beside that page in
   `build_firelight()` (`sitegen/pages_cms.py`) so the two share their photos, drive times and floor plan cards (on

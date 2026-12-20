@@ -884,7 +884,7 @@ def build_main(plans, listings):
     # Discovery Villas page but is built for one thing, the stay request. No site menu or footer (just the logo and
     # the phone number), the form on the first screen and again at the bottom, and a short run of sections between:
     # the villa photos, the guest quote, the drive times and four of the questions. It feeds its own HubSpot form
-    # ("villas-meta") and stays out of search (seo.NOINDEX). The form is the short one, without the notes box.
+    # ("villas-meta") and stays out of search (seo.NOINDEX).
     lpv_keep = ("What does a stay cost?", "How many guests can stay?", "Will I have to sit through a sales pitch?", "What if I need to cancel?")
     # While the special runs both ad pages carry it (Clark, Dec 20 2026), the same way the Discovery Villas page does:
     # each piece sits beside its regular twin and the script at the foot swaps them at midnight on January 1st.
@@ -902,7 +902,8 @@ def build_main(plans, listings):
 
     def dv_landing(path, key, uid):
         """A Discovery Villas ad landing page: no site menu, the request form on the first screen and again at the
-        foot. key is its entry in HS_FORMS (which HubSpot form it feeds and which ad conversion it reports)."""
+        foot. key is its entry in HS_FORMS (which HubSpot form it feeds and which ad conversion it reports). The form
+        is the full one, with the "Questions or notes" box, the same as on the Discovery Villas page (Clark, Dec 20 2026)."""
         flag = sp["flag"] if sp else ""
         add(path, "Discovery Villas | Stay at SunRiver Firelight 55+",
             ("Spend three days and two nights in a designer-furnished villa at SunRiver Firelight, a 55+ community near St. George, UT. End of Year Special: $149 when you book before December 31st 2026." if sp
@@ -969,10 +970,10 @@ def build_main(plans, listings):
             " has-deal" if sp else "", '<p class="dvn-tag" data-dv-sp>%s</p>' % sp["name"] if sp else "",
             either('<s>%(was)s</s> <b>%(price)s</b>' % sp if sp else "", "$399", cls="dvn-price"),
             '<p class="dvn-deadline" data-dv-sp>%s</p>' % sp["deadline"] if sp else "",
-            dvn_offer, PHONE_TEL, PHONE, lpv_sub, dv_book_form(key, uid=uid, short=True, flag=flag), dvn_fine,
+            dvn_offer, PHONE_TEL, PHONE, lpv_sub, dv_book_form(key, uid=uid, flag=flag), dvn_fine,
             dvn_grid, img("/assets/img/dv/pickleball.webp", "Four SunRiver members talking and laughing beside the pickleball courts", sizes="(max-width: 860px) 100vw, 480px"),
             dvn_near, lpv_faq,
-            img(FG("fl-trails"), "", sizes="100vw"), dv_summary(sp), dv_book_form(key, uid=uid + "b", short=True, flag=flag), lpv_swap),
+            img(FG("fl-trails"), "", sizes="100vw"), dv_summary(sp), dv_book_form(key, uid=uid + "b", flag=flag), lpv_swap),
             body_class="dv-yellow dvn-page overlay-page lpv-page", chrome=lp_chrome("Request your stay", "#stay"))
 
     dv_landing("/discovery-villas-meta", "villas-meta", "lpv")
