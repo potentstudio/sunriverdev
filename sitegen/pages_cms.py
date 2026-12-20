@@ -572,13 +572,12 @@ def build_listing(l, path=None, plans=(), listings=()):
     street, _, city = addr.partition(",")
     if l.get("noStreet"):   # no street address on file: the homesite number heads the page
         street, city = "Homesite %s" % home_no, addr
-    stats = [(num(l["beds"]), "Beds") if l.get("beds") else None, (num(l["baths"]), "Baths") if l.get("baths") else None,
+    stats = [(home_no, "Homesite") if home_no and not l.get("noStreet") else None,   # homesite number leads the stats row (Clark, Dec 20 2026)
+             (num(l["beds"]), "Beds") if l.get("beds") else None, (num(l["baths"]), "Baths") if l.get("baths") else None,
              (num(l["garageSpaces"]), "Car garage") if l.get("garageSpaces") else None,
              ("{:,}".format(l["squareFootage"]), "Sq. ft.") if l.get("squareFootage") else None]
     stats_html = "".join("<div><b>%s</b><span>%s</span></div>" % x for x in stats if x)
-    # the homesite number with the house icon sits beside the city; the line of crumbs under the stats is gone (Clark, Dec 20 2026)
-    city_no = ('<span class="home-no hm-no" title="Homesite %s">%s<span class="sr-only">Homesite </span>%s</span>' % (home_no, home_icon(), home_no)
-               if home_no and not l.get("noStreet") else "")
+    # the line of crumbs under the stats is gone (Clark, Dec 20 2026)
     crumbs = []
     if home_no:
         crumbs.append("Homesite %s" % home_no)
@@ -628,8 +627,8 @@ def build_listing(l, path=None, plans=(), listings=()):
     <div class="hm-info">
       <div class="hm-main">
         <div class="hm-head">
-          <div class="hm-addr"><h1>%s</h1><p class="hm-city">%s%s</p><p class="hm-price">%s</p></div>
-          <div class="hm-stats">%s</div>
+          <div class="hm-addr"><h1>%s</h1><p class="hm-city">%s</p><p class="hm-price">%s</p></div>
+          <div class="hm-stats%s">%s</div>
         </div>
         <p class="hm-desc">%s</p>
       </div>
@@ -648,7 +647,7 @@ def build_listing(l, path=None, plans=(), listings=()):
     </div>
     %s
   </div>
-</section>""" % (media, esc(street.strip()), esc(city.strip()), city_no, listing_price(l), stats_html, esc(story),
+</section>""" % (media, esc(street.strip()), esc(city.strip()), listing_price(l), " has-site" if stats and stats[0] else "", stats_html, esc(story),
          feat, breakdown, more_html, site_map, esc(addr).replace(" ", "+"), esc(addr),
          contact_row(founders)), body_class="sand-page")
 
