@@ -576,7 +576,10 @@ def build_listing(l, path=None, plans=(), listings=()):
              (num(l["beds"]), "Beds") if l.get("beds") else None, (num(l["baths"]), "Baths") if l.get("baths") else None,
              (num(l["garageSpaces"]), "Car garage") if l.get("garageSpaces") else None,
              ("{:,}".format(l["squareFootage"]), "Sq. ft.") if l.get("squareFootage") else None]
-    stats_html = "".join("<div><b>%s</b><span>%s</span></div>" % x for x in stats if x)
+    stats_html = "".join(
+        ('<div class="hm-site" title="Homesite %s"><b>%s</b><span>%s<span class="sr-only">Homesite</span></span></div>' % (x[0], x[0], home_icon())
+         if i == 0 and x[1] == "Homesite" else "<div><b>%s</b><span>%s</span></div>" % x)   # house icon in place of the word, faded (Clark, Dec 20 2026)
+        for i, x in enumerate(stats) if x)
     # the line of crumbs under the stats is gone (Clark, Dec 20 2026)
     crumbs = []
     if home_no:
