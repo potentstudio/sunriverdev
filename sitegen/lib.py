@@ -766,13 +766,16 @@ def dv_book_form(key="villas", uid="dv", short=False, flag=""):
     date; checkout, guests and notes ride along in the message. Checkout fills in from the arrival date (site.js).
     Checkout and guests are also sent as the HubSpot properties `checkout` and `guests` (Clark made them Dec 20 2026);
     `guests` only accepts 2 and 4 so far, so 1 and 3 stay in the message only (data-hs-only).
+    The Google form stores checkout, city and message; the Meta form stores the same things as checkout_day,
+    traveling_from and questions_or_notes (two sets of properties, both Clark's), so each value goes out under both
+    names and every form keeps the ones it lists.
     `uid` starts every field id, so a page can hold the form twice (on the page and in the popup).
     `short` leaves out the "Questions or notes" box (the ad landing page, where a shorter form matters more).
     `flag` tags the request for the sales agents while a special offer runs: it heads the message HubSpot receives and
     is added to the page name on the submission. The page removes it when the offer ends (data-dv-sp)."""
     flag_field = '<input type="hidden" name="offer" data-hs-flag data-dv-sp value="%s">' % html.escape(flag, quote=True) if flag else ""
     notes = "" if short else '<div><label for="%s-msg">Questions or notes</label><textarea id="%s-msg" name="message" placeholder="Flexible dates, accessibility needs, anything we should know"></textarea></div>' % (uid, uid)
-    return '''<form class="chat-form light dvb-form" %(hs)s novalidate aria-label="Request a Discovery Villas stay">
+    return '''<form class="chat-form light dvb-form" %(hs)s data-hs-message-also="questions_or_notes" novalidate aria-label="Request a Discovery Villas stay">
       <div class="row">
         <div><label for="%(u)s-first">First name</label><input id="%(u)s-first" name="firstname" type="text" autocomplete="given-name" required></div>
         <div><label for="%(u)s-last">Last name</label><input id="%(u)s-last" name="lastname" type="text" autocomplete="family-name" required></div>
@@ -783,11 +786,11 @@ def dv_book_form(key="villas", uid="dv", short=False, flag=""):
       </div>
       <div class="row">
         <div><label for="%(u)s-arrive">Arrival date</label><input id="%(u)s-arrive" name="date_of_requested_stay" type="date" data-hs-date required></div>
-        <div><label for="%(u)s-depart">Checkout</label><input id="%(u)s-depart" name="checkout" type="date" data-hs-note="Checkout" data-hs-field="checkout" readonly tabindex="-1" aria-describedby="%(u)s-depart-note"><span class="dvb-hint" id="%(u)s-depart-note">Two nights after arrival</span></div>
+        <div><label for="%(u)s-depart">Checkout</label><input id="%(u)s-depart" name="checkout" type="date" data-hs-note="Checkout" data-hs-field="checkout,checkout_day" readonly tabindex="-1" aria-describedby="%(u)s-depart-note"><span class="dvb-hint" id="%(u)s-depart-note">Two nights after arrival</span></div>
       </div>
       <div class="row">
         <div><label for="%(u)s-guests">Guests</label><select id="%(u)s-guests" name="guests" data-hs-note="Guests" data-hs-field="guests" data-hs-only="2,4"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
-        <div><label for="%(u)s-from">Traveling from</label><input id="%(u)s-from" name="city" type="text" autocomplete="address-level2" placeholder="City, State"%(city_req)s></div>
+        <div><label for="%(u)s-from">Traveling from</label><input id="%(u)s-from" name="city" type="text" autocomplete="address-level2" placeholder="City, State" data-hs-also="traveling_from"%(city_req)s></div>
       </div>
       %(notes)s
       <p class="consent">By clicking "Request my stay", I authorize SunRiver to contact me about this request via the contact information I provide. I understand calls or texts may use automated technology. I can opt out at any time on the SunRiver website or by unsubscribing. This consent is not required to complete my request.</p>

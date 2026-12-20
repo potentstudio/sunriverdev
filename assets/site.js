@@ -261,6 +261,8 @@
   //   data-hs-note   not a HubSpot field: its label and value are added to the message instead
   //   data-hs-field  on a data-hs-note field: also send the value as this HubSpot property (dates as HubSpot wants them);
   //                  data-hs-only="2,4" limits that to the values the property accepts
+  //   data-hs-also   on a field: send its value under these other property names as well (comma separated);
+  //                  data-hs-message-also on the form does the same for the assembled message
   //   data-hs-flag   not a HubSpot field: a tag for the sales agents (a special offer). It heads the message and is
   //                  added to the page name sent with the submission
   //   fieldset[data-required]   at least one box in the group must be ticked
@@ -281,7 +283,7 @@
           if (own && (!only || only.split(',').indexOf(el.value) >= 0)) {
             var v = el.value;
             if (el.type === 'date') { var d = v.split('-'); v = String(Date.UTC(+d[0], +d[1] - 1, +d[2])); }
-            out.push({ name: own, value: v });
+            own.split(',').forEach(function (n) { out.push({ name: n, value: v }); });   // several names: the same value under each
           }
         }
         return;
@@ -297,11 +299,16 @@
       if (el.hasAttribute('data-hs-date')) { var p = value.split('-'); value = String(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
       if (el.name === 'message') { message = value; return; }
       out.push({ name: el.name, value: value });
+      // data-hs-also: the same value under other property names too (HubSpot forms that store it somewhere else)
+      (el.getAttribute('data-hs-also') || '').split(',').forEach(function (n) { if (n) out.push({ name: n, value: value }); });
     });
     Object.keys(multi).forEach(function (name) { out.push({ name: name, value: multi[name].join(';') }); });
     if (notes.length) message = (message ? message + '\n\n' : '') + notes.join('\n');
     if (flag) message = flag + (message ? '\n\n' + message : '');
-    if (message) out.push({ name: 'message', value: message });
+    if (message) {
+      out.push({ name: 'message', value: message });
+      (form.getAttribute('data-hs-message-also') || '').split(',').forEach(function (n) { if (n) out.push({ name: n, value: message }); });
+    }
     return out.map(function (f) { return { objectTypeId: '0-1', name: f.name, value: f.value }; });
   }
   // The same conversion signals the HubSpot embeds fired on the old site, plus a Google Analytics lead event.
