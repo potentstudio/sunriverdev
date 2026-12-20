@@ -259,6 +259,8 @@
   //   data-hs-bool   a single yes/no checkbox, sent as "true" or "false"
   //   data-hs-date   a date input, sent the way HubSpot stores dates (midnight UTC, in milliseconds)
   //   data-hs-note   not a HubSpot field: its label and value are added to the message instead
+  //   data-hs-field  on a data-hs-note field: also send the value as this HubSpot property (dates as HubSpot wants them);
+  //                  data-hs-only="2,4" limits that to the values the property accepts
   //   data-hs-flag   not a HubSpot field: a tag for the sales agents (a special offer). It heads the message and is
   //                  added to the page name sent with the submission
   //   fieldset[data-required]   at least one box in the group must be ticked
@@ -270,7 +272,20 @@
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name || el.disabled || el.name === 'company_website' || el.type === 'submit' || el.type === 'button') return;
       if (el.hasAttribute('data-hs-flag')) { flag = el.value; return; }
-      if (el.hasAttribute('data-hs-note')) { if (el.value) notes.push(el.getAttribute('data-hs-note') + ': ' + el.value); return; }
+      if (el.hasAttribute('data-hs-note')) {
+        if (el.value) {
+          notes.push(el.getAttribute('data-hs-note') + ': ' + el.value);
+          // data-hs-field: also send it as a HubSpot property of its own (forms without that property ignore it).
+          // data-hs-only lists the values that property accepts; any other value stays in the message only.
+          var own = el.getAttribute('data-hs-field'), only = el.getAttribute('data-hs-only');
+          if (own && (!only || only.split(',').indexOf(el.value) >= 0)) {
+            var v = el.value;
+            if (el.type === 'date') { var d = v.split('-'); v = String(Date.UTC(+d[0], +d[1] - 1, +d[2])); }
+            out.push({ name: own, value: v });
+          }
+        }
+        return;
+      }
       if (el.type === 'checkbox') {
         if (el.hasAttribute('data-hs-bool')) { out.push({ name: el.name, value: el.checked ? 'true' : 'false' }); return; }
         if (el.checked) (multi[el.name] = multi[el.name] || []).push(el.value);

@@ -758,6 +758,8 @@ def dv_book_form(key="villas", uid="dv", short=False, flag=""):
     """The Discovery Villas request-a-stay form, shared by the Discovery Villas page (on the page and in its popup) and the Meta ad landing page.
     `key` picks the HubSpot form it feeds (a key of HS_FORMS). HubSpot gets name, email, mobile phone and the arrival
     date; checkout, guests and notes ride along in the message. Checkout fills in from the arrival date (site.js).
+    Checkout and guests are also sent as the HubSpot properties `checkout` and `guests` (Clark made them Dec 20 2026);
+    `guests` only accepts 2 and 4 so far, so 1 and 3 stay in the message only (data-hs-only).
     `uid` starts every field id, so a page can hold the form twice (on the page and in the popup).
     `short` leaves out the "Questions or notes" box (the ad landing page, where a shorter form matters more).
     `flag` tags the request for the sales agents while a special offer runs: it heads the message HubSpot receives and
@@ -775,10 +777,10 @@ def dv_book_form(key="villas", uid="dv", short=False, flag=""):
       </div>
       <div class="row">
         <div><label for="%(u)s-arrive">Arrival date</label><input id="%(u)s-arrive" name="date_of_requested_stay" type="date" data-hs-date required></div>
-        <div><label for="%(u)s-depart">Checkout</label><input id="%(u)s-depart" name="checkout" type="date" data-hs-note="Checkout" readonly tabindex="-1" aria-describedby="%(u)s-depart-note"><span class="dvb-hint" id="%(u)s-depart-note">Two nights after arrival</span></div>
+        <div><label for="%(u)s-depart">Checkout</label><input id="%(u)s-depart" name="checkout" type="date" data-hs-note="Checkout" data-hs-field="checkout" readonly tabindex="-1" aria-describedby="%(u)s-depart-note"><span class="dvb-hint" id="%(u)s-depart-note">Two nights after arrival</span></div>
       </div>
       <div class="row">
-        <div><label for="%(u)s-guests">Guests</label><select id="%(u)s-guests" name="guests" data-hs-note="Guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        <div><label for="%(u)s-guests">Guests</label><select id="%(u)s-guests" name="guests" data-hs-note="Guests" data-hs-field="guests" data-hs-only="2,4"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
         <div><label for="%(u)s-from">Traveling from</label><input id="%(u)s-from" name="city" type="text" autocomplete="address-level2" placeholder="City, State"></div>
       </div>
       %(notes)s
