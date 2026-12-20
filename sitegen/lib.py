@@ -54,6 +54,12 @@ HS_ADS = {
     # the Google Ads account before ads point at the page: it may want a conversion of its own.]
     "villas-google": ' data-ads-conv="AW-988674249/0ZvlCPfP--wcEMnxt9cD"',
 }
+# Fields a HubSpot form marks required beyond what the website form requires anyway. HubSpot rejects a submission
+# that lacks one, so the website has to require it too. "Google Discovery Villas" requires City (checked Dec 20 2026
+# against the published form: https://forms-na2.hsforms.com/embed/v4/render-definition/ssr/<portal>/<form id>).
+HS_REQUIRED = {
+    "villas-google": ("city",),
+}
 # Interest options: the label shown, and the exact option value stored on the HubSpot contact property
 HS_INTERESTS = [
     ("Speak With A SunRiver Agent", "Speak With A SunRiver Agent"),
@@ -781,14 +787,15 @@ def dv_book_form(key="villas", uid="dv", short=False, flag=""):
       </div>
       <div class="row">
         <div><label for="%(u)s-guests">Guests</label><select id="%(u)s-guests" name="guests" data-hs-note="Guests" data-hs-field="guests" data-hs-only="2,4"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
-        <div><label for="%(u)s-from">Traveling from</label><input id="%(u)s-from" name="city" type="text" autocomplete="address-level2" placeholder="City, State"></div>
+        <div><label for="%(u)s-from">Traveling from</label><input id="%(u)s-from" name="city" type="text" autocomplete="address-level2" placeholder="City, State"%(city_req)s></div>
       </div>
       %(notes)s
       <p class="consent">By clicking "Request my stay", I authorize SunRiver to contact me about this request via the contact information I provide. I understand calls or texts may use automated technology. I can opt out at any time on the SunRiver website or by unsubscribing. This consent is not required to complete my request.</p>
       %(pot)s%(flag)s
       <button class="btn" type="submit">Request my stay</button>
       <p class="form-note" role="status" hidden style="color:var(--sunriver-blue)"></p>
-    </form>''' % {"u": uid, "hs": hs_attrs(key), "pot": HONEYPOT, "notes": notes, "flag": flag_field}
+    </form>''' % {"u": uid, "hs": hs_attrs(key), "pot": HONEYPOT, "notes": notes, "flag": flag_field,
+                  "city_req": " required" if "city" in HS_REQUIRED.get(key, ()) else ""}
 
 
 def full_hero(title, sub="", eyebrow="", src=None, alt="", cta=None, pos="50% 40%", extra="", tag="h1", cls=""):
