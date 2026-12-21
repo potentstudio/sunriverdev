@@ -219,3 +219,16 @@ separate from the website build (Vercel ignores it). Its address is https://sunr
   to deploy Studios (an Editor token cannot).
 - The document types grouped under "Not used by the website" were made for the earlier Next.js prototype. The site
   does not read them.
+
+## Files for AI assistants (llms.txt, homes.json)
+
+`sitegen/agents.py` writes three files on every build, from the same data as the pages:
+
+- `/llms.txt`: a plain-text guide for AI assistants: the homes available now with prices, the floor plans, and each main
+  page with its own search description. Sold homes and hidden pages (`seo.NOINDEX`) are left out.
+- `/homes.json`: the same homes and floor plans as data.
+- `/.well-known/openapi.json`: describes `/homes.json` so an agent can find it. Read-only; enquiries still go through
+  the contact form.
+
+Nothing in them is written by hand. To change a page's line, change that page's description; to add a page, add its
+path to `GROUPS` in `sitegen/agents.py`.

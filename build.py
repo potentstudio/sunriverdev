@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from sitegen import figma_assets, lib, seo  # noqa: E402
+from sitegen import agents, figma_assets, lib, seo  # noqa: E402
 from sitegen.data import ON_NETLIFY, get_all  # noqa: E402
 from sitegen.pages_cms import build_blog, build_design, build_dv_v2, build_floor_plans, build_homes, build_firelight, build_live_in, build_live_on, build_live_out  # noqa: E402
 from sitegen.pages_main import build_main  # noqa: E402
@@ -146,6 +146,7 @@ def main():
     sitemap, robots = seo.apply(lib.PAGES, posts, DIST)
     (DIST / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
+    agents.write(DIST, lib.PAGES, plans, listings)  # llms.txt, homes.json and its description, for AI assistants
 
     for path, doc in lib.PAGES.items():
         for local, remote in fallback.items():
