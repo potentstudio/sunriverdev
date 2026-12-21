@@ -29,7 +29,7 @@ def build_home(plans):
 </a>''' % (p["slug"], simg(plan_image(p), "%s exterior rendering at SunRiver Firelight" % p["name"], 916, sizes="458px") if plan_image(p) else "",
            p["squareFootage"], esc(p["name"])) for p in plans)
 
-    steps = [("Visit SunRiver Firelight", "Walk the models. See the landscape. Meet people who live here."),
+    steps = [("Visit SunRiver Firelight", "Walk the five model homes. See the landscape. Meet people who live here."),
              ("Find your home", "A lot to build on, or a home that's ready now."),
              ("Become a Member", "Keys, a tour, and an invitation to your first event.")]
     steps_html = "".join('<li><span class="st-num">%d</span><div><h3>%s</h3><p>%s</p></div></li>' % (i + 1, t, d) for i, (t, d) in enumerate(steps))

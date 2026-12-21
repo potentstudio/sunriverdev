@@ -245,6 +245,9 @@ def build_plan(p, i, plans):
     seo.home_schema("/floor-plans/%s" % p["slug"], "%s floor plan at SunRiver Firelight" % p["name"], "plan", beds=p.get("bedrooms"), baths=p.get("bathrooms"),
                     sqft=p.get("squareFootage"), price=int(base.group(1).replace(",", "")) if base else None,
                     plan_image=S(diagram["asset"], 1600) if diagram.get("asset") else None)
+    # A plan that is open as a model home says so, and points to the map of the model homes on the Contact page
+    model_note = ('<p class="pd-model"><strong>Model home</strong><span>Walk the %s in person. <a href="/contact-us#visit">See where to find it</a></span></p>' % name
+                  if p.get("badge") == "Model Home" else "")
     add("/floor-plans/%s" % p["slug"], "%s Floor Plan" % p["name"],
         "The %s at SunRiver Firelight: %s sq ft, %s, %s." % (p["name"], sqft, p.get("specLine", ""), p.get("priceRange", "")), "life", '''
 <section class="hd pd">
@@ -260,6 +263,7 @@ def build_plan(p, i, plans):
         <p class="pd-story">%s</p>
         %s
         %s
+        %s
         <div class="hd-actions"><a class="hd-btn solid" href="/contact-us">Schedule a Tour</a><a class="hd-btn hd-info" href="/contact-us#team">Request Info</a><a class="hd-btn hd-call" href="tel:+14356881000">Call Us</a></div>
       </div>
     </div>
@@ -272,7 +276,7 @@ def build_plan(p, i, plans):
     %s
   </div>
 </section>''' % (p["squareFootage"], name, main, plan_thumbs(p, refs, alt), esc(p.get("priceRange", "")), sqft, esc(story),
-                 plan_chips(p), features, drawing, tour, "".join(plan_link_card(q) for q in others), contact_row()), body_class="sand-page")
+                 plan_chips(p), features, model_note, drawing, tour, "".join(plan_link_card(q) for q in others), contact_row()), body_class="sand-page")
 
 
 # ================================================================== HOMES FOR SALE
@@ -1077,7 +1081,7 @@ def build_live_on(posts):
     cal = {"recurring": d["recurring"], "events": [e for e in d["events"] if e.get("date")]}
     cal_json = json.dumps(cal, separators=(",", ":")).replace("</", "<\\/")
     built = [("5 model homes", "lon-models", "Model homes at SunRiver Firelight"), ("22 miles of trails", "lon-trails", "SunRiver members riding the trails"),
-             ("1st pickleball courts", "lon-courts", "SunRiver members at the first pickleball courts"), ("Sales office", "lon-sales", "The SunRiver Firelight sales office")]
+             ("1st pickleball courts", "lon-courts", "SunRiver members at the first pickleball courts"), ("Sales Center", "lon-sales", "The SunRiver Firelight Sales Center")]
     tiles_b = ['<div class="lon-built-tile lon-b%d">%s<span>%s</span></div>' % (i + 1, img(FG(f), alt), t) for i, (t, f, alt) in enumerate(built)]
     built_html = '<div class="lon-built-row">%s</div><div class="lon-built-row">%s</div>' % ("".join(tiles_b[:2]), "".join(tiles_b[2:]))
     slides = [("The 4,000 sq ft pool", "lon-pool", "Rendering of the future 4,000 square foot pool at the Clubhouse"),

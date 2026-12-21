@@ -232,3 +232,15 @@ separate from the website build (Vercel ignores it). Its address is https://sunr
 
 Nothing in them is written by hand. To change a page's line, change that page's description; to add a page, add its
 path to `GROUPS` in `sitegen/agents.py`.
+
+## Model homes, Sales Center and Design Center ("When you visit", Contact Us)
+
+`lib.visit_map()` builds the section at `/contact-us#visit`: the five model homes, the Sales Center and the Design
+Center, with the sales team's printed Model Home Map redrawn as a live drawing. Each model home on the drawing links to
+its floor plan and the Design Center to `/design`. On phones the drawing is shown closer in so the names stay readable.
+
+- The drawing is `sitegen/model_map.svg`. It was built from the print PDF's own shapes by `tools/model_map.py`
+  (`pdftocairo -svg map.pdf map.svg`, then `python3 tools/model_map.py map.svg base.svg sitegen/model_map.svg`).
+  A new print map means running that again; the lot names and positions are in `MODELS` at the foot of the tool.
+- `lib.MODEL_HOMES` is the list of names under "Five model homes".
+- A floor plan whose Sanity badge is "Model Home" shows a "Model home" note on its own page, linking to the map.

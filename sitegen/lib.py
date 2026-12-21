@@ -611,7 +611,7 @@ def footer():
   %s
   <div class="wrap">
     <div class="footer-grid">
-      <div class="footer-brand">%s<p><a href="https://maps.app.goo.gl/hs8Xb41QEheGRwBE9" target="_blank" rel="noopener" aria-label="182 Cottonwood Dr, Toquerville, UT 84774: open in Google Maps">182 Cottonwood Dr<br>Toquerville, UT 84774</a></p><p><a href="%s">Sales Office: %s</a></p>%s</div>
+      <div class="footer-brand">%s<p><a href="https://maps.app.goo.gl/hs8Xb41QEheGRwBE9" target="_blank" rel="noopener" aria-label="182 Cottonwood Dr, Toquerville, UT 84774: open in Google Maps">182 Cottonwood Dr<br>Toquerville, UT 84774</a></p><p><a href="%s">Sales Center: %s</a></p>%s</div>
       %s
     </div>
   </div>
@@ -626,6 +626,38 @@ FONTS = '''<style>
 
 
 POP_TILES = ["pickleball", "clubhouse", "cycling", "homes", "at-home", "pool", "hiking", "yoga"]
+
+
+MODEL_HOMES = [("hamlet", "Hamlet"), ("tara", "Tara"), ("evergreen", "Evergreen"), ("elmwood", "Elmwood"), ("astoria", "Astoria")]  # south to north, as you walk from the Sales Center
+DIRECTIONS = "https://maps.app.goo.gl/8CTnfVZXjMTns7vCA"
+
+
+def visit_map():
+    """What you will see when you visit: the five model homes, the Sales Center and the Design Center, with the sales
+    team's printed Model Home Map redrawn as a live drawing (sitegen/model_map.svg, built by tools/model_map.py).
+    Each model home links to its floor plan and the Design Center to its page.
+    Hours (Clark, Dec 21 2026): Sales Center Mon to Fri 9 to 5, Sat 10 to 5, Sun 11 to 5; Design Center Mon to Fri 9 to 5."""
+    svg = (Path(__file__).parent / "model_map.svg").read_text(encoding="utf-8")
+    plans = "".join('<a href="/floor-plans/%s">%s</a>' % (s, n) for s, n in MODEL_HOMES)
+    return '''
+<section class="section vm" id="visit">
+  <div class="wrap">
+    <div class="vm-card">
+      <div class="vm-text">
+        <p class="eyebrow">When you visit</p>
+        <h2>Five model homes, the Sales Center and the Design Center.</h2>
+        <p class="vm-lede">The model homes line Cottonwood Dr, with the Sales Center at the end of the row and the Design Center across the street.</p>
+        <ul class="vm-list">
+          <li><span class="vm-key is-sales" aria-hidden="true"></span><div><h3>Sales Center</h3><p>Stop by or call <a href="%s">%s</a> to set up a tour of the model homes.</p><p class="vm-hours"><span>Mon to Fri 9am to 5pm</span><span>Sat 10am to 5pm</span><span>Sun 11am to 5pm</span></p></div></li>
+          <li><span class="vm-key is-model" aria-hidden="true"></span><div><h3>Five model homes</h3><p>Walk each one, then see its floor plan:</p><p class="vm-plans">%s</p></div></li>
+          <li><span class="vm-key is-design" aria-hidden="true"></span><div><h3>Design Center</h3><p>Choose finishes with a designer beside you and see full-size samples. <a href="/design">See the Design Center</a></p><p class="vm-hours">Mon to Fri 9am to 5pm</p></div></li>
+        </ul>
+        <a class="btn" href="%s" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="vm-map">%s</div>
+    </div>
+  </div>
+</section>''' % (PHONE_TEL, PHONE, plans, DIRECTIONS, svg)
 
 
 def signup_card():
@@ -753,7 +785,7 @@ def lp_chrome(cta, target):
     foot = '''<footer class="lpv-foot"><div class="wrap">
   <span class="lpv-logo" role="img" aria-label="SunRiver Communities">%s</span>
   <p>SunRiver Firelight<br>182 Cottonwood Dr, Toquerville, UT 84774</p>
-  <p><a href="%s">Sales Office: %s</a></p>
+  <p><a href="%s">Sales Center: %s</a></p>
   <p class="lpv-foot-small"><a href="/privacy-policy">Privacy Policy</a></p>
 </div></footer>
 <div class="lpv-sticky" hidden><a class="btn" href="%s">%s</a><a class="lpv-sticky-call" href="%s" aria-label="Call %s">Call</a></div>''' % (LOGO_SVG, PHONE_TEL, PHONE, target, cta, PHONE_TEL, PHONE)

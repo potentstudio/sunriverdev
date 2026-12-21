@@ -63,7 +63,7 @@ def llms_txt(pages, plans, listings):
     public = {p: doc for p, doc in pages.items() if p not in seo.NOINDEX and p != "/404"}
     a = seo.ADDRESS
     out = ["# %s" % lib.SITE_NAME, "", "> %s" % _meta(public["/"])[1], "",
-           "Sales Office: %s, %s, %s, %s %s. To ask a question or schedule a visit, call or use %s."
+           "Sales Center: %s, %s, %s, %s %s. To ask a question or schedule a visit, call or use %s."
            % (lib.PHONE, a["streetAddress"], a["addressLocality"], a["addressRegion"], a["postalCode"], _url("/contact-us")), ""]
 
     homes = _available(listings)
@@ -122,7 +122,7 @@ def openapi():
     home = {"type": "object", "properties": {
         "community": text, "homesite": {"type": ["integer", "null"], "description": "Homesite (lot) number"}, "floorPlan": text,
         "address": text, "status": {"type": "string", "description": "For example Move in Ready, Under Construction, Under Contract"},
-        "price": {"type": ["integer", "null"], "description": "Total price in US dollars; null means ask the Sales Office"},
+        "price": {"type": ["integer", "null"], "description": "Total price in US dollars; null means ask the Sales Center"},
         "currency": {"type": "string"}, "squareFeet": num, "bedrooms": num, "bathrooms": num, "garageSpaces": num,
         "url": {"type": "string", "format": "uri"}, "photo": text}}
     plan = {"type": "object", "properties": {"name": {"type": "string"}, "squareFeet": num, "bedrooms": num, "bathrooms": num,
@@ -130,12 +130,12 @@ def openapi():
     return {"openapi": "3.1.0",
             "info": {"title": "%s homes for sale" % lib.SITE_NAME, "version": "1.0.0",
                      "description": "Read-only list of the homes for sale and floor plans shown on %s. To ask about a home or schedule "
-                                    "a visit, use the form at %s or call the Sales Office at %s."
+                                    "a visit, use the form at %s or call the Sales Center at %s."
                                     % (_url("/homes-for-sale"), _url("/contact-us"), lib.PHONE)},
             "servers": [{"url": seo.SITE_URL}],
             "paths": {"/homes.json": {"get": {
                 "operationId": "listHomes", "summary": "Homes for sale and floor plans",
-                "responses": {"200": {"description": "Homes available now, floor plans and Sales Office contact details",
+                "responses": {"200": {"description": "Homes available now, floor plans and Sales Center contact details",
                                       "content": {"application/json": {"schema": {"type": "object", "properties": {
                                           "name": {"type": "string"}, "url": {"type": "string", "format": "uri"},
                                           "homesForSaleUrl": {"type": "string", "format": "uri"}, "inventoryDate": text,
