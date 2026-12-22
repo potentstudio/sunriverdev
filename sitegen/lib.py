@@ -821,7 +821,7 @@ def dv_book_form(key="villas", uid="dv", short=False, flag=""):
         <div><label for="%(u)s-depart">Checkout</label><input id="%(u)s-depart" name="checkout" type="date" data-hs-note="Checkout" data-hs-field="checkout,checkout_day" readonly tabindex="-1" aria-describedby="%(u)s-depart-note"><span class="dvb-hint" id="%(u)s-depart-note">Two nights after arrival</span></div>
       </div>
       <div class="row">
-        <div><label for="%(u)s-guests">Guests</label><select id="%(u)s-guests" name="guests" data-hs-note="Guests" data-hs-field="guests" data-hs-only="2,4"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        <div><label for="%(u)s-guests">Guests</label><select id="%(u)s-guests" name="guests" data-hs-note="Guests" data-hs-field="guests" data-hs-only="2,4" aria-describedby="%(u)s-guests-note"><option>1</option><option selected>2</option><option>3</option><option>4</option></select><span class="dvb-hint" id="%(u)s-guests-note">One guest 55 or older.<br>All guests 18 or older.</span></div>
         <div><label for="%(u)s-from">Traveling from</label><input id="%(u)s-from" name="city" type="text" autocomplete="address-level2" placeholder="City, State" data-hs-also="traveling_from"%(city_req)s></div>
       </div>
       %(notes)s

@@ -101,6 +101,11 @@ Note: the Netlify-only files (`netlify.toml`, `dist/_redirects`) are ignored by 
 - **Old blog addresses**: the 220 or so redirects near the top of the blog rules in `vercel.json` map old Squarespace post
   URLs to the same post's new address. They must stay above the catch-all `/bucketlist-living/:path*` rule.
 
+## Discovery Villas: who can stay
+At least one guest must be 55 or older and all guests must be 18 or older (Clark, Dec 22 2026). The sentence is
+`DV_AGES` in `sitegen/pages_main.py`; it fills the "Who can stay?" question and the fine print under each form, and a
+short version sits under the Guests field in `dv_book_form()` (`sitegen/lib.py`). Change the rule in both places.
+
 ## Discovery Villas special offer
 
 `DV_SPECIAL` in `sitegen/lib.py` holds the End of Year Special (Dec 2026): $149 instead of $399 for stays

@@ -734,11 +734,15 @@ def build_main(plans, listings):
     # Questions and answers are Clark's (Nov 29 2026). The drive times are the ones the rest of the site uses, which he
     # confirmed (groceries about 5 min, St. George 24, Zion 31), and the $399 rate is for two guests ("dual occupancy").
     # The booking link opens the popup on this page.
+    # Who can stay (Clark, Dec 22 2026): one guest must be 55 or older and nobody under 18 can stay. It is said in
+    # three places on each page: this question, the line under the Guests field (lib.dv_book_form) and the fine print.
+    DV_AGES = "At least one guest must be 55 or older, and all guests must be 18 or older."
     dvn_faqs = [("Does the home come fully furnished?", "Yes. Every Discovery Villa is fully furnished, and the kitchen is stocked with everything you need to cook. Just bring your personal belongings and a spirit of adventure."),
                 ("Which floor plan is the Discovery Villa?", 'Every Discovery Villa is our Hamlet floor plan, so your stay doubles as a test drive of a home you can buy. <a href="/floor-plans/hamlet">See the Hamlet floor plan</a>.'),
                 ("Can I use the garage?", "Yes. The one-car garage is yours during your stay. The two-car garage is reserved for SunRiver Firelight use."),
                 ("How far are groceries and restaurants?", "Davis Food and Drug is about 5 minutes away for groceries. Hurricane has plenty of restaurants about 12 minutes out, and St. George has even more just 24 minutes away."),
                 ("What does a stay cost?", "$399 covers your full stay for two guests, tax included: three days and two nights in a furnished SunRiver Firelight home."),
+                ("Who can stay?", DV_AGES),
                 ("How many guests can stay?", "Up to four guests. The $399 rate is based on two guests."),
                 ("Are pets allowed?", "No. The Discovery Villas are not pet friendly."),
                 ("When are check-in and check-out?", "Check-in is 3 p.m. Check-out is 11 a.m."),
@@ -768,8 +772,8 @@ def build_main(plans, listings):
         "How many guests can stay?": "Up to four guests. The $149 End of Year Special rate is based on two guests.",
     } if sp else {}
     dvn_faq = "".join(faq(q, either(dvn_special_answers[q], a) if q in dvn_special_answers else "<p>%s</p>" % a) for q, a in dvn_faqs)
-    DVN_FINE_REGULAR = "Introductory rate of $399 includes state and local taxes for dual occupancy. No pets allowed."
-    dvn_fine = either("%(name)s rate of %(price)s includes state and local taxes for dual occupancy. %(deadline)s. No pets allowed." % sp if sp else "",
+    DVN_FINE_REGULAR = "Introductory rate of $399 includes state and local taxes for dual occupancy. " + DV_AGES + " No pets allowed."
+    dvn_fine = either("%(name)s rate of %(price)s includes state and local taxes for dual occupancy. %(deadline)s. " % sp + DV_AGES + " No pets allowed." if sp else "",
                       DVN_FINE_REGULAR, cls="dvn-fine")
 
     def dv_summary(deal):
@@ -886,7 +890,7 @@ def build_main(plans, listings):
     # the phone number), the form on the first screen and again at the bottom, and a short run of sections between:
     # the villa photos, the guest quote, the drive times and four of the questions. It feeds its own HubSpot form
     # ("villas-meta") and stays out of search (seo.NOINDEX).
-    lpv_keep = ("What does a stay cost?", "How many guests can stay?", "Will I have to sit through a sales pitch?", "What if I need to cancel?")
+    lpv_keep = ("What does a stay cost?", "Who can stay?", "How many guests can stay?", "Will I have to sit through a sales pitch?", "What if I need to cancel?")
     # While the special runs both ad pages carry it (Clark, Dec 20 2026), the same way the Discovery Villas page does:
     # each piece sits beside its regular twin and the script at the foot swaps them at midnight on January 1st.
     lpv_faq = "".join(faq(q, either(dvn_special_answers[q], a) if q in dvn_special_answers else "<p>%s</p>" % a) for q, a in dvn_faqs if q in lpv_keep)
