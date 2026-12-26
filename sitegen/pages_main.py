@@ -553,8 +553,7 @@ def build_main(plans, listings):
     team = [("Dalan Madsen", "Broker / Sales Manager", "dalan@sunriver.com", "(435) 229-5023", V("dalan.0fx0mplw8vyem.jpg")),
             ("Andrea Nicely", "REALTOR&reg;", "andrea@sunriver.com", "(435) 668-8212", V("andrea.36c3xzauk54-3.jpg")),
             ("Marlo Rossner", "REALTOR&reg;", "leimomir@hotmail.com", "(435) 669-2667", V("marlo.2iuy1abjtkppc.jpg")),
-            ("Paul Warburton", "REALTOR&reg;", "paulw@sunriver.com", "(435) 669-5939", V("paul.2wxmecg-jx8o7.jpg")),
-            ("Margaret Anderson", "REALTOR&reg;", "margaret@sunriver.com", "(435) 668-0905", V("margaret.2hiia2zwqqlxn.jpg"))]
+            ("Paul Warburton", "REALTOR&reg;", "paulw@sunriver.com", "(435) 669-5939", V("paul.2wxmecg-jx8o7.jpg"))]
     tel = lambda t: "tel:+1" + "".join(ch for ch in t if ch.isdigit())
     team_html = "".join('<div class="person">%s<p class="role">%s</p><h3>%s</h3><p><a href="mailto:%s">%s</a><br>M: <a href="%s">%s</a></p></div>' % (
         photo(p, "Portrait of %s" % n, ""), r, n, e, e, tel(t), t) for n, r, e, t, p in team)
