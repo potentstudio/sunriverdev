@@ -1227,8 +1227,6 @@ def build_main(plans, listings):
          '<p>Yes. The warranty stays with the home for the rest of each warranty term. Give the buyer your warranty booklet and Certificate of Warranty Coverage before the sale closes. The new owner can register the certificate in their name at <a href="https://www.2-10.com/SHRForm" target="_blank" rel="noopener">2-10.com/SHRForm</a>.</p>'),
         ("I lost my Certificate of Warranty Coverage. What do I do?",
          '<p>Contact 2-10 Home Buyers Warranty, your warranty administrator, at <a href="tel:+18554292109">(855) 429-2109</a> or <a href="mailto:warrantyadministration@2-10.com">warrantyadministration@2-10.com</a>.</p>'),
-        ("How do I register my heating and cooling equipment?",
-         '<p>Registering it online extends the manufacturer warranty from 5 years to 10, and it is the one item with a deadline.</p>' + pending("The steps, the website and the deadline for registering the equipment.")),
     ]
     add("/customer-care", "Warranty", "Warranty and Customer Care for SunRiver Firelight homeowners: set up your 2-10 account, find who to contact for what, and open your warranty booklet and maintenance manual.", "page-overlay", '''
 <section class="mg-hero wr-hero">
@@ -1251,7 +1249,7 @@ def build_main(plans, listings):
 </section>
 <section class="wr-first" id="account">
   <div class="wrap">
-    <div class="wr-head"><p class="mg-eyebrow">Start here</p><h2>Three things to do in your first month</h2></div>
+    <div class="wr-head"><p class="mg-eyebrow">Start here</p><h2>Two things to do in your first month</h2></div>
     <article class="wr-account">
       <div class="wr-account-intro">
         <span class="wr-num">1</span>
@@ -1264,8 +1262,7 @@ def build_main(plans, listings):
       ''' + pending("What 2-10 asks for after the account is created to connect it to the home (for example an address or a number from the Certificate of Warranty Coverage).") + '''
     </article>
     <div class="wr-first-grid">
-      <article class="wr-todo"><span class="wr-num">2</span><h3>Register your heating and cooling equipment online</h3><p>It extends the manufacturer warranty from 5 years to 10, and it is the one item with a deadline.</p>''' + pending("Where to register, what the homeowner needs on hand, and the deadline.") + '''</article>
-      <article class="wr-todo"><span class="wr-num">3</span><h3>Put your Customer Care Guide on the fridge</h3><p>One page, who to contact for what, emergency numbers included. Everything on it is also on this page, so you can find it from your phone.</p>''' + pending("A link to the finished one-page guide, once it is final, so it can be printed again.") + '''</article>
+      <article class="wr-todo"><span class="wr-num">2</span><h3>Put your Customer Care Guide on the fridge</h3><p>One page, who to contact for what, emergency numbers included. Everything on it is also on this page, so you can find it from your phone.</p>''' + pending("A link to the finished one-page guide, once it is final, so it can be printed again.") + '''</article>
     </div>
   </div>
 </section>

@@ -139,6 +139,8 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
   `[PENDING]` on the page. The footer's Solutions column lists "Customer Care" as plain text, not a link. To launch: fill
   the pending items in, change `("Customer Care", None)` to `("Customer Care", "/customer-care")` in `FOOTER_COLS`
   (`sitegen/lib.py`), and remove `/customer-care` from `NOINDEX` in `sitegen/seo.py`.
+- **Heating and cooling registration** was taken off the page (Clark, Dec 28 2026): the first-month step and its
+  FAQ question. The emergency number, maintenance tips and "no heating or cooling" emergency line stay.
 - **Address**: the page was first built at `/warranty` and moved to `/customer-care` on Dec 10 2026 (Clark). The old
   address redirects (in `vercel.json`), because a QR code was made for it.
 
