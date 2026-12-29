@@ -154,8 +154,16 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
   which redirects to the login page (a copied login address carries a one-time code and expires). Logos in
   `assets/img/buildertrend-logo.svg` and `assets/img/partners/` come from each provider's own site; the partner
   logos are drawn as flat gray marks by CSS (`.wr-logo`), so each file needs a transparent background.
-- **HOA**: the page says only that a separate company manages the HOA. Do not name a management company other than
-  the Whitestone contact already shown until the owner says to.
+- **Welcome letter (Dec 29 2026)**: the letter each new homeowner gets at closing is the first thing they read, and
+  its QR code opens this page, so the page follows the letter: the "Welcome home" header and its line, the same
+  three first-month steps in the same order and words (1 visit this page, 2 the 2-10 NewHome Care portal account,
+  3 register with the HOA), the same warranty paragraph ("1-year builder warranty covering workmanship and the
+  systems behind the walls"), and the same sign-off with both signatures. If the letter changes, change the page
+  with it. The 2-10 NewHome Care logo, the IAMHOA.com logo and the signatures in `assets/img/warranty/` come from
+  the letter file.
+- **HOA**: the letter names Intermountain Association Management (IAMHOA.com) as the community management company,
+  so the page does too (owner approved Dec 29 2026). The Whitestone phone and email were taken off; which phone and
+  email to show, and the direct registration link, are `[PENDING]`. The button goes to the IAMHOA.com home page.
 - **Address**: the page was first built at `/warranty` and moved to `/customer-care` on Dec 10 2026 (Clark). The old
   address redirects (in `vercel.json`), because a QR code was made for it.
 

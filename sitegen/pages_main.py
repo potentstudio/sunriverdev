@@ -1135,6 +1135,7 @@ def build_main(plans, listings):
     # 2-10.com/homeowner only led to a page of four portals to pick from.
     P210 = "https://myaccount.2-10.com/"
     PORTAL = "2-10 NewHome Care portal"  # the one name for it everywhere (team meeting, Dec 29 2026); 2-10 spells NewHome as one word (Clark)
+    IAM = "https://iamhoa.com/"  # the HOA's management company, as named in the welcome letter
     GAS = '<a class="wr-link wr-nowrap" href="tel:+18007671689">1-800-767-1689</a>'  # Enbridge Gas emergency line, from enbridgegas.com/utwyid/report-gas-emergency
     CARE = "customercare@sunriver.com"
     care_link = '<a href="mailto:%s">%s</a>' % (CARE, CARE)
@@ -1153,11 +1154,12 @@ def build_main(plans, listings):
         "fan": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600 5.600 18.400"/></svg>',
         "doc": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>',
         "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+        "check": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>',
         "flame": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 3.2 5 5 5 10a5 5 0 0 1-10 0c0-1.800.8-3.200 1.800-4.300.4 1.600 1.200 2.300 2.200 2.300 0-2.700-.4-5.300 1-8z"/></svg>',
         "home": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 4l8 7.500V20H4zM10 20v-6h4v6"/></svg>',
     }
     wr_steps = [
-        ("Open the 2-10 sign in page", "The yellow button in this box opens it in a new tab.",
+        ("Open the 2&#8209;10 sign in page", "The yellow button in this box opens it in a new tab.",
          '<div class="wr-screen"><span class="wr-url">myaccount.2-10.com</span></div>'),
         ("Choose Create Account", "You will find it under the sign in box.",
          '<div class="wr-screen"><span class="wr-s-note">Don\'t have an account yet?</span><span class="wr-s-btn wr-s-ghost">Create Account</span></div>'),
@@ -1174,7 +1176,7 @@ def build_main(plans, listings):
     who = [
         ("wrench", "wr-who-main", "Something needs to be fixed", "Not an emergency. This is the main channel for your home.",
          '<p>Submit it in your %s. Choose <strong>Service Requests</strong>, then <strong>New Request</strong>. Every request is tracked. Our Customer Care team reviews every request and responds within 72 hours.</p>'
-         '<p class="wr-who-foot"><a class="btn" href="%s" target="_blank" rel="noopener">Open the 2-10 portal</a><span>Portal trouble? Call NewHome Care at %s.</span></p>' % (PORTAL, P210, NHC)),
+         '<p class="wr-who-foot"><a class="btn" href="%s" target="_blank" rel="noopener">Open the 2-10 portal</a><span>Portal trouble? Call 2-10 NewHome Care at %s.</span></p>' % (PORTAL, P210, NHC)),
         ("mail", "", "You have a question", "Still getting comfortable, or not sure what the next step is?",
          '<p>Email %s. This is our Customer Care team inbox. Use it while you are getting comfortable in your home and for questions about how the home works. After your first year, keep using it for anything that comes up.</p>'
          '<p>If you email us a new repair item, we will ask you to enter it in the <a href="%s" target="_blank" rel="noopener">%s</a> so it is tracked and nothing gets lost.</p>' % (care_link, P210, PORTAL)),
@@ -1183,9 +1185,9 @@ def build_main(plans, listings):
          '<p>Please do not enter these in the %s. For a question about the status of an item, email %s. Anything you notice afterward is a new item and goes in the portal.</p>' % (PORTAL, care_link)),
         ("cone", "", "Construction near your home", "Noise, early starts, parking, trash, or a trade on your property.",
          '<p>Email %s and tell us what happened and when. This is not a warranty item, and you should not have to manage it. We will.</p>' % care_link),
-        ("home", "", "Your HOA", "A separate company manages the community, its landscaping and your HOA account.",
-         '<p>Call the Whitestone Community Management Office at <a href="tel:+14357736456">(435) 773-6456</a> or email <a href="mailto:admin@whitestoneut.com">admin@whitestoneut.com</a>.</p>'
-         + pending("A button here that opens the HOA portal directly.")),
+        ("home", "", "Your HOA", "Intermountain Association Management (IAMHOA.com) is your community management company.",
+         '<p>They manage the community, its landscaping and your HOA account. Start at <a href="%s" target="_blank" rel="noopener">IAMHOA.com</a>.</p>' % IAM
+         + pending("The phone number and email to show for the HOA. Until now this box showed the Whitestone Community Management Office, (435) 773-6456 and admin@whitestoneut.com.")),
     ]
     who_html = "".join('<article class="wr-who %s"><span class="wr-ico">%s</span><h3>%s</h3><p class="wr-who-sub">%s</p>%s</article>' % (c, ico[i], t, s, b) for i, c, t, s, b in who)
     cover = [
@@ -1208,13 +1210,13 @@ def build_main(plans, listings):
     tips_html = "".join("<li><strong>%s</strong> %s</li>" % t for t in tips)
     wr_faqs = [
         ("How do I set up my 2-10 account?",
-         '<p>Open the <a href="%s" target="_blank" rel="noopener">2-10 sign in page</a>, choose Create Account, and enter your email and a password. If you get stuck, call NewHome Care at %s.</p>' % (P210, NHC)),
+         '<p>Open the <a href="%s" target="_blank" rel="noopener">2-10 sign in page</a>, choose Create Account, and enter your email and a password. If you get stuck, call 2-10 NewHome Care at %s.</p>' % (P210, NHC)),
         ("How do I ask for a repair?",
          '<p>Sign in to your <a href="%s" target="_blank" rel="noopener">%s</a> and choose Service Requests, then New Request. Every request is tracked. Our Customer Care team reviews every request and responds within 72 hours.</p>' % (P210, PORTAL)),
         ("What counts as an emergency?",
          '<p>No water or hot water, total loss of power, no heating or cooling, or an active leak. In an emergency, use the <a href="#emergency">emergency numbers</a> on this page. If you smell natural gas, leave the house and call Enbridge Gas directly at %s. Afterward, please report it in your %s so there is a record of it.</p>' % (GAS, PORTAL)),
         ("How long does my warranty last?",
-         '<p>Your home has a one-year builder warranty. What it covers is summarized under <a href="#coverage">What your warranty covers</a>, and your <a href="%s" target="_blank" rel="noopener">2-10 warranty booklet</a> has the full terms.</p>' % BOOKLET),
+         '<p>Your home has a 1-year builder warranty. What it covers is summarized under <a href="#coverage">What your warranty covers</a>, and your <a href="%s" target="_blank" rel="noopener">2-10 warranty booklet</a> has the full terms.</p>' % BOOKLET),
         ("Is it ever too late to report something?",
          '<p>Nothing you report inside your first year is ever late. You can report anything at any time through our %s, and urgent items are handled when you report them. Your <a href="%s" target="_blank" rel="noopener">2-10 warranty booklet</a> asks that every item is reported before its warranty term ends, so if you notice something, put it in the portal.</p>' % (PORTAL, BOOKLET)),
         ("When will my repairs be done?",
@@ -1226,7 +1228,7 @@ def build_main(plans, listings):
         ("Who do I contact about construction noise, parking or trash near my home?",
          '<p>Email %s and tell us what happened and when. This is not a warranty item, and you should not have to manage it. We will.</p>' % care_link),
         ("Who handles community and landscape maintenance?",
-         '<p>Your HOA, which a separate company manages. Contact the Whitestone Community Management Office: <a href="tel:+14357736456">(435) 773-6456</a> or <a href="mailto:admin@whitestoneut.com">admin@whitestoneut.com</a>.</p>'),
+         '<p>Your HOA. Intermountain Association Management (<a href="%s" target="_blank" rel="noopener">IAMHOA.com</a>) is your community management company.</p>' % IAM),
         ("What maintenance am I responsible for?",
          '<p>You are responsible for proper maintenance of your home. Your 2-10 warranty booklet explains that the builder is not responsible for problems that come from skipping normal maintenance. The <a href="#documents">maintenance tips and manual</a> on this page are a good place to start.</p>'),
         ("Does the warranty transfer if I sell my home?",
@@ -1254,8 +1256,9 @@ def build_main(plans, listings):
 <section class="mg-hero wr-hero">
   ''' + img("/assets/img/warranty/hero.webp", "The roofline of a SunRiver Firelight home against a clear blue sky", "mg-hero-img", "eager", priority=True) + '''
   <div class="wrap mg-hero-inner">
-    <p class="mg-hero-eyebrow">SunRiver Firelight</p>
-    <h1>Warranty and Customer Care</h1>
+    <p class="mg-hero-eyebrow">SunRiver Firelight Customer Care</p>
+    <h1>Welcome home</h1>
+    <p class="mg-hero-sub">Your job is to get out and enjoy life. Ours is to stand behind your home.</p>
     <div class="mg-btns"><a class="btn" href="#account">Set up my 2-10 account</a><a class="btn mg-ghost-light" href="#contact">Who to contact</a></div>
   </div>
 </section>
@@ -1271,22 +1274,31 @@ def build_main(plans, listings):
 </section>
 <section class="wr-first" id="account">
   <div class="wrap">
-    <div class="wr-head"><p class="mg-eyebrow">Start here</p><h2>Three things to do in your first month</h2><p>There is no rush. Your first month is plenty of time.</p></div>
+    <div class="wr-head"><p class="mg-eyebrow">Start here</p><h2>Three things to do your first month</h2><p>There is no need to do these your first week. New accounts can take a little time to activate after closing.</p></div>
+    <article class="wr-todo wr-todo-done">
+      <div class="wr-step-top"><span class="wr-num">1</span><span class="wr-here">''' + ico["check"] + ''' Done. You are here.</span></div>
+      <h3>Visit the SunRiver Customer Care page</h3>
+      <p>Everything is in one place: emergency contacts, warranty details, manufacturer warranties, utilities and who to contact for what. Save this page on your phone so it is easy to find again.</p>
+    </article>
     <article class="wr-account">
       <div class="wr-account-intro">
-        <span class="wr-num">1</span>
+        <div class="wr-step-top"><span class="wr-num">2</span><img class="wr-step-logo" src="/assets/img/warranty/2-10-newhome-care.png" alt="2-10 NewHome Care" width="681" height="170" loading="lazy"></div>
         <h3>Create your 2&#8209;10 NewHome Care portal account</h3>
-        <p>You can report anything at any time through our ''' + PORTAL + '''. Our Customer Care team reviews every request and responds within 72 hours. Set up your account now and it is ready when you need it.</p>
+        <p>This is where every warranty or repair request goes. Our Customer Care team reviews every request and responds within 72 hours. Set up your account now and it is ready when you need it.</p>
         <div class="mg-btns"><a class="btn" href="''' + P210 + '''" target="_blank" rel="noopener">Create my 2-10 account</a></div>
-        <p class="wr-help"><strong>Stuck?</strong> Call NewHome Care at ''' + NHC + '''.</p>
+        <p class="wr-help"><strong>Stuck?</strong> Call 2-10 NewHome Care at ''' + NHC + '''.</p>
       </div>
       <ol class="wr-steps">''' + wr_steps_html + '''</ol>
       ''' + pending("What 2-10 asks for after the account is created to connect it to the home, and a step by step video from 2-10 if they have one. Skyler is checking both with 2-10.") + '''
     </article>
-    <div class="wr-first-grid">
-      <article class="wr-todo"><span class="wr-num">2</span><h3>Save this page</h3><p>The QR code on your welcome letter opens it. Who to contact, emergency numbers, your warranty and helpful links are all here, so keep it handy on your phone.</p></article>
-      <article class="wr-todo"><span class="wr-num">3</span><h3>Register with your HOA</h3><p>A separate company manages your HOA. Register with them so your HOA account is set up.</p>''' + pending("The link to the HOA portal and the steps to register.") + '''</article>
-    </div>
+    <article class="wr-todo">
+      <div class="wr-step-top"><span class="wr-num">3</span><img class="wr-step-logo wr-step-logo-wide" src="/assets/img/warranty/iamhoa.png" alt="IAMHOA.com" width="458" height="56" loading="lazy"></div>
+      <h3>Register with your HOA</h3>
+      <p>Intermountain Association Management (IAMHOA.com) is your community management company. Register with them so your HOA account is set up.</p>
+      <div class="mg-btns"><a class="btn" href="''' + IAM + '''" target="_blank" rel="noopener">Go to IAMHOA.com</a></div>
+      ''' + pending("The direct link to register for the SunRiver Firelight HOA, and the steps. For now the button opens the IAMHOA.com home page.") + '''
+    </article>
+    <p class="wr-first-note">Have a question along the way? Email <a href="mailto:''' + CARE + '''">''' + CARE + '''</a>.</p>
   </div>
 </section>
 <section class="wr-contact" id="contact">
@@ -1307,7 +1319,7 @@ def build_main(plans, listings):
 <section class="wr-coverage" id="coverage">
   <div class="wrap">
     <div class="wr-head"><p class="mg-eyebrow">Your warranty in plain terms</p><h2>What your warranty covers</h2>
-      <p>Your home has a one-year builder warranty. Here is what it covers. You can report anything at any time through our ''' + PORTAL + ''' during your warranty year.</p></div>
+      <p>Your home has a 1-year builder warranty covering workmanship and the systems behind the walls. You can report anything at any time during that year through our ''' + PORTAL + '''. Our Customer Care team reviews every request and responds within 72 hours.</p></div>
     <div class="wr-cover-grid">''' + cover_html + '''</div>
     <p class="wr-fine">This page is a summary. Your <a href="''' + BOOKLET + '''" target="_blank" rel="noopener">2-10 warranty booklet</a> has the full terms.</p>
   </div>
@@ -1341,7 +1353,7 @@ def build_main(plans, listings):
       </article>
     </div>
     <div class="wr-mfr" id="manufacturer">
-      <div class="wr-mfr-head"><h3>Manufacturer warranties</h3><p>Your one-year builder warranty comes from us. Many of the products in your home also carry their own warranty from the company that made them, and some run longer than a year.</p></div>
+      <div class="wr-mfr-head"><h3>Manufacturer warranties</h3><p>Your 1-year builder warranty comes from us. Many of the products in your home also carry their own warranty from the company that made them, and some run longer than a year.</p></div>
       <ul class="wr-mfr-grid">''' + mfr_html + '''</ul>
       ''' + pending("The warranty document for each product (Skyler is sending them), AWP's phone and website, and the sixth product from the meeting, which the notes recorded as Coldplay.") + '''
     </div>
@@ -1380,7 +1392,11 @@ def build_main(plans, listings):
     <h2>Now go enjoy it</h2>
     <p>Nobody acts their age here.</p>
     <div class="mg-btns"><a class="btn" href="mailto:''' + CARE + '''">Email Customer Care</a><a class="btn mg-ghost-light" href="''' + P210 + '''" target="_blank" rel="noopener">Open the 2-10 portal</a></div>
-    <p class="wr-team"><strong>Your SunRiver Firelight Customer Care Team</strong><span>Janeen Langford, Design Manager</span><span>Skyler Stephens, Construction Manager</span></p>
+    <p class="wr-team"><strong>Your SunRiver Firelight Customer Care Team</strong><span>''' + CARE + '''</span></p>
+    <div class="wr-sigs">
+      <p><img src="/assets/img/warranty/sig-janeen-langford.png" alt="" width="720" height="161" loading="lazy"><strong>Janeen Langford</strong><span>Design Manager</span></p>
+      <p><img src="/assets/img/warranty/sig-skyler-stephens.png" alt="" width="720" height="162" loading="lazy"><strong>Skyler Stephens</strong><span>Construction Manager</span></p>
+    </div>
   </div>
 </section>''', body_class="mg-page wr-page")
 
