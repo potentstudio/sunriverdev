@@ -1281,8 +1281,8 @@ def build_main(plans, listings):
       <p>Everything is in one place: emergency contacts, warranty details, manufacturer warranties, utilities and who to contact for what. Save this page on your phone so it is easy to find again.</p>
     </article>
     <article class="wr-account">
+      <div class="wr-step-top"><span class="wr-num">2</span><img class="wr-step-logo" src="/assets/img/warranty/2-10-newhome-care.png" alt="2-10 NewHome Care" width="681" height="170" loading="lazy"></div>
       <div class="wr-account-intro">
-        <div class="wr-step-top"><span class="wr-num">2</span><img class="wr-step-logo" src="/assets/img/warranty/2-10-newhome-care.png" alt="2-10 NewHome Care" width="681" height="170" loading="lazy"></div>
         <h3>Create your 2&#8209;10 NewHome Care portal account</h3>
         <p>This is where every warranty or repair request goes. Our Customer Care team reviews every request and responds within 72 hours. Set up your account now and it is ready when you need it.</p>
         <div class="mg-btns"><a class="btn" href="''' + P210 + '''" target="_blank" rel="noopener">Create my 2-10 account</a></div>
