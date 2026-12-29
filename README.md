@@ -128,11 +128,12 @@ pages (photo card, the line above the form, two FAQ answers, fine print, the boo
 The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (styles: `.wr-*` in `assets/styles.css`).
 
 - **Sources**: the SunRiver Firelight welcome letter and Customer Care Guide (who to contact, trade emergency numbers,
-  repair visits) and 2-10 Home Buyers Warranty's booklet and maintenance manual. Nothing on the page goes beyond them.
-  The page is a summary; the booklet and each home's Certificate of Warranty Coverage define the coverage.
+  repair visits), 2-10 Home Buyers Warranty's booklet and maintenance manual, and the team's review of the page on
+  Dec 29 2026 (below). Nothing on the page goes beyond them. The page is a summary; the booklet has the full terms.
 - **PDFs**: `assets/docs/2-10-warranty-booklet.pdf` (the 21 MB original with its images resampled to 120 dpi, 5.7 MB)
   and `assets/docs/2-10-new-home-maintenance-manual.pdf`. `vercel.json` keeps `/assets/docs/` out of search results.
-- **Sign-up steps** match 2-10's own screens as checked on Dec 1, 2026. Re-check them if 2-10 changes its site.
+- **Sign-up steps** match 2-10's own screens as checked on Dec 29, 2026: the button opens `myaccount.2-10.com`, the
+  homeowner sign in page with "Create Account" on it. Re-check them if 2-10 changes its site.
 - **Header photo** (`assets/img/warranty/hero.webp`): the Lot 58 exterior from the Homesites Drive folder. The home is
   untouched; the sky was extended up and to the left and the neighbouring roof at the far left replaced with sky.
 - **Status (Dec 2026)**: built but hidden. It is in `NOINDEX` and nothing links to it. Open items are marked
@@ -141,6 +142,20 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
   (`sitegen/lib.py`), and remove `/customer-care` from `NOINDEX` in `sitegen/seo.py`.
 - **Heating and cooling registration** was taken off the page (Clark, Dec 28 2026): the first-month step and its
   FAQ question. The emergency number, maintenance tips and "no heating or cooling" emergency line stay.
+- **Team review (Dec 29 2026)**: the Customer Care team went through the page and these are its decisions.
+  The portal is called the "2-10 NewHome Care portal" everywhere (NewHome is one word, 2-10's spelling). The
+  warranty is "a one-year builder warranty"; the Certificate of Warranty Coverage is no longer mentioned. Requests are
+  reviewed by "our Customer Care team", which responds within 72 hours. Say "get comfortable" or "acclimate", never
+  "settle". "Two submittals" (45 days and 11 months), not "two visits". The first month has three steps: the portal
+  account, save the page, register with the HOA. Emergencies: call the number for it; natural gas is Enbridge Gas
+  at 1-800-767-1689 (from Enbridge's Utah site). The structural list is the team's own, shorter than 2-10's.
+- **Manufacturer warranties, Buildertrend and utility links** were added the same day. The manufacturer terms are as
+  the construction manager gave them and wait on the documents. The Buildertrend button goes to `buildertrend.net`,
+  which redirects to the login page (a copied login address carries a one-time code and expires). Logos in
+  `assets/img/buildertrend-logo.svg` and `assets/img/partners/` come from each provider's own site; the partner
+  logos are drawn as flat gray marks by CSS (`.wr-logo`), so each file needs a transparent background.
+- **HOA**: the page says only that a separate company manages the HOA. Do not name a management company other than
+  the Whitestone contact already shown until the owner says to.
 - **Address**: the page was first built at `/warranty` and moved to `/customer-care` on Dec 10 2026 (Clark). The old
   address redirects (in `vercel.json`), because a QR code was made for it.
 

@@ -3677,7 +3677,7 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
 .wr-s-ghost { background: #FFFFFF; color: var(--sunriver-blue); box-shadow: inset 0 0 0 1.5px var(--sunriver-blue), 0 0 0 3px rgba(245, 175, 28, .55); }
 .wr-s-field { justify-self: stretch; padding: 6px 10px; border-radius: 7px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #DCE2EC; text-align: left; }
 .wr-account > .wr-pending { grid-column: 2; margin-top: 0; }
-.wr-first-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 20px; }  /* one card for now; repeat(2, ...) if a second returns */
+.wr-first-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
 .wr-todo { padding: 38px 50px 36px; border-radius: 28px; background: var(--riverbed-sand); }  /* side padding matches .wr-account at each width, so the numbers line up */
 .wr-page main .wr-todo h3 { margin: 20px 0 0; font-size: 24px; }
 .wr-todo > p:not([class]) { margin: 12px 0 0; color: #143250; font-size: 16.5px; line-height: 1.6; }
@@ -3688,7 +3688,7 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
 .wr-page main .wr-emergency h3 { margin: 20px 0 0; color: #FFFFFF; font-size: 28px; line-height: 1.16; }
 .wr-em-copy > p:not([class]) { margin: 14px 0 0; color: var(--sun-yellow); font: 500 20px/1.4 var(--font-serif); }
 .wr-em-tips { display: grid; gap: 9px; margin: 24px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(255, 255, 255, .2); list-style: none; font-size: 15.5px; line-height: 1.5; color: rgba(255, 255, 255, .92); }
-.wr-page main .wr-emergency a:not([class]) { color: #FFFFFF; }
+.wr-page main .wr-emergency a:not([class]), .wr-page main .wr-emergency a.wr-link { color: #FFFFFF; }
 .wr-trades { display: grid; gap: 12px; }
 .wr-trade { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 18px; align-items: center; padding: 18px 24px 18px 20px; border-radius: 18px; background: #FFFFFF; color: #143250; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 .wr-trade:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0, 0, 0, .25); }
@@ -3744,6 +3744,40 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
 .wr-tips-head p { margin: 14px 0 0; color: #143250; font-size: 15.5px; line-height: 1.6; }
 .wr-tips ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin: 0; padding: 0; list-style: none; color: #143250; font-size: 15.5px; line-height: 1.5; }
 .wr-tips li strong { display: block; color: var(--sunriver-blue); font: 900 16px/1.3 var(--font-display); letter-spacing: -0.01em; }
+/* Manufacturer warranties (inside Documents) and the Utilities and helpful links section (Dec 2026) */
+.wr-mfr { margin-top: 20px; padding: 44px 46px; border-radius: 24px; background: var(--riverbed-sand); }
+.wr-mfr-head { max-width: 760px; }
+.wr-mfr-head p { margin: 12px 0 0; color: #143250; font-size: 16.5px; line-height: 1.6; }
+.wr-mfr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.wr-mfr-grid li { display: grid; align-content: start; gap: 6px; padding: 20px 22px; border-radius: 16px; background: #FFFFFF; color: #143250; }
+.wr-mfr-kind { color: var(--sunriver-blue); font: 900 12px/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.wr-mfr-grid strong, .wr-link-card strong { font: 900 19px/1.25 var(--font-display); letter-spacing: -0.015em; color: #143250; }
+.wr-mfr-term { font-size: 15px; line-height: 1.45; }
+.wr-links { padding: 0 0 120px; background: #FFFFFF; }  /* continues the white Documents section above it */
+.wr-links-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 50px; }
+.wr-link-card { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding: 26px 26px 22px; border-radius: 22px; background: var(--riverbed-sand); color: #143250; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+/* Partner logos as flat gray marks: brightness(0) flattens any artwork to one tone, opacity sets the gray. */
+.wr-logo { display: block; width: auto; max-width: 100%; filter: brightness(0); opacity: .42; transition: opacity .25s ease; }
+.wr-link-logo { display: flex; align-items: center; height: 64px; margin-bottom: 10px; }
+.wr-link-logo .wr-logo { object-fit: contain; object-position: left center; }
+.wr-link-card:hover .wr-logo { opacity: .62; }
+.wr-pro .wr-pro-logo { flex: none; width: 168px; height: auto; filter: brightness(0) invert(1); opacity: .55; }
+.wr-link-card:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(20, 50, 80, .13); }
+.wr-link-go { display: flex; align-items: center; align-self: end; gap: 8px; margin-top: 12px; padding-top: 14px; border-top: 1px solid rgba(50, 90, 150, .16); color: var(--sunriver-blue); font-size: 14px; overflow-wrap: anywhere; }
+.wr-link-go svg { width: 18px; height: 18px; margin-left: auto; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wr-bt { display: grid; grid-template-columns: 280px minmax(0, 1fr) auto; align-items: center; gap: 36px; margin-top: 50px; padding: 28px 40px 28px 28px; border-radius: 24px; background: var(--riverbed-sand); }
+.wr-bt-logo { display: grid; place-items: center; align-self: stretch; min-height: 150px; padding: 26px 34px; border-radius: 18px; background: #FFFFFF; transition: transform .25s ease, box-shadow .25s ease; }
+.wr-bt-logo:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(20, 50, 80, .1); }
+.wr-bt-logo img { display: block; width: 100%; max-width: 220px; height: auto; }
+.wr-page main .wr-bt h3 { margin: 0; font-size: 25px; }
+.wr-bt p { margin: 10px 0 0; color: #143250; font-size: 16.5px; line-height: 1.6; }
+.wr-bt .wr-bt-note { color: var(--sunriver-blue); font-size: 15px; }
+.wr-bt .wr-pending { margin-top: 16px; }
+.wr-bt + .wr-links-grid { margin-top: 16px; }
+.wr-pro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; margin-top: 16px; padding: 36px 40px; border-radius: 24px; background: linear-gradient(160deg, #1B4068 0%, #143250 75%); color: #FFFFFF; }
+.wr-pro > div { flex: 1 1 420px; max-width: 700px; }
+.wr-page main .wr-pro h3 { margin: 0; color: #FFFFFF; font-size: 25px; }
+.wr-pro p { margin: 10px 0 0; color: rgba(255, 255, 255, .9); font-size: 16.5px; line-height: 1.6; }
 .wr-faq .dvn-faq-head h2 { margin-bottom: 28px; }
 .wr-cta .mg-cta-inner > p:not([class]) { font: 500 clamp(21px, 2vw, 27px)/1.35 var(--font-serif); }
 .wr-nowrap { white-space: nowrap; }
@@ -3758,6 +3792,9 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
   .wr-emergency { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .wr-doc { grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 28px; }
   .wr-tips { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .wr-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wr-bt { grid-template-columns: 240px minmax(0, 1fr); gap: 26px 30px; padding-right: 28px; }
+  .wr-bt .btn { grid-column: 2; justify-self: start; }
 }
 @media (max-width: 860px) {
   .wr-hero { min-height: 430px; }
@@ -3768,6 +3805,19 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
   .wr-tri { padding: 20px 22px; }
   .wr-jump { margin-top: 26px; }
   .wr-first, .wr-contact, .wr-coverage, .wr-schedule, .wr-docs { padding: 68px 0 76px; }
+  .wr-links { padding-bottom: 76px; }
+  .wr-mfr { padding: 28px 24px; }
+  .wr-mfr-grid, .wr-links-grid { grid-template-columns: minmax(0, 1fr); }
+  .wr-links-grid { margin-top: 34px; gap: 12px; }
+  .wr-bt { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 34px; padding: 18px 18px 24px; border-radius: 22px; }
+  .wr-bt-logo { min-height: 110px; padding: 22px 30px; }
+  .wr-bt-body { padding: 0 6px; }
+  .wr-bt .btn { grid-column: auto; justify-self: stretch; }
+  .wr-bt + .wr-links-grid { margin-top: 12px; }
+  .wr-pro { padding: 28px 24px; border-radius: 22px; }
+  .wr-pro .wr-pro-logo { width: 132px; }
+  .wr-link-logo { height: 58px; margin-bottom: 6px; }
+  .wr-pro .btn { flex: 1 1 100%; }
   .wr-account, .wr-emergency, .wr-cover-grid, .wr-docs-grid, .wr-timeline { margin-top: 34px; }
   .wr-account { padding: 30px 22px 28px; border-radius: 22px; }
   .wr-page main .wr-account-intro h3 { font-size: 27px; }
