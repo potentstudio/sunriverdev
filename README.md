@@ -149,8 +149,13 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
   "settle". "Two submittals" (45 days and 11 months), not "two visits". The first month has three steps: the portal
   account, save the page, register with the HOA. Emergencies: call the number for it; natural gas is Enbridge Gas
   at 1-800-767-1689 (from Enbridge's Utah site). The structural list is the team's own, shorter than 2-10's.
-- **Manufacturer warranties, Buildertrend and utility links** were added the same day. The manufacturer terms are as
-  the construction manager gave them and wait on the documents. The Buildertrend button goes to `buildertrend.net`,
+- **Manufacturer warranties, Buildertrend and utility links** were added the same day. The manufacturer cards
+  (Bradford White, Moen, Hunter Douglas, AMSCO Windows, Clopay, Carrier, GE Appliances with AWP for service) come
+  from the owner's warranty guide of Dec 29 2026; every term, link and phone number was checked against the maker's
+  own page or document that day. A term is shown only where it does not depend on the installed model, so the water
+  heater tank, the garage door paint finish and the Carrier coverage say "depends on the model" until the models
+  are known. Do not use Carrier's 10-year registered terms: Carrier says new construction is not eligible. The
+  `[PENDING]` box under the cards lists what the construction manager still has to confirm. The Buildertrend button goes to `buildertrend.net`,
   which redirects to the login page (a copied login address carries a one-time code and expires). Logos in
   `assets/img/buildertrend-logo.svg` and `assets/img/partners/` come from each provider's own site; the partner
   logos are drawn as flat gray marks by CSS (`.wr-logo`), so each file needs a transparent background.

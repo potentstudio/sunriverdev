@@ -1234,15 +1234,60 @@ def build_main(plans, listings):
         ("Does the warranty transfer if I sell my home?",
          '<p>Yes. The warranty stays with the home for the rest of the warranty term. Give the buyer your 2-10 warranty booklet before the sale closes.</p>'),
     ]
-    # Manufacturer warranties (team meeting, Dec 29 2026). Terms are as Skyler gave them; the PDFs are still to come.
-    mfr = [("Water heater", "", "6-year manufacturer warranty"),
-           ("Window coverings", "Hunter Douglas", "Limited lifetime warranty"),
-           ("Plumbing fixtures", "Moen", "Limited lifetime warranty"),
-           ("Windows", "Amsco", ""),
-           ("Heating and cooling", "Carrier", ""),
-           ("Appliances", "AWP", "For appliance service, contact AWP instead of the manufacturer.")]
-    mfr_html = "".join('<li><span class="wr-mfr-kind">%s</span>%s%s</li>' % (
-        k, '<strong>%s</strong>' % n if n else "", '<span class="wr-mfr-term">%s</span>' % t if t else "") for k, n, t in mfr)
+    # Manufacturer warranties. Brands, terms, links and phone numbers come from the owner's warranty guide
+    # (SunRiver_Warranty_Guide.csv, Dec 29 2026), each checked against the maker's own page or document that day.
+    # A term is shown only where the guide could state it without knowing the installed model.
+    mfr = [
+        dict(kind="Water heater", brand="Bradford White",
+             terms=[("Parts", "6 years"), ("Tank", "Depends on the model")],
+             note="Check your exact coverage with the serial number on the water heater's rating plate. For a claim, contact a licensed plumber, who handles it with Bradford White. Labor is not covered.",
+             links=[("Read the warranty", "https://docs.bradfordwhite.com/Warranty/238-39699-00_Current.pdf"),
+                    ("Check my coverage", "https://warrantycenter.bradfordwhite.com/")],
+             phone=("(800) 531-2111", "+18005312111")),
+        dict(kind="Faucets", brand="Moen",
+             terms=[("Leaks, drips, parts and finish", "For as long as you own your home")],
+             note="For the original homeowner. Moen sends replacement parts free of charge. Labor is not covered. Have proof of purchase and a photo of the faucet ready when you call.",
+             links=[("Read the warranty", "https://www.moen.com/pages/lifetime-limited-warranty")],
+             phone=("(800) 289-6636", "+18002896636")),
+        dict(kind="Window coverings", brand="Hunter Douglas",
+             terms=[("Materials, workmanship and mechanisms", "Limited lifetime"), ("Operating cords", "7 years"), ("Motorized parts", "5 years")],
+             note='For warranty help, email <a class="wr-link" href="mailto:' + CARE + '">' + CARE + '</a> or contact a Hunter Douglas dealer.',
+             links=[("What is covered", "https://help.hunterdouglas.com/hc/en-us/articles/39534899498516-What-s-covered-under-the-Hunter-Douglas-Lifetime-Limited-Warranty"),
+                    ("Register", "https://register.hunterdouglas.com/")],
+             phone=None),
+        dict(kind="Windows and patio doors", brand="AMSCO Windows",
+             terms=[("Materials and workmanship", "20 years"), ("Painted finishes", "10 years"), ("Blinds between the glass", "10 years")],
+             note="Coverage lasts while the original owner owns and lives in the home, and ends if the home is sold. Report a defect within 90 days of first noticing it. Labor is not covered.",
+             links=[("Read the warranty", "https://www.amscowindows.com/wp-content/uploads/2025/04/AMSCO_Limited_Warranty.pdf"),
+                    ("Request service", "https://amscowindows.formstack.com/forms/amsco_windows_service_request")],
+             phone=("(800) 748-4661", "+18007484661")),
+        dict(kind="Garage door", brand="Clopay",
+             terms=[("Windows", "10 years"), ("Sections", "5 years"), ("Hardware and springs", "3 years"), ("Paint finish", "Depends on the door model")],
+             note="For the original owner. Keep your closing documents as proof of purchase. Labor is not covered.",
+             links=[("Warranty information", "https://www.clopaydoor.com/residential/buyingguide/residential-warranty-information"),
+                    ("Register my door", "https://www.clopaydoor.com/warranty-registration")],
+             phone=("(800) 225-6729", "+18002256729")),
+        dict(kind="Heating and cooling", brand="Carrier",
+             terms=[("Coverage", "Depends on the equipment model")],
+             note="Look up your coverage with the serial number from your equipment.",
+             links=[("Check my coverage", "https://www.carrier.com/us/en/residential/homeowner-resources/warranty-lookup/"),
+                    ("Warranty information", "https://www.carrier.com/us/en/residential/homeowner-resources/warranty/")],
+             phone=None),
+        dict(kind="Appliances", brand="GE Appliances",
+             terms=[("Coverage", "1 year")],
+             note="For appliance service, call AWP (Appliance Wholesalers Plus) in St. George instead of the manufacturer. You are welcome to register your appliances with GE.",
+             links=[("AWP service", "https://appliancewholesalersplus.net/service-repairs/"),
+                    ("Register with GE", "https://www.geappliances.com/register")],
+             phone=("(435) 674-2248", "+14356742248")),
+    ]
+    def mfr_card(m):
+        terms = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % t for t in m["terms"])
+        links = "".join('<a class="wr-link" href="%s" target="_blank" rel="noopener">%s</a>' % (u, l) for l, u in m["links"])
+        if m["phone"]:
+            links += '<a class="wr-link wr-nowrap" href="tel:%s">%s</a>' % (m["phone"][1], m["phone"][0])
+        return ('<li><span class="wr-mfr-kind">%s</span><strong>%s</strong><dl class="wr-mfr-terms">%s</dl>'
+                '<p class="wr-mfr-note">%s</p><div class="wr-mfr-links">%s</div></li>') % (m["kind"], m["brand"], terms, m["note"], links)
+    mfr_html = "".join(mfr_card(m) for m in mfr)
     # Each provider's own logo, shown as a flat gray mark (Clark, Dec 29 2026). The files in
     # assets/img/partners keep their shapes; the gray comes from CSS (.wr-logo), so every logo
     # needs a transparent background. The last number is the height it is drawn at, in px.
@@ -1353,9 +1398,9 @@ def build_main(plans, listings):
       </article>
     </div>
     <div class="wr-mfr" id="manufacturer">
-      <div class="wr-mfr-head"><h3>Manufacturer warranties</h3><p>Your 1-year builder warranty comes from us. Many of the products in your home also carry their own warranty from the company that made them, and some run longer than a year.</p></div>
+      <div class="wr-mfr-head"><h3>Manufacturer warranties</h3><p>Your 1-year builder warranty comes from us. Many of the products in your home also carry their own warranty from the company that made them, and some run longer than a year.</p><p>During your first year, report any problem in your ''' + PORTAL + '''. The contacts below are for checking your coverage and for the years after.</p></div>
       <ul class="wr-mfr-grid">''' + mfr_html + '''</ul>
-      ''' + pending("The warranty document for each product (Skyler is sending them), AWP's phone and website, and the sixth product from the meeting, which the notes recorded as Coldplay.") + '''
+      ''' + pending("Still to confirm with Skyler: that every home gets a water heater with a 6-year tank warranty; the garage door model, which sets the paint finish coverage; the heating and cooling model numbers, so each model's warranty card can be linked; that AWP is Appliance Wholesalers Plus in St. George and how they want homeowners to ask for service; and which Hunter Douglas dealer to name.") + '''
     </div>
     <div class="wr-tips">
       <div class="wr-tips-head"><h3>A few of the most important maintenance tips</h3><p>From your 2-10 warranty booklet. More tips and checklists are at <a class="wr-link wr-nowrap" href="https://www.2-10.com/maintain-my-home" target="_blank" rel="noopener">2-10.com/maintain-my-home</a>.</p></div>
