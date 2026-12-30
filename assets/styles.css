@@ -3779,11 +3779,11 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
 .wr-mfr-term { font-size: 15px; line-height: 1.45; }
 .wr-links { padding: 0 0 120px; background: #FFFFFF; }  /* continues the white Documents section above it */
 .wr-links-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 50px; }
-.wr-link-card { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding: 26px 26px 22px; border-radius: 22px; background: var(--riverbed-sand); color: #143250; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+.wr-link-card { display: flex; align-items: center; justify-content: center; min-height: 132px; padding: 30px 28px; border-radius: 22px; background: var(--riverbed-sand); color: #143250; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
 /* Partner logos as flat gray marks: brightness(0) flattens any artwork to one tone, opacity sets the gray. */
 .wr-logo { display: block; width: auto; max-width: 100%; filter: brightness(0); opacity: .42; transition: opacity .25s ease; }
-.wr-link-logo { display: flex; align-items: center; height: 64px; margin-bottom: 10px; }
-.wr-link-logo .wr-logo { object-fit: contain; object-position: left center; }
+.wr-link-logo { display: flex; align-items: center; justify-content: center; height: 64px; }
+.wr-link-logo .wr-logo { object-fit: contain; object-position: center; }
 .wr-link-card:hover .wr-logo { opacity: .62; }
 .wr-pro .wr-pro-logo { flex: none; width: 168px; height: auto; filter: brightness(0) invert(1); opacity: .55; }
 .wr-link-card:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(20, 50, 80, .13); }
@@ -3837,7 +3837,8 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
   .wr-links { padding-bottom: 76px; }
   .wr-mfr { padding: 28px 20px; }
   .wr-mfr-grid li { padding: 22px 20px 20px; }
-  .wr-mfr-grid, .wr-links-grid { grid-template-columns: minmax(0, 1fr); }
+  .wr-mfr-grid { grid-template-columns: minmax(0, 1fr); }
+  .wr-link-card { min-height: 112px; padding: 22px 18px; }
   .wr-links-grid { margin-top: 34px; gap: 12px; }
   .wr-bt { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 34px; padding: 18px 18px 24px; border-radius: 22px; }
   .wr-bt-logo { min-height: 110px; padding: 22px 30px; }
@@ -3846,7 +3847,7 @@ main > :is(.fah-hero, .lpv-hero, .mg-hero) + * { border-top: 30px solid transpar
   .wr-bt + .wr-links-grid { margin-top: 12px; }
   .wr-pro { padding: 28px 24px; border-radius: 22px; }
   .wr-pro .wr-pro-logo { width: 132px; }
-  .wr-link-logo { height: 58px; margin-bottom: 6px; }
+  .wr-link-logo { height: 58px; }
   .wr-pro .btn { flex: 1 1 100%; }
   .wr-account, .wr-emergency, .wr-cover-grid, .wr-docs-grid, .wr-timeline { margin-top: 34px; }
   .wr-account { padding: 30px 22px 28px; border-radius: 22px; }

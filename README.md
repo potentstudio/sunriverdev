@@ -158,7 +158,8 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
   `[PENDING]` box under the cards lists what the construction manager still has to confirm. The Buildertrend button goes to `buildertrend.net`,
   which redirects to the login page (a copied login address carries a one-time code and expires). Logos in
   `assets/img/buildertrend-logo.svg` and `assets/img/partners/` come from each provider's own site; the partner
-  logos are drawn as flat gray marks by CSS (`.wr-logo`), so each file needs a transparent background.
+  logos are drawn as flat gray marks by CSS (`.wr-logo`), so each file needs a transparent background. The four
+  utility cards show the logo only (owner, Dec 30 2026); each link keeps its name in `aria-label` for screen readers.
 - **Welcome letter (Dec 29 2026)**: the letter each new homeowner gets at closing is the first thing they read, and
   its QR code opens this page, so the page follows the letter: the "Welcome home" header and its line, the same
   three first-month steps in the same order and words (1 visit this page, 2 the 2-10 NewHome Care portal account,

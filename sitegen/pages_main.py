@@ -1295,8 +1295,8 @@ def build_main(plans, listings):
              ("Natural gas", "Enbridge Gas", "https://www.enbridgegas.com/utwyid", "enbridgegas.com", "enbridge.svg", 40),
              ("Sewer", "Ash Creek Special Service District", "https://ashcreekssd.utah.gov/", "ashcreekssd.utah.gov", "ash-creek.png", 58),
              ("City services", "Toquerville City", "https://www.toquerville.utah.gov/", "toquerville.utah.gov", "toquerville.png", 58)]
-    links_html = "".join('<a class="wr-link-card" href="%s" target="_blank" rel="noopener"><span class="wr-link-logo"><img class="wr-logo" src="/assets/img/partners/%s" alt="" style="height:%dpx" loading="lazy"></span><span class="wr-mfr-kind">%s</span><strong>%s</strong><span class="wr-link-go">%s %s</span></a>' % (
-        u, f, h, k, n, d, ico["arrow"]) for k, n, u, d, f, h in links)
+    links_html = "".join('<a class="wr-link-card" href="%s" target="_blank" rel="noopener" aria-label="%s: %s" title="%s"><span class="wr-link-logo"><img class="wr-logo" src="/assets/img/partners/%s" alt="" style="height:%dpx" loading="lazy"></span></a>' % (
+        u, k, n, n, f, h) for k, n, u, d, f, h in links)  # logo only (Clark, Dec 30 2026); the name is kept for screen readers
     add("/customer-care", "Warranty", "Warranty and Customer Care for SunRiver Firelight homeowners: set up your 2-10 account, find who to contact for what, and open your warranty booklet and maintenance manual.", "page-overlay", '''
 <section class="mg-hero wr-hero">
   ''' + img("/assets/img/warranty/hero.webp", "The roofline of a SunRiver Firelight home against a clear blue sky", "mg-hero-img", "eager", priority=True) + '''
