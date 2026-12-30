@@ -1285,8 +1285,11 @@ def build_main(plans, listings):
         links = "".join('<a class="wr-link" href="%s" target="_blank" rel="noopener">%s</a>' % (u, l) for l, u in m["links"])
         if m["phone"]:
             links += '<a class="wr-link wr-nowrap" href="tel:%s">%s</a>' % (m["phone"][1], m["phone"][0])
-        return ('<li><span class="wr-mfr-kind">%s</span><strong>%s</strong><dl class="wr-mfr-terms">%s</dl>'
-                '<p class="wr-mfr-note">%s</p><div class="wr-mfr-links">%s</div></li>') % (m["kind"], m["brand"], terms, m["note"], links)
+        # One closed dropdown per product (Clark, Dec 30 2026): the cards showed too much at once. The extra class
+        # keeps these out of the FAQ search markup, which only reads plain <details class="faq">.
+        return ('<details class="faq wr-mfr-item"><summary><span class="wr-mfr-what">%s</span><span class="wr-mfr-brand">%s</span></summary>'
+                '<div class="answer"><dl class="wr-mfr-terms">%s</dl><div class="wr-mfr-more"><p class="wr-mfr-note">%s</p>'
+                '<div class="wr-mfr-links">%s</div></div></div></details>') % (m["kind"], m["brand"], terms, m["note"], links)
     mfr_html = "".join(mfr_card(m) for m in mfr)
     # Each provider's own logo, shown as a flat gray mark (Clark, Dec 29 2026). The files in
     # assets/img/partners keep their shapes; the gray comes from CSS (.wr-logo), so every logo
@@ -1399,7 +1402,7 @@ def build_main(plans, listings):
     </div>
     <div class="wr-mfr" id="manufacturer">
       <div class="wr-mfr-head"><h3>Manufacturer warranties</h3><p>Your 1-year builder warranty comes from us. Many of the products in your home also carry their own warranty from the company that made them, and some run longer than a year.</p><p>During your first year, report any problem in your ''' + PORTAL + '''. The contacts below are for checking your coverage and for the years after.</p></div>
-      <ul class="wr-mfr-grid">''' + mfr_html + '''</ul>
+      <div class="wr-mfr-list">''' + mfr_html + '''</div>
       ''' + pending("Still to confirm with Skyler: that every home gets a water heater with a 6-year tank warranty; the garage door model, which sets the paint finish coverage; the heating and cooling model numbers, so each model's warranty card can be linked; that AWP is Appliance Wholesalers Plus in St. George and how they want homeowners to ask for service; and which Hunter Douglas dealer to name.") + '''
     </div>
     <div class="wr-tips">

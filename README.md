@@ -154,8 +154,10 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
   from the owner's warranty guide of Dec 29 2026; every term, link and phone number was checked against the maker's
   own page or document that day. A term is shown only where it does not depend on the installed model, so the water
   heater tank, the garage door paint finish and the Carrier coverage say "depends on the model" until the models
-  are known. Do not use Carrier's 10-year registered terms: Carrier says new construction is not eligible. The
-  `[PENDING]` box under the cards lists what the construction manager still has to confirm. The Buildertrend button goes to `buildertrend.net`,
+  are known. Do not use Carrier's 10-year registered terms: Carrier says new construction is not eligible. Each product is a
+  dropdown, closed by default (owner, Dec 30 2026: the open cards showed too much at once). They use
+  `<details class="faq wr-mfr-item">`; the second class keeps them out of the FAQ search markup. The
+  `[PENDING]` box under the list says what the construction manager still has to confirm. The Buildertrend button goes to `buildertrend.net`,
   which redirects to the login page (a copied login address carries a one-time code and expires). Logos in
   `assets/img/buildertrend-logo.svg` and `assets/img/partners/` come from each provider's own site; the partner
   logos are drawn as flat gray marks by CSS (`.wr-logo`), so each file needs a transparent background. The four
