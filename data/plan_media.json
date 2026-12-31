@@ -4,7 +4,7 @@
  "August": {"labels": ["3 car garage option shown"]},
  "Tara": {"labels": ["Front, 3 car garage", "Perspective"]},
  "Evergreen": {"labels": ["Front, extended 3 car garage", "Perspective"]},
- "Astoria": {"labels": ["Front, 3 car garage", "Perspective", "Model home exterior", "Living room", "Kitchen", "Dining", "Bedroom"]},
+ "Astoria": {"labels": ["Front, extended 3 car garage", "Perspective", "Model home exterior", "Living room", "Kitchen", "Dining", "Bedroom"]},
  "Elmwood": {"labels": ["Front, 3 car garage", "Perspective"]},
  "Amberly": {"labels": ["Front, 3 car garage"]}
 }
