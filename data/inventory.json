@@ -288,14 +288,9 @@
    "plan": "Astoria",
    "address": "1898 S Taylor Dr",
    "base": 629900,
-   "options": [
-    [
-     "Garage extension",
-     19000
-    ]
-   ],
+   "options": [],
    "upgrades": 110366,
-   "price": 759266,
+   "price": 740266,
    "status": "Move in Ready",
    "videos": [
     "Fp6ru4PMd_k"
@@ -326,10 +321,10 @@
    "lot": 48,
    "plan": "Elmwood",
    "address": "169 S Taylor Dr",
-   "base": 629900,
+   "base": 619900,
    "options": [],
    "upgrades": 109133,
-   "price": 739033,
+   "price": 729033,
    "status": "Move in Ready",
    "videos": [
     "j8vw2PaTroI"
@@ -361,10 +356,10 @@
    "lot": 13,
    "plan": "Elmwood",
    "address": "960 W Mesa Ave",
-   "base": 629900,
+   "base": 619900,
    "options": [],
    "upgrades": 102446,
-   "price": 732346,
+   "price": 722346,
    "status": "Move in Ready",
    "photos": [
     "20.webp",
@@ -393,10 +388,10 @@
    "lot": 60,
    "plan": "Elmwood",
    "address": "978 W Hamilton Ave",
-   "base": 629900,
+   "base": 619900,
    "options": [],
    "upgrades": 107206,
-   "price": 737106,
+   "price": 727106,
    "status": "Move in Ready",
    "photos": [
     "01.webp",

@@ -178,6 +178,9 @@ The homeowner page for warranty and customer care, in `sitegen/pages_main.py` (s
 ## Keeping the homes for sale current (each new sales sheet)
 
 Clark, Nov 30 2026: whenever he sends a current sales sheet, update the listings from it and check the photo folder.
+Dec 31 2026, between sheets: at Clark's request the listed homes took the new plan base prices. The three Elmwood homes
+(48, 13, 60) went to a $619,900 base and Homesite 46 lost its $19,000 garage extension row, because the extension is
+now standard on the Astoria. Each total dropped by the same amount. Check these against the next sheet.
 
 1. **Prices and status** come from `data/inventory.json` (the sales team's Move-In Ready sheet; `asOf` is the sheet's
    date). Update the homes, prices and statuses from the new sheet and set `asOf`. A home still being built takes the status
