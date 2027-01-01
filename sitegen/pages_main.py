@@ -749,30 +749,30 @@ def build_main(plans, listings):
                 ("Will I have to sit through a sales pitch?", "No. There is no sales pitch. This is your time to live here, not listen to us."),
                 ("What if I need to cancel?", 'Just call us at <a href="%s">%s</a> at least 48 hours before check-in.' % (PHONE_TEL, PHONE)),
                 ("What is there to do nearby?", "Zion National Park is 31 minutes away, with trails, reservoirs, and golf even closer.")]
-    # End of Year Special (Clark, Dec 2 2026, from the sales email): three days and two nights for $149 instead of $399
-    # when the stay is requested by December 31st 2026; the regular price is back on January 1st. It shows on the main
-    # Discovery Villas page only: the Meta landing page keeps the regular price until its ads change.
+    # Discovery Villas special (Clark, Dec 2 2026, from the sales email): three days and two nights for $149 instead of
+    # $399. It ran as the End of Year Special through December 31st 2026 and came back on January 1st 2027 as
+    # "Special Extended", through January 31st 2027. All wording and dates come from DV_SPECIAL in lib.py.
     # How it switches back: every piece of the special carries data-dv-sp and sits beside its regular twin, which
-    # carries data-dv-reg and starts hidden. A short script at the foot of the page swaps them from midnight on
-    # January 1st, Utah time, so the page is right even if the site has not been rebuilt. Any build from that day on
+    # carries data-dv-reg and starts hidden. A short script at the foot of the page swaps them from midnight after the
+    # last day, Utah time, so the page is right even if the site has not been rebuilt. Any build from that day on
     # leaves the special out altogether. To end it early, set DV_SPECIAL to None. Requests sent while it runs are
     # tagged for the sales agents (the hidden data-hs-flag field in the form; see the Forms block in site.js).
     sp = dv_special()   # defined in lib.py, shared with the homepage banner
 
     def either(special, regular, tag="p", cls=""):
-        """A piece of the page in both versions: the special shows now, the regular one takes over on January 1st."""
+        """A piece of the page in both versions: the special shows now, the regular one takes over the day after it ends."""
         c = ' class="%s"' % cls if cls else ""
         if not sp:
             return "<%s%s>%s</%s>" % (tag, c, regular, tag)
         return "<%s%s data-dv-sp>%s</%s><%s%s data-dv-reg hidden>%s</%s>" % (tag, c, special, tag, tag, c, regular, tag)
 
     dvn_special_answers = {
-        "What does a stay cost?": "$149 with our End of Year Special when you book before December 31st 2026 (regularly $399). It covers your full stay for two guests, tax included: three days and two nights in a furnished SunRiver Firelight home.",
-        "How many guests can stay?": "Up to four guests. The $149 End of Year Special rate is based on two guests.",
+        "What does a stay cost?": "%(price)s with our %(term)s when you book before %(by)s (regularly %(was)s). " % sp + "It covers your full stay for two guests, tax included: three days and two nights in a furnished SunRiver Firelight home.",
+        "How many guests can stay?": "Up to four guests. The %(price)s special rate is based on two guests." % sp,
     } if sp else {}
     dvn_faq = "".join(faq(q, either(dvn_special_answers[q], a) if q in dvn_special_answers else "<p>%s</p>" % a) for q, a in dvn_faqs)
     DVN_FINE_REGULAR = "Introductory rate of $399 includes state and local taxes for dual occupancy. " + DV_AGES + " No pets allowed."
-    dvn_fine = either("%(name)s rate of %(price)s includes state and local taxes for dual occupancy. %(deadline)s. " % sp + DV_AGES + " No pets allowed." if sp else "",
+    dvn_fine = either("Special rate of %(price)s includes state and local taxes for dual occupancy. %(deadline)s. " % sp + DV_AGES + " No pets allowed." if sp else "",
                       DVN_FINE_REGULAR, cls="dvn-fine")
 
     def dv_summary(deal):
@@ -796,7 +796,7 @@ def build_main(plans, listings):
     dvn_summary = dv_summary(sp)
     dv_modal_tail = "Tell us when you would like to come and we will be in touch to confirm."
 
-    add("/discovery-villas", "Discovery Villas", ("Spend three days and two nights in a designer-furnished villa at SunRiver Firelight. End of Year Special: $149 when you book before December 31st 2026." if sp
+    add("/discovery-villas", "Discovery Villas", ("Spend three days and two nights in a designer-furnished villa at SunRiver Firelight. Special extended: %(price)s when you book before %(by)s." % sp if sp
          else "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight. Tour the homes for $399."), "visit-overlay", '''
 <section class="dvn-top">
   <div class="wrap"><div class="dvn-title"><h1>Consider it <span>Undercover</span> Research</h1><p>Discovery Villas</p></div>%s</div>
@@ -875,7 +875,7 @@ def build_main(plans, listings):
          dvn_progress, img(FG("fl-trails"), "", sizes="100vw"), dvn_summary, dv_book_form("villas", flag=sp["flag"] if sp else ""),
          X, either(("%(name)s: three days, two nights, %(price)s (regularly %(was)s). " % sp if sp else "") + dv_modal_tail, "Three days, two nights, $399. " + dv_modal_tail, cls="dvn-modal-sub"),
          dv_book_form("villas", uid="dvm", flag=sp["flag"] if sp else ""), dvn_fine,
-         # from midnight on January 1st (Utah time) the regular price takes over, whether or not the site was rebuilt
+         # from midnight after the last day (Utah time) the regular price takes over, whether or not the site was rebuilt
          ("""
 <script>(function () {
   if (Date.now() < %s) return;
@@ -891,7 +891,7 @@ def build_main(plans, listings):
     # ("villas-meta") and stays out of search (seo.NOINDEX).
     lpv_keep = ("What does a stay cost?", "Who can stay?", "How many guests can stay?", "Will I have to sit through a sales pitch?", "What if I need to cancel?")
     # While the special runs both ad pages carry it (Clark, Dec 20 2026), the same way the Discovery Villas page does:
-    # each piece sits beside its regular twin and the script at the foot swaps them at midnight on January 1st.
+    # each piece sits beside its regular twin and the script at the foot swaps them at midnight after the last day.
     lpv_faq = "".join(faq(q, either(dvn_special_answers[q], a) if q in dvn_special_answers else "<p>%s</p>" % a) for q, a in dvn_faqs if q in lpv_keep)
     lpv_tail = "Tell us when you would like to come and we will be in touch to confirm."
     lpv_sub = either(("%(name)s: three days, two nights, %(price)s (regularly %(was)s). " % sp if sp else "") + lpv_tail,
@@ -910,7 +910,7 @@ def build_main(plans, listings):
         is the full one, with the "Questions or notes" box, the same as on the Discovery Villas page (Clark, Dec 20 2026)."""
         flag = sp["flag"] if sp else ""
         add(path, "Discovery Villas | Stay at SunRiver Firelight 55+",
-            ("Spend three days and two nights in a designer-furnished villa at SunRiver Firelight, a 55+ community near St. George, UT. End of Year Special: $149 when you book before December 31st 2026." if sp
+            ("Spend three days and two nights in a designer-furnished villa at SunRiver Firelight, a 55+ community near St. George, UT. Special extended: %(price)s when you book before %(by)s." % sp if sp
              else "Spend three days and two nights in a designer-furnished villa at SunRiver Firelight, a 55+ community near St. George, UT. Tour the homes for $399."), "visit", '''
 <section class="lpv-hero">
   <div class="wrap lpv-hero-grid">

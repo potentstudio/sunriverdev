@@ -115,11 +115,14 @@ TRACKING = '''<script>
 
 MIRROR = {}   # local path -> remote url
 
-# Discovery Villas special offer (Clark, Dec 2026). One definition, used by the Discovery Villas page and by the
-# homepage banner. Set it to None to end the offer early; dv_special() also stops returning it after last_day.
-DV_SPECIAL = {"name": "End of Year Special", "price": "$149", "was": "$399", "deadline": "Must book before December 31st 2026",
-              "last_day": (2026, 12, 31), "ends_utc": "Date.UTC(2027, 0, 1, 7)",   # midnight Jan 1 in Utah (UTC-7)
-              "flag": "END OF YEAR SPECIAL: $149 rate (regular price $399)"}
+# Discovery Villas special offer (Clark, Dec 2026; extended Jan 1 2027 through January 31st as "Special Extended").
+# One definition, used by the Discovery Villas page, both ad landing pages and the homepage bar. "name" is the label
+# on the pills, "term" is how sentences refer to it, "by" is the date as sentences say it. To run it longer change
+# deadline, by, last_day and ends_utc together. Set it to None to end the offer early; dv_special() also stops
+# returning it after last_day.
+DV_SPECIAL = {"name": "Special Extended", "term": "extended special", "price": "$149", "was": "$399", "deadline": "Must book before January 31st 2027",
+              "by": "January 31st 2027", "last_day": (2027, 1, 31), "ends_utc": "Date.UTC(2027, 1, 1, 7)",   # midnight Feb 1 in Utah (UTC-7)
+              "flag": "EXTENDED SPECIAL: $149 rate (regular price $399)"}
 
 
 def dv_special():

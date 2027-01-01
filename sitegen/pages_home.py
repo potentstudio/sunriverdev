@@ -35,7 +35,7 @@ def build_home(plans):
     steps_html = "".join('<li><span class="st-num">%d</span><div><h3>%s</h3><p>%s</p></div></li>' % (i + 1, t, d) for i, (t, d) in enumerate(steps))
 
     # Discovery Villas special (Clark, Dec 2026): a slim bar above the header. It carries data-dv-sp and is taken
-    # off the page at midnight on January 1st, Utah time, by the short script at the foot, so the homepage is right
+    # off the page at midnight after its last day, Utah time, by the short script at the foot, so the homepage is right
     # even if the site has not been rebuilt. Builds from that day on leave it out.
     sp = dv_special()
     promo_bar = ("""<a class="h4-promo-bar" href="/discovery-villas" data-dv-sp>

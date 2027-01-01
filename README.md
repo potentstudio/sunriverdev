@@ -108,14 +108,15 @@ short version sits under the Guests field in `dv_book_form()` (`sitegen/lib.py`)
 
 ## Discovery Villas special offer
 
-`DV_SPECIAL` in `sitegen/lib.py` holds the End of Year Special (Dec 2026): $149 instead of $399 for stays
-requested by December 31st 2026, shown on `/discovery-villas` (banner under the title, offer card, booking
+`DV_SPECIAL` in `sitegen/lib.py` holds the Discovery Villas special: $149 instead of $399. It ran as the End of Year
+Special through December 31st 2026; on Jan 1 2027 Clark extended it through January 31st 2027 under the label
+"Special Extended" (`name` is the pill label, `term` and `by` are used in sentences). It is shown on `/discovery-villas` (banner under the title, offer card, booking
 section, popup, two FAQ answers, fine print, page description) and, since Dec 20, on both Discovery Villas ad landing
 pages (photo card, the line above the form, two FAQ answers, fine print, the booking section, page description).
 
 - **Switching back**: each piece of the special (`data-dv-sp`) sits beside its regular twin (`data-dv-reg`, hidden).
-  A short script at the foot of the page swaps them from midnight on January 1st, Utah time, so the price is right
-  without a rebuild. A build on or after January 1st leaves the special out. To end it early set `DV_SPECIAL = None`.
+  A short script at the foot of the page swaps them from midnight after the last day, Utah time, so the price is right
+  without a rebuild. A build after the last day leaves the special out. To end it early set `DV_SPECIAL = None`.
 - **Tag for the sales agents**: while it runs, both request forms carry a hidden `data-hs-flag` field. `site.js` puts
   its text at the top of the message HubSpot receives and adds it to the page name on the submission.
 - **Homepage bar** (Dec 2026): while the special runs, the homepage shows a slim dark blue bar above the header
